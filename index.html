@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan KPK & FPB - Game Quiz 30 Level</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            user-select: none;
+        }
+        .font-game {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+        .bg-grid-light {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.18) 1.2px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .boss-glow {
+            box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.3);
+            animation: pulse-boss-light 2s infinite alternate;
+        }
+        @keyframes pulse-boss-light {
+            0% { box-shadow: 0 4px 15px rgba(225, 29, 72, 0.25); transform: scale(1); }
+            100% { box-shadow: 0 12px 35px rgba(225, 29, 72, 0.45); transform: scale(1.02); }
+        }
+        .active-level-glow {
+            animation: active-pulse-light 1.5s infinite alternate;
+        }
+        @keyframes active-pulse-light {
+            0% { box-shadow: 0 4px 15px rgba(79, 70, 229, 0.25); transform: scale(1); }
+            100% { box-shadow: 0 8px 25px rgba(79, 70, 229, 0.45); transform: scale(1.04); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+        }
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col bg-grid-light relative overflow-x-hidden">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-gamepad text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-game text-xl tracking-wide font-bold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 bg-clip-text text-transparent">
+                        KPK & FPB QUEST
+                    </h1>
+                    <p class="text-[11px] text-slate-500 font-medium">Petualangan Matematika 30 Level</p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <div class="flex items-center space-x-1.5 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200/80">
+                    <i class="fa-solid fa-star text-amber-500 text-sm"></i>
+                    <span id="total-stars-display" class="font-bold text-xs sm:text-sm text-amber-700">0 / 90</span>
+                </div>
+                <div class="flex items-center space-x-1.5 bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200/80">
+                    <i class="fa-solid fa-trophy text-indigo-600 text-sm"></i>
+                    <span id="total-score-display" class="font-bold text-xs sm:text-sm text-indigo-700">0 Pts</span>
+                </div>
+                <button onclick="toggleAudio()" id="audio-btn" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 flex items-center justify-center text-slate-600 transition" title="Toggle Sound">
+                    <i class="fa-solid fa-volume-high text-emerald-600" id="audio-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- VIEW 1: MAP / LEVEL SELECT SCREEN -->
+        <div id="map-view" class="space-y-6">
+            <!-- Map Banner -->
+            <div class="glass-card rounded-3xl p-6 text-center relative overflow-hidden border border-indigo-100 shadow-xl">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-10 -top-10 w-40 h-40 bg-purple-200/40 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold border border-indigo-200 uppercase tracking-widest inline-block mb-2">
+                    <i class="fa-solid fa-map mr-1"></i> Peta Petualangan
+                </span>
+                <h2 class="font-game text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Pilih Level & Taklukkan Monster KPK/FPB!</h2>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+                    Selesaikan tiap level untuk membuka level berikutnya. Hadapi <span class="text-rose-600 font-bold">Raja Golem KPK & FPB</span> di Level 30!
+                </p>
+            </div>
+
+            <!-- Level Nodes Grid / Path -->
+            <div class="glass-card rounded-3xl p-6 md:p-8 space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-indigo-600"></i>
+                        Kemajuan Misi (30 Level)
+                    </h3>
+                    <button onclick="openResetModal()" class="text-xs text-slate-500 hover:text-rose-600 transition flex items-center gap-1 font-semibold">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Progress
+                    </button>
+                </div>
+
+                <!-- 30 Level Nodes Map -->
+                <div id="level-grid" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-6 gap-3 sm:gap-4 pt-2">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: GAMEPLAY SCREEN -->
+        <div id="game-view" class="hidden space-y-6">
+            <!-- Top Bar inside gameplay -->
+            <div class="flex items-center justify-between">
+                <button onclick="returnToMap()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-200 shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Peta Level
+                </button>
+
+                <div class="flex items-center space-x-3">
+                    <!-- Heart / Lives -->
+                    <div id="lives-container" class="flex items-center space-x-1 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                        <i class="fa-solid fa-heart text-rose-500"></i>
+                        <i class="fa-solid fa-heart text-rose-500"></i>
+                        <i class="fa-solid fa-heart text-rose-500"></i>
+                    </div>
+                    
+                    <span id="level-badge" class="font-game text-sm bg-indigo-600 text-white font-bold px-3 py-1.5 rounded-xl shadow-md">
+                        Level 1
+                    </span>
+                </div>
+            </div>
+
+            <!-- BOSS HEALTH BAR (Only Level 30) -->
+            <div id="boss-bar-container" class="hidden glass-card rounded-2xl p-4 border-2 border-rose-400 boss-glow space-y-2 bg-rose-50/50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-skull text-rose-600 text-xl animate-bounce"></i>
+                        <div>
+                            <p class="font-game text-sm text-rose-700 font-bold leading-none">RAJA GOLEM KPK & FPB</p>
+                            <p class="text-[10px] text-rose-600">Final Boss Battle - Ujian Pamungkas Level 30</p>
+                        </div>
+                    </div>
+                    <span id="boss-hp-text" class="font-mono text-xs font-bold text-rose-700">HP: 100 / 100</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-rose-300">
+                    <div id="boss-hp-fill" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-card" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6 border border-indigo-100 shadow-xl relative">
+                <!-- Topic Category Tag -->
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span id="topic-tag" class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold border border-indigo-200">
+                        Topik
+                    </span>
+                    <span id="level-title" class="text-xs font-semibold text-slate-500">
+                        Soal 1 dari 20
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <div class="space-y-2">
+                    <h3 id="question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed">
+                        Teks Pertanyaan...
+                    </h3>
+                </div>
+
+                <!-- Options Grid -->
+                <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL 1: EXPLANATION / FEEDBACK MODAL -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div id="modal-box" class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 space-y-5 border border-slate-200 shadow-2xl relative">
+            <div id="modal-header" class="flex items-center space-x-3">
+                <div id="modal-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md">
+                    <!-- Icon -->
+                </div>
+                <div>
+                    <h4 id="modal-title" class="font-game text-xl font-bold text-slate-900">Hasil Jawaban</h4>
+                    <p id="modal-subtitle" class="text-xs text-slate-500">Penjelasan Singkat</p>
+                </div>
+            </div>
+
+            <div id="modal-body" class="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-xs sm:text-sm text-slate-700 leading-relaxed space-y-2">
+                <!-- Explanation text populated by JS -->
+            </div>
+
+            <button onclick="nextLevelOrRetry()" id="modal-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-lg shadow-indigo-600/20 font-game tracking-wider">
+                Kembali ke Peta Level <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: RESET CONFIRMATION MODAL -->
+    <div id="reset-confirm-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="glass-card max-w-sm w-full rounded-3xl p-6 space-y-4 border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h4 class="font-game text-lg font-bold text-slate-900">Reset Riwayat Game?</h4>
+            <p class="text-xs text-slate-600">Seluruh riwayat level, bintang, dan skor yang tersimpan akan dihapus dan diulang dari Level 1.</p>
+            <div class="flex space-x-2 pt-2">
+                <button onclick="closeResetModal()" class="w-1/2 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-xs transition">Batal</button>
+                <button onclick="executeResetProgress()" class="w-1/2 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs transition">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: GAME WIN / VICTORY MODAL -->
+    <div id="victory-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-card max-w-md w-full rounded-3xl p-8 text-center space-y-6 border border-emerald-300 shadow-2xl relative overflow-hidden bg-white">
+            <div class="w-20 h-20 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-3xl mx-auto flex items-center justify-center text-white text-4xl shadow-xl shadow-emerald-500/20 animate-bounce">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="font-game text-2xl sm:text-3xl font-bold text-slate-900">SELAMAT! KAMU JUARA!</h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Kamu berhasil mengalahkan <span class="font-bold text-rose-600">Raja Golem KPK & FPB</span> dan menyelesaikan seluruh 30 Level!
+                </p>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                <div class="flex justify-between text-slate-700">
+                    <span>Total Bintang Diperoleh:</span>
+                    <span id="final-stars" class="font-bold text-amber-600">90 / 90 ⭐</span>
+                </div>
+                <div class="flex justify-between text-slate-700">
+                    <span>Total Skor Akhir:</span>
+                    <span id="final-score" class="font-bold text-indigo-600">3000 Pts</span>
+                </div>
+            </div>
+
+            <button onclick="restartGameComplete()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-emerald-600/20 font-game tracking-wider">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi Dari Awal
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification for wrong attempts -->
+    <div id="toast-message" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl flex items-center space-x-2 transition-all duration-300 opacity-0 pointer-events-none">
+        <i class="fa-solid fa-circle-exclamation text-amber-400 text-base"></i>
+        <span id="toast-text">Jawaban belum tepat! Coba lagi.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white/80 border-t border-slate-200 py-4 text-center text-slate-500 text-xs mt-8">
+        Game Interaktif Matematika SMP Kelas 7 - Kelipatan, Faktor, KPK & FPB
+    </footer>
+
+    <!-- GAME ENGINE & QUESTIONS DATA SCRIPT -->
+    <script>
+        /* ==========================================================================
+           1. DATA SOAL 20 LEVEL (KPK & FPB BERBATASAN KOHEREN + FINAL BOSS)
+           ========================================================================== */
+        const quizLevels = [
+            // LEVEL 1
+            {
+                level: 1,
+                topic: "Kelipatan Dasar",
+                title: "Kelipatan Suatu Bilangan",
+                question: "Manakah di antara deret bilangan berikut yang merupakan kelipatan dari angka 7?",
+                options: [
+                    "7, 14, 21, 28, 35, ...",
+                    "1, 7",
+                    "7, 10, 13, 16, 19, ...",
+                    "14, 21, 24, 30, 36, ..."
+                ],
+                correctIndex: 0,
+                explanation: "<strong>Kelipatan 7</strong> diperoleh dengan mengalikan 7 dengan bilangan asli (1, 2, 3, 4, ...). Jadi hasilnya: 7, 14, 21, 28, 35, dst."
+            },
+            // LEVEL 2
+            {
+                level: 2,
+                topic: "Faktor Dasar",
+                title: "Faktor Pembagi Bilangan",
+                question: "Berapa banyaknya seluruh faktor positif dari bilangan 18?",
+                options: [
+                    "4 faktor",
+                    "6 faktor",
+                    "5 faktor",
+                    "8 faktor"
+                ],
+                correctIndex: 1,
+                explanation: "Faktor dari 18 adalah semua bilangan yang membagi habis 18, yaitu: <strong>1, 2, 3, 6, 9, dan 18</strong>. Total ada <strong>6 faktor</strong>."
+            },
+            // LEVEL 3
+            {
+                level: 3,
+                topic: "Kelipatan Persekutuan",
+                title: "Mencari Kelipatan Bersama",
+                question: "Manakah bilangan berikut yang BUKAN merupakan kelipatan persekutuan dari 4 dan 6?",
+                options: [
+                    "12",
+                    "24",
+                    "18",
+                    "36"
+                ],
+                correctIndex: 2,
+                explanation: "Kelipatan 4 = 4, 8, <strong>12</strong>, 16, 20, <strong>24</strong>, 28, 32, <strong>36</strong>...<br>Kelipatan 6 = 6, <strong>12</strong>, 18, <strong>24</strong>, 30, <strong>36</strong>...<br>Angka <strong>18</strong> bukan kelipatan dari 4."
+            },
+            // LEVEL 4
+            {
+                level: 4,
+                topic: "Faktor Persekutuan",
+                title: "Faktor Bersama Terbesar",
+                question: "Berapakah faktor persekutuan terbesar dari 15 dan 25?",
+                options: [
+                    "3",
+                    "5",
+                    "15",
+                    "1"
+                ],
+                correctIndex: 1,
+                explanation: "Faktor 15 = {1, 3, <strong>5</strong>, 15}.<br>Faktor 25 = {1, <strong>5</strong>, 25}.<br>Faktor persekutuan terbesarnya adalah <strong>5</strong>."
+            },
+            // LEVEL 5
+            {
+                level: 5,
+                topic: "Bilangan Prima",
+                title: "Mengenal Bilangan Prima",
+                question: "Di antara pilihan bilangan berikut, manakah yang merupakan bilangan prima?",
+                options: [
+                    "27",
+                    "33",
+                    "29",
+                    "35"
+                ],
+                correctIndex: 2,
+                explanation: "<strong>29</strong> hanya bisa dibagi oleh 1 dan 29 (hanya punya 2 faktor). Sedangkan 27 (3x9), 33 (3x11), dan 35 (5x7) adalah bilangan komposit."
+            },
+            // LEVEL 6
+            {
+                level: 6,
+                topic: "Faktorisasi Prima",
+                title: "Perkalian Faktor Prima",
+                question: "Faktorisasi prima dari bilangan 60 yang benar adalah...",
+                options: [
+                    "2² × 3 × 5",
+                    "2 × 3² × 5",
+                    "2³ × 5",
+                    "2 × 3 × 10"
+                ],
+                correctIndex: 0,
+                explanation: "60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = <strong>2² × 3 × 5</strong>."
+            },
+            // LEVEL 7
+            {
+                level: 7,
+                topic: "Pohon Faktor",
+                title: "Langkah Pohon Faktor",
+                question: "Pada pohon faktor dari bilangan 48, cabang pertama membagi 48 dengan bilangan prima terkecil 2. Berapakah nilai sisa di cabang sebelah kanan?",
+                options: [
+                    "12",
+                    "24",
+                    "16",
+                    "18"
+                ],
+                correctIndex: 1,
+                explanation: "Langkah pertama pohon faktor 48: 48 ÷ 2 (cabang kiri prima) = <strong>24</strong> (cabang kanan sisa)."
+            },
+            // LEVEL 8
+            {
+                level: 8,
+                topic: "Eksponen Faktorisasi",
+                title: "Menghitung Nilai Faktorisasi",
+                question: "Berapakah hasil nilai dari bentuk faktorisasi prima 2³ × 3 × 5?",
+                options: [
+                    "120",
+                    "60",
+                    "90",
+                    "150"
+                ],
+                correctIndex: 0,
+                explanation: "2³ × 3 × 5 = (8) × 3 × 5 = 24 × 5 = <strong>120</strong>."
+            },
+            // LEVEL 9
+            {
+                level: 9,
+                topic: "FPB Dasar",
+                title: "Aturan FPB Pangkat Terkecil",
+                question: "Berapakah nilai FPB dari 24 dan 36?",
+                options: [
+                    "6",
+                    "12",
+                    "18",
+                    "24"
+                ],
+                correctIndex: 1,
+                explanation: "24 = 2³ × 3<br>36 = 2² × 3²<br>FPB = ambil faktor sama pangkat terkecil = 2² × 3 = 4 × 3 = <strong>12</strong>."
+            },
+            // LEVEL 10
+            {
+                level: 10,
+                topic: "KPK Dasar",
+                title: "Aturan KPK Pangkat Terbesar",
+                question: "Berapakah nilai KPK dari 12 dan 15?",
+                options: [
+                    "30",
+                    "45",
+                    "60",
+                    "90"
+                ],
+                correctIndex: 2,
+                explanation: "12 = 2² × 3<br>15 = 3 × 5<br>KPK = ambil semua faktor pangkat terbesar = 2² × 3 × 5 = 4 × 3 × 5 = <strong>60</strong>."
+            },
+            // LEVEL 11
+            {
+                level: 11,
+                topic: "Analisis Kata Kunci",
+                title: "Kapan Pakai FPB vs KPK?",
+                question: "Ibu memiliki 20 kue cokelat dan 30 permen. Ibu ingin membagikannya ke dalam kantong plastik dengan isi sama rata tanpa sisa. Kata kunci 'membagi sama rata' menunjukkan kita harus mencari...",
+                options: [
+                    "FPB (Faktor Persekutuan Terbesar)",
+                    "KPK (Kelipatan Persekutuan Terkecil)",
+                    "Perkalian Langsung",
+                    "Penjumlahan Selisih"
+                ],
+                correctIndex: 0,
+                explanation: "Kata kunci seperti <em>'membagi sama rata', 'wadah terbanyak', 'isi sama banyak'</em> adalah indikator utama masalah <strong>FPB</strong>!"
+            },
+            // LEVEL 12
+            {
+                level: 12,
+                topic: "FPB 3 Bilangan",
+                title: "FPB dari Tiga Angka",
+                question: "Berapakah FPB dari bilangan 16, 24, dan 32?",
+                options: [
+                    "4",
+                    "8",
+                    "12",
+                    "16"
+                ],
+                correctIndex: 1,
+                explanation: "16 = 2⁴<br>24 = 2³ × 3<br>32 = 2⁵<br>FPB = pilih faktor sama pangkat terkecil = 2³ = <strong>8</strong>."
+            },
+            // LEVEL 13
+            {
+                level: 13,
+                topic: "KPK 3 Bilangan",
+                title: "KPK dari Tiga Angka",
+                question: "Berapakah KPK dari bilangan 4, 6, dan 8?",
+                options: [
+                    "12",
+                    "16",
+                    "24",
+                    "48"
+                ],
+                correctIndex: 2,
+                explanation: "4 = 2²<br>6 = 2 × 3<br>8 = 2³<br>KPK = pilih semua faktor pangkat terbesar = 2³ × 3 = 8 × 3 = <strong>24</strong>."
+            },
+            // LEVEL 14
+            {
+                level: 14,
+                topic: "Trik Pangkat FPB",
+                title: "Soal Bentuk Variabel Eksponen",
+                question: "Jika P = 2³ × 3² × 5 dan Q = 2² × 3³ × 7, maka FPB dari P dan Q adalah...",
+                options: [
+                    "2² × 3² = 36",
+                    "2³ × 3³ = 216",
+                    "2² × 3² × 5 × 7 = 1260",
+                    "2 × 3 = 6"
+                ],
+                correctIndex: 0,
+                explanation: "FPB hanya mengambil angka yang sama di kedua bentuk dengan pangkat terkecil.<br>2² dan 3² dipetik → FPB = 2² × 3² = 4 × 9 = <strong>36</strong>."
+            },
+            // LEVEL 15
+            {
+                level: 15,
+                topic: "Trik Pangkat KPK",
+                title: "Soal Bentuk Variabel KPK",
+                question: "Jika A = 2² × 3 dan B = 2 × 3² × 5, maka nilai KPK dari A dan B adalah...",
+                options: [
+                    "2 × 3 = 6",
+                    "2² × 3² × 5 = 180",
+                    "2² × 3 = 12",
+                    "2³ × 3³ × 5 = 1080"
+                ],
+                correctIndex: 1,
+                explanation: "KPK memasukkan semua angka faktor dan memilih pangkat terbesar.<br>KPK = 2² × 3² × 5 = 4 × 9 × 5 = <strong>180</strong>."
+            },
+            // LEVEL 16
+            {
+                level: 16,
+                topic: "Soal Cerita FPB",
+                title: "Membagi Paket Buah",
+                question: "Pak Tono memiliki 30 kg apel dan 45 kg jeruk. Ia ingin memasukkannya ke beberapa keranjang dengan isi apel dan jeruk sama banyak. Berapa jumlah keranjang terbanyak yang dibutuhkan?",
+                options: [
+                    "5 keranjang",
+                    "10 keranjang",
+                    "15 keranjang",
+                    "30 keranjang"
+                ],
+                correctIndex: 2,
+                explanation: "Gunakan FPB(30, 45).<br>30 = 2 × 3 × 5<br>45 = 3² × 5<br>FPB = 3 × 5 = <strong>15 keranjang</strong>."
+            },
+            // LEVEL 17
+            {
+                level: 17,
+                topic: "Soal Cerita KPK",
+                title: "Jadwal Les Berulang",
+                question: "Ani les matematika setiap 4 hari sekali dan Budi setiap 6 hari sekali. Jika tanggal 2 Agustus mereka les bersama, tanggal berapakah mereka les bersama lagi?",
+                options: [
+                    "10 Agustus",
+                    "12 Agustus",
+                    "14 Agustus",
+                    "18 Agustus"
+                ],
+                correctIndex: 2,
+                explanation: "KPK(4, 6) = 12 hari.<br>Mereka akan bertemu 12 hari lagi setelah 2 Agustus.<br>2 + 12 = <strong>14 Agustus</strong>."
+            },
+            // LEVEL 18
+            {
+                level: 18,
+                topic: "Soal Cerita FPB Lanjut",
+                title: "Menentukan Isi Per Paket",
+                question: "Panitia menerima 36 kaleng sarden, 48 bungkus mie, dan 60 kg beras. Semua dibagikan ke paket sembako sama banyak. Berapa jumlah BUNGKUS MIE di setiap paket sembako?",
+                options: [
+                    "12 bungkus",
+                    "4 bungkus",
+                    "3 bungkus",
+                    "5 bungkus"
+                ],
+                correctIndex: 1,
+                explanation: "1. Cari FPB(36, 48, 60) = 12 paket sembako.<br>2. Isi mie per paket = Total Mie ÷ Banyak Paket = 48 ÷ 12 = <strong>4 bungkus mie</strong>."
+            },
+            // LEVEL 19
+            {
+                level: 19,
+                topic: "Soal Cerita KPK Lanjut",
+                title: "Lampu Kedip Bersamaan",
+                question: "Tiga lampu hias berkedip masing-masing setiap 10 detik, 15 detik, dan 20 detik. Jika ketiganya berkedip bersama pukul 08:00:00, pukul berapa ketiganya berkedip bersamaan kembali?",
+                options: [
+                    "08:01:00",
+                    "08:02:00",
+                    "08:00:45",
+                    "08:05:00"
+                ],
+                correctIndex: 0,
+                explanation: "KPK(10, 15, 20) = 60 detik = 1 menit.<br>Maka berkedip bersama lagi 1 menit kemudian, yaitu pukul <strong>08:01:00</strong>."
+            },
+            // LEVEL 20
+            {
+                level: 20,
+                topic: "Trik Sisa Pembagian",
+                title: "Soal HOTS FPB Sisa",
+                question: "Berapakah bilangan terbesar yang jika digunakan untuk membagi 38 dan 50, keduanya akan menyisakan 2?",
+                options: [
+                    "12",
+                    "6",
+                    "8",
+                    "4"
+                ],
+                correctIndex: 0,
+                explanation: "Kurangi bilangan dengan sisanya lebih dulu:<br>38 - 2 = 36<br>50 - 2 = 48<br>Cari FPB(36, 48) = <strong>12</strong>."
+            },
+            // LEVEL 21
+            {
+                level: 21,
+                topic: "Jadwal Bus Berulang",
+                title: "KPK Keberangkatan Bus",
+                question: "Bus Merah berangkat setiap 15 menit, Bus Biru setiap 20 menit, dan Bus Hijau setiap 30 menit. Jika ketiga bus berangkat bersama pukul 07:00, pukul berapa mereka berangkat bersama lagi?",
+                options: [
+                    "07:45",
+                    "08:00",
+                    "08:15",
+                    "08:30"
+                ],
+                correctIndex: 1,
+                explanation: "KPK(15, 20, 30) = 60 menit = 1 jam.<br>Waktu berikutnya = 07:00 + 1 jam = <strong>08:00</strong>."
+            },
+            // LEVEL 22
+            {
+                level: 22,
+                topic: "Pembagian Kelompok",
+                title: "Menentukan Anggota Regu",
+                question: "Ada 42 siswa laki-laki dan 56 siswa perempuan. Akan dibentuk regu terbanyak dengan jumlah laki-laki dan perempuan sama di setiap regu. Berapa jumlah siswa LAKI-LAKI di setiap regu?",
+                options: [
+                    "3 siswa",
+                    "4 siswa",
+                    "7 siswa",
+                    "14 siswa"
+                ],
+                correctIndex: 0,
+                explanation: "1. FPB(42, 56) = 14 regu.<br>2. Jumlah siswa laki-laki per regu = 42 ÷ 14 = <strong>3 siswa</strong>."
+            },
+            // LEVEL 23
+            {
+                level: 23,
+                topic: "Rotasi Roda Berulang",
+                title: "Siklus Rotasi Waktu",
+                question: "Dua buah roda berputar pada porosnya. Roda A berputar penuh setiap 1,5 detik, dan Roda B setiap 2 detik. Setiap berapa detik penanda kedua roda sejajar bersama di posisi awal?",
+                options: [
+                    "3 detik",
+                    "4,5 detik",
+                    "6 detik",
+                    "12 detik"
+                ],
+                correctIndex: 2,
+                explanation: "Kelipatan 1,5: 1.5, 3.0, 4.5, <strong>6.0</strong>, ...<br>Kelipatan 2: 2, 4, <strong>6</strong>, 8, ...<br>KPK(1.5, 2) = <strong>6 detik</strong>."
+            },
+            // LEVEL 24
+            {
+                level: 24,
+                topic: "Memotong Tali Sama Panjang",
+                title: "Ukuran Potongan Maksimum",
+                question: "Dua utas tali masing-masing panjangnya 72 cm dan 96 cm. Tali dipotong menjadi beberapa bagian sama panjang tanpa sisa. Berapa ukuran potongan TERPANJANG yang mungkin?",
+                options: [
+                    "12 cm",
+                    "18 cm",
+                    "24 cm",
+                    "36 cm"
+                ],
+                correctIndex: 2,
+                explanation: "Cari FPB dari 72 dan 96.<br>72 = 2³ × 3²<br>96 = 2⁵ × 3<br>FPB = 2³ × 3 = 8 × 3 = <strong>24 cm</strong>."
+            },
+            // LEVEL 25
+            {
+                level: 25,
+                topic: "KPK Hari & Kalender",
+                title: "Menentukan Hari Pertemuan",
+                question: "Ahmad mengunjungi perpustakaan setiap 6 hari sekali dan Bima setiap 8 hari sekali. Jika hari ini hari SELASA mereka bertemu, pada hari apakah mereka akan bertemu bersama lagi?",
+                options: [
+                    "Rabu",
+                    "Kamis",
+                    "Jumat",
+                    "Sabtu"
+                ],
+                correctIndex: 2,
+                explanation: "KPK(6, 8) = 24 hari.<br>24 ÷ 7 hari (seminggu) = 3 sisa 3 hari.<br>Selasa + 3 hari = Rabu(1), Kamis(2), <strong>Jumat(3)</strong>."
+            },
+            // LEVEL 26
+            {
+                level: 26,
+                topic: "FPB Aljabar Sederhana",
+                title: "Faktor Bentuk Variabel",
+                question: "Manakah FPB dari bentuk aljabar 12a²b dan 18ab²?",
+                options: [
+                    "6ab",
+                    "36a²b²",
+                    "6a²b²",
+                    "12ab"
+                ],
+                correctIndex: 0,
+                explanation: "1. FPB angka (12, 18) = 6.<br>2. Variabel berpangkat terkecil = a¹ dan b¹.<br>Maka FPB = <strong>6ab</strong>."
+            },
+            // LEVEL 27
+            {
+                level: 27,
+                topic: "KPK Aljabar Sederhana",
+                title: "Kelipatan Bentuk Variabel",
+                question: "Manakah KPK dari bentuk aljabar 15p²q dan 20pq³?",
+                options: [
+                    "5pq",
+                    "30p²q³",
+                    "60p²q³",
+                    "60pq"
+                ],
+                correctIndex: 2,
+                explanation: "1. KPK angka (15, 20) = 60.<br>2. Variabel berpangkat terbesar = p² dan q³.<br>Maka KPK = <strong>60p²q³</strong>."
+            },
+            // LEVEL 28
+            {
+                level: 28,
+                topic: "Sifat Perkalian KPK & FPB",
+                title: "Rumus Hubungan 2 Bilangan",
+                question: "Dua bilangan A dan B memiliki FPB = 6 dan KPK = 120. Jika nilai bilangan A = 24, berapakah nilai bilangan B?",
+                options: [
+                    "18",
+                    "24",
+                    "30",
+                    "36"
+                ],
+                correctIndex: 2,
+                explanation: "Gunakan rumus: <strong>A × B = FPB × KPK</strong><br>24 × B = 6 × 120<br>24 × B = 720 → B = 720 ÷ 24 = <strong>30</strong>."
+            },
+            // LEVEL 29
+            {
+                level: 29,
+                topic: "Paket Sembako Kompleks",
+                title: "Mencari Isi Total Bantuan",
+                question: "Toko Sembako punya 84 kg beras, 56 botol minyak, dan 28 kg gula. Semua dibungkus dalam paket terbanyak dengan isi sama. Berapa TOTAL JUMLAH BARANG (beras + minyak + gula) dalam SATU paket?",
+                options: [
+                    "4 item",
+                    "6 item",
+                    "7 item",
+                    "12 item"
+                ],
+                correctIndex: 1,
+                explanation: "1. FPB(84, 56, 28) = 28 paket.<br>2. Beras = 84 ÷ 28 = 3, Minyak = 56 ÷ 28 = 2, Gula = 28 ÷ 28 = 1.<br>3. Total item = 3 + 2 + 1 = <strong>6 item</strong>."
+            },
+            // LEVEL 30: FINAL BOSS BATTLE
+            {
+                level: 30,
+                topic: "FINAL BOSS BATTLE",
+                title: "Ujian Pamungkas: Raja Golem KPK & FPB",
+                question: "⚔️ RAJA GOLEM BANGKIT KEMBALI DENGAN KEKUATAN PENUH! Kalahkan Raja Golem dengan menyelesaikan 2 soal master:<br>1) Bel kapal membunyikan sirene tiap 15, 20, dan 30 menit. Pukul berapa membunyi bersama lagi jika berbunyi awal pukul 06.00? (KPK)<br>2) Raja membawa 90 kristal merah dan 135 kristal biru untuk dibagi rata ke pasukan terbanyak. Berapa jumlah kristal biru di setiap pasukan? (FPB)",
+                options: [
+                    "Pukul 07.00 & 3 kristal biru",
+                    "Pukul 08.00 & 3 kristal biru",
+                    "Pukul 07.00 & 5 kristal biru",
+                    "Pukul 07.30 & 2 kristal biru"
+                ],
+                correctIndex: 0,
+                explanation: "💥 SERANGAN ULTIMATE BERHASIL!<br>1) KPK(15, 20, 30) = 60 menit (1 jam) → 06.00 + 1 jam = <strong>07.00</strong>.<br>2) FPB(90, 135) = 45 pasukan. Banyak kristal biru per pasukan = 135 ÷ 45 = <strong>3 kristal biru</strong>.<br>Raja Golem hancur berkeping-keping!"
+            }
+        ];
+
+        /* ==========================================================================
+           2. AUDIO SYNTHESIZER (WEB AUDIO API)
+           ========================================================================== */
+        let audioCtx = null;
+        let isAudioMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (isAudioMuted) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.15, now + idx * 0.08);
+                        gain.gain.linearRampToValueAtTime(0, now + idx * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    [220, 180, 140].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+                        gain.gain.linearRampToValueAtTime(0, now + idx * 0.1 + 0.15);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.1);
+                        osc.stop(now + idx * 0.1 + 0.15);
+                    });
+                } else if (type === 'boss_hit') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.4);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.linearRampToValueAtTime(0, now + 0.4);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('audio-icon');
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-rose-500';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-emerald-600';
+                playSound('click');
+            }
+        }
+
+        /* ==========================================================================
+           3. LOCALSTORAGE STATE PERSISTENCE
+           ========================================================================== */
+        let gameState = {
+            unlockedLevel: 1,
+            levelStars: {}, // { levelNum: stars }
+            levelScores: {}, // { levelNum: score }
+            currentLevel: 1,
+            lives: 3,
+            bossHp: 100
+        };
+
+        function loadGameState() {
+            const saved = localStorage.getItem('kpk_fpb_quest_save_light');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    gameState.unlockedLevel = parsed.unlockedLevel || 1;
+                    gameState.levelStars = parsed.levelStars || {};
+                    gameState.levelScores = parsed.levelScores || {};
+                } catch(e) {
+                    console.error("Save state error", e);
+                }
+            }
+            updateGlobalStatsUI();
+        }
+
+        function saveGameState() {
+            localStorage.setItem('kpk_fpb_quest_save_light', JSON.stringify({
+                unlockedLevel: gameState.unlockedLevel,
+                levelStars: gameState.levelStars,
+                levelScores: gameState.levelScores
+            }));
+            updateGlobalStatsUI();
+        }
+
+        function updateGlobalStatsUI() {
+            let totalStars = 0;
+            let totalScore = 0;
+
+            for (let i = 1; i <= 30; i++) {
+                if (gameState.levelStars[i]) totalStars += gameState.levelStars[i];
+                if (gameState.levelScores[i]) totalScore += gameState.levelScores[i];
+            }
+
+            document.getElementById('total-stars-display').innerText = `${totalStars} / 90`;
+            document.getElementById('total-score-display').innerText = `${totalScore} Pts`;
+        }
+
+        function openResetModal() {
+            playSound('click');
+            document.getElementById('reset-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            playSound('click');
+            document.getElementById('reset-confirm-modal').classList.add('hidden');
+        }
+
+        function executeResetProgress() {
+            localStorage.removeItem('kpk_fpb_quest_save_light');
+            gameState = {
+                unlockedLevel: 1,
+                levelStars: {},
+                levelScores: {},
+                currentLevel: 1,
+                lives: 3,
+                bossHp: 100
+            };
+            saveGameState();
+            closeResetModal();
+            renderMapGrid();
+            playSound('click');
+            showToast("Progress game berhasil di-reset.");
+        }
+
+        /* ==========================================================================
+           4. MAP VIEW & LEVEL SELECTION RENDER
+           ========================================================================== */
+        function renderMapGrid() {
+            const grid = document.getElementById('level-grid');
+            grid.innerHTML = '';
+
+            quizLevels.forEach((lvl) => {
+                const isUnlocked = lvl.level <= gameState.unlockedLevel;
+                const isCurrent = lvl.level === gameState.unlockedLevel;
+                const isCompleted = (gameState.levelStars[lvl.level] || 0) > 0;
+                const stars = gameState.levelStars[lvl.level] || 0;
+                const isBoss = lvl.level === 30;
+
+                const node = document.createElement('div');
+                
+                let cardStyle = "bg-slate-100 border-slate-200 opacity-60 cursor-not-allowed text-slate-400";
+                
+                if (isUnlocked) {
+                    cardStyle = "bg-white border-slate-200 hover:border-indigo-400 hover:bg-slate-50 cursor-pointer shadow-sm hover:shadow-md text-slate-800";
+                }
+                if (isCurrent && !isCompleted) {
+                    cardStyle = "bg-indigo-50/80 border-2 border-indigo-500 active-level-glow cursor-pointer text-indigo-900";
+                } else if (isCurrent && isCompleted) {
+                    cardStyle = "bg-white border-2 border-indigo-400 cursor-pointer text-slate-800 hover:shadow-md";
+                }
+
+                if (isBoss && isUnlocked) {
+                    cardStyle = "bg-rose-50/90 border-2 border-rose-500 boss-glow cursor-pointer text-rose-900";
+                }
+
+                node.className = `p-4 rounded-2xl border text-center flex flex-col items-center justify-between transition-all duration-300 relative group ${cardStyle}`;
+
+                // Level Number / Icon Header
+                let iconHTML = `<span class="font-game text-lg font-bold ${isCurrent ? 'text-indigo-600' : 'text-slate-700'}">Lvl ${lvl.level}</span>`;
+                if (!isUnlocked) {
+                    iconHTML = `<i class="fa-solid fa-lock text-slate-400 text-lg"></i>`;
+                } else if (isBoss) {
+                    iconHTML = `<i class="fa-solid fa-skull text-rose-600 text-2xl animate-pulse"></i>`;
+                }
+
+                // Stars display
+                let starsHTML = '';
+                if (isUnlocked) {
+                    starsHTML = `<div class="flex space-x-0.5 text-xs mt-2">
+                        <i class="fa-solid fa-star ${stars >= 1 ? 'text-amber-400' : 'text-slate-300'}"></i>
+                        <i class="fa-solid fa-star ${stars >= 2 ? 'text-amber-400' : 'text-slate-300'}"></i>
+                        <i class="fa-solid fa-star ${stars >= 3 ? 'text-amber-400' : 'text-slate-300'}"></i>
+                    </div>`;
+                } else {
+                    starsHTML = `<span class="text-[10px] text-slate-400 mt-2">Terkunci</span>`;
+                }
+
+                node.innerHTML = `
+                    <div class="w-full flex items-center justify-between text-[10px] ${isUnlocked ? 'text-slate-500' : 'text-slate-400'} font-semibold">
+                        <span>#${lvl.level}</span>
+                        ${isBoss ? '<span class="text-rose-600 font-bold">BOSS</span>' : ''}
+                    </div>
+                    <div class="my-2">
+                        ${iconHTML}
+                        <p class="text-[11px] font-bold ${isBoss ? 'text-rose-700' : (isUnlocked ? 'text-slate-700' : 'text-slate-400')} line-clamp-1 mt-1">${lvl.topic}</p>
+                    </div>
+                    ${starsHTML}
+                `;
+
+                if (isUnlocked) {
+                    node.onclick = () => startLevel(lvl.level);
+                }
+
+                grid.appendChild(node);
+            });
+        }
+
+        function returnToMap() {
+            playSound('click');
+            document.getElementById('game-view').classList.add('hidden');
+            document.getElementById('map-view').classList.remove('hidden');
+            renderMapGrid();
+        }
+
+        /* ==========================================================================
+           5. GAMEPLAY LOGIC (START LEVEL, OPTION SELECTION, LIVES, BOSS)
+           ========================================================================== */
+        let currentQuestion = null;
+
+        function startLevel(lvlNum) {
+            playSound('click');
+            gameState.currentLevel = lvlNum;
+            gameState.lives = 3;
+            currentQuestion = quizLevels.find(q => q.level === lvlNum);
+
+            document.getElementById('map-view').classList.add('hidden');
+            document.getElementById('game-view').classList.remove('hidden');
+
+            // Render Level Title & Badges
+            document.getElementById('level-badge').innerText = `Level ${lvlNum}`;
+            document.getElementById('topic-tag').innerText = currentQuestion.topic;
+            document.getElementById('level-title').innerText = currentQuestion.title;
+            document.getElementById('question-text').innerHTML = currentQuestion.question;
+
+            // Render Lives UI
+            renderLivesUI();
+
+            // Render Boss Bar if Level 30
+            const bossBarContainer = document.getElementById('boss-bar-container');
+            if (lvlNum === 30) {
+                bossBarContainer.classList.remove('hidden');
+                gameState.bossHp = 100;
+                updateBossHpUI();
+            } else {
+                bossBarContainer.classList.add('hidden');
+            }
+
+            // Render Options
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            currentQuestion.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `p-4 rounded-2xl bg-white hover:bg-indigo-50/60 border border-slate-200 text-left font-semibold text-xs sm:text-sm text-slate-800 transition-all flex items-start space-x-3 hover:border-indigo-400 hover:shadow-md group shadow-sm`;
+                
+                const letterBadge = String.fromCharCode(65 + idx); // A, B, C, D
+                
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-indigo-600 font-bold text-xs flex items-center justify-center shrink-0 border border-slate-200 group-hover:bg-indigo-600 group-hover:text-white transition">
+                        ${letterBadge}
+                    </span>
+                    <span class="pt-0.5 leading-snug">${optText}</span>
+                `;
+
+                btn.onclick = () => selectOption(idx);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function renderLivesUI() {
+            const container = document.getElementById('lives-container');
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < gameState.lives) {
+                    container.innerHTML += `<i class="fa-solid fa-heart text-rose-500 text-sm"></i>`;
+                } else {
+                    container.innerHTML += `<i class="fa-regular fa-heart text-slate-300 text-sm"></i>`;
+                }
+            }
+        }
+
+        function updateBossHpUI() {
+            const fill = document.getElementById('boss-hp-fill');
+            const text = document.getElementById('boss-hp-text');
+            fill.style.width = `${gameState.bossHp}%`;
+            text.innerText = `HP: ${gameState.bossHp} / 100`;
+        }
+
+        function selectOption(selectedIndex) {
+            const isCorrect = selectedIndex === currentQuestion.correctIndex;
+
+            if (isCorrect) {
+                // Correct Answer!
+                if (gameState.currentLevel === 30) {
+                    gameState.bossHp = 0;
+                    updateBossHpUI();
+                    playSound('boss_hit');
+                } else {
+                    playSound('correct');
+                }
+
+                // Calculate Stars based on lives remaining
+                let starsEarned = gameState.lives;
+                let scoreEarned = starsEarned * 100;
+
+                gameState.levelStars[gameState.currentLevel] = Math.max(gameState.levelStars[gameState.currentLevel] || 0, starsEarned);
+                gameState.levelScores[gameState.currentLevel] = Math.max(gameState.levelScores[gameState.currentLevel] || 0, scoreEarned);
+
+                // Unlock Next Level
+                if (gameState.currentLevel === gameState.unlockedLevel && gameState.unlockedLevel < 30) {
+                    gameState.unlockedLevel++;
+                }
+
+                saveGameState();
+                showFeedbackModal(true, starsEarned);
+            } else {
+                // Wrong Answer!
+                gameState.lives--;
+                renderLivesUI();
+                playSound('wrong');
+
+                const card = document.getElementById('question-card');
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 500);
+
+                if (gameState.lives <= 0) {
+                    showFeedbackModal(false, 0);
+                } else {
+                    showToast(`Jawaban belum tepat! Nyawa tersisa ${gameState.lives}. Silakan coba lagi.`);
+                }
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        /* ==========================================================================
+           6. FEEDBACK MODAL & VICTORY LOGIC
+           ========================================================================== */
+        let isLevelCompletedSuccess = false;
+
+        function showFeedbackModal(isSuccess, stars) {
+            isLevelCompletedSuccess = isSuccess;
+            const modal = document.getElementById('feedback-modal');
+            const modalIcon = document.getElementById('modal-icon');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSubtitle = document.getElementById('modal-subtitle');
+            const modalBody = document.getElementById('modal-body');
+            const modalBtn = document.getElementById('modal-btn');
+
+            modal.classList.remove('hidden');
+
+            if (isSuccess) {
+                modalIcon.className = "w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shadow-sm border border-emerald-200";
+                modalIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+                modalTitle.innerText = "Jawaban Benar!";
+                modalSubtitle.innerText = `Kamu mendapatkan ${stars} Bintang ⭐`;
+                
+                modalBody.innerHTML = `
+                    <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl mb-1 text-slate-700">
+                        💡 <strong>Pembahasan:</strong><br>${currentQuestion.explanation}
+                    </div>
+                `;
+
+                if (gameState.currentLevel === 30) {
+                    modalBtn.innerText = "Lihat Hasil Akhir Kemenangan 🎉";
+                } else {
+                    // REQUIREMENT: Return to Map view first so user clicks next level manually!
+                    modalBtn.innerText = "Kembali ke Peta Level ➔";
+                }
+            } else {
+                modalIcon.className = "w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shadow-sm border border-rose-200";
+                modalIcon.innerHTML = `<i class="fa-solid fa-heart-crack"></i>`;
+                modalTitle.innerText = "Kehabisan Nyawa!";
+                modalSubtitle.innerText = "Mari pelajari kunci pembahasannya:";
+                
+                modalBody.innerHTML = `
+                    <div class="p-3.5 bg-rose-50 border border-rose-200 rounded-xl mb-1 text-slate-700">
+                        💡 <strong>Petunjuk Pembahasan:</strong><br>${currentQuestion.explanation}
+                    </div>
+                `;
+
+                modalBtn.innerText = "Coba Lagi Level Ini 🔄";
+            }
+        }
+
+        function nextLevelOrRetry() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+
+            if (isLevelCompletedSuccess) {
+                if (gameState.currentLevel === 30) {
+                    triggerVictoryScreen();
+                } else {
+                    // RETURN TO MAP VIEW SO USER CAN SEE UNLOCKED LEVEL & CLICK IT
+                    returnToMap();
+                }
+            } else {
+                // Retry same level
+                startLevel(gameState.currentLevel);
+            }
+        }
+
+        function triggerVictoryScreen() {
+            playSound('correct');
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById('game-view').classList.add('hidden');
+            document.getElementById('victory-modal').classList.remove('hidden');
+
+            let totalStars = 0;
+            let totalScore = 0;
+            for (let i = 1; i <= 30; i++) {
+                if (gameState.levelStars[i]) totalStars += gameState.levelStars[i];
+                if (gameState.levelScores[i]) totalScore += gameState.levelScores[i];
+            }
+
+            document.getElementById('final-stars').innerText = `${totalStars} / 90 ⭐`;
+            document.getElementById('final-score').innerText = `${totalScore} Pts`;
+        }
+
+        function restartGameComplete() {
+            document.getElementById('victory-modal').classList.add('hidden');
+            returnToMap();
+        }
+
+        // Initialize App on Load
+        window.onload = function() {
+            loadGameState();
+            renderMapGrid();
+        };
+    </script>
+</body>
+</html>
