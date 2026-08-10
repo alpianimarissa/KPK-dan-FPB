@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Interaktif KPK & FPB - Kelas 7 SMP</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration and Script for Rendering Math Formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl gradient-bg flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                        <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-bold text-lg sm:text-xl gradient-text">KPK & FPB Master</span>
+                        <span class="inline-block text-[11px] bg-indigo-100 text-indigo-700 font-bold px-2 py-0.5 rounded-full ml-1 sm:ml-2">Kelas 7 SMP</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2 text-xs font-semibold text-slate-600">
+                    <a href="#tujuan" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">Tujuan</a>
+                    <a href="#warmup" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">Kuis Warm-Up</a>
+                    <a href="#koneksi" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">Aplikasi SMP</a>
+                    <a href="#materi" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">Trik & Aljabar</a>
+                    <a href="#contoh" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-indigo-600 transition">Soal HOTS & Solver</a>
+                </div>
+
+                <a href="#solver" class="px-3.5 py-2 rounded-xl gradient-bg text-white font-semibold text-xs shadow-md hover:opacity-95 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Kalkulator Cerdas</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden bg-gradient-to-b from-indigo-50/80 via-white to-slate-50 border-b border-slate-200/60 py-10 sm:py-14">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-book-bookmark text-amber-500"></i> Kurikulum Merdeka / K13 - Matematika Fase D
+            </div>
+            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Penguatan Konsep <span class="gradient-text">KPK & FPB</span><br class="hidden sm:inline"> Bilangan & Bentuk Aljabar Kelas 7 SMP
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                Pahami landasan konsep, trik cepat tanpa pohon faktor panjang, penerapan pada suku aljabar, serta strategi memecahkan soal HOTS / ANBK dalam hitungan detik.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+                <a href="#warmup" class="px-5 py-2.5 rounded-xl gradient-bg text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition">
+                    Uji Kesiapan (4 Soal) <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+                <a href="#materi" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
+                    Trik Cepat & Aljabar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-14 flex-grow w-full">
+
+        <!-- SECTION 1: TUJUAN PEMBELAJARAN KELAS 7 -->
+        <section id="tujuan" class="scroll-mt-20">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                    1
+                </div>
+                <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Tujuan Pembelajaran Kelas 7 SMP</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass-card p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-1">Konsep Intuitif</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Memahami KPK sebagai titik temu siklus berulang dan FPB sebagai pembagian kelompok adil maksimum.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-1">KPK & FPB Aljabar</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Menguasai penentuan KPK & FPB dari koefisien dan variabel berpangkat seperti $12x^2y$ dan $18xy^3$.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-1">Metode Super Cepat</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Menggunakan Trik Selisih, Tabel Sengkedan, dan Algoritma Euklides untuk menyelesaikan soal cepat.
+                    </p>
+                </div>
+
+                <div class="glass-card p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-sm mb-1">Soal HOTS & ANBK</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Mampu memecahkan masalah kontekstual berpola sisa pembagian dan penentuan tanggal bersama di kalender.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WARM-UP (4 SOAL INTERAKTIF) -->
+        <section id="warmup" class="scroll-mt-20">
+            <div class="glass-card p-6 sm:p-8 rounded-3xl border border-indigo-100 shadow-xl bg-gradient-to-br from-white via-indigo-50/30 to-purple-50/20 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5 mb-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                            2
+                        </div>
+                        <div>
+                            <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Warm-Up Diagnostic Kelas 7</h2>
+                            <p class="text-xs text-slate-500">Uji pemahaman dasarmu sebelum masuk ke trik cepat & aljabar!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-2 bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+                        <i class="fa-solid fa-star text-amber-500 text-sm"></i>
+                        <span id="warmup-score" class="font-bold text-xs text-slate-700">Skor: 0 / 4</span>
+                    </div>
+                </div>
+
+                <!-- Warm-up Interactive Container -->
+                <div id="warmup-container" class="space-y-6">
+                    <!-- Populated via Javascript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KONEKSI DUNIA NYATA UNTUK ANAK SMP -->
+        <section id="koneksi" class="scroll-mt-20 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                    3
+                </div>
+                <div>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Penerapan Nyata di Kehidupan SMP</h2>
+                    <p class="text-xs text-slate-500">Di mana saja KPK dan FPB digunakan oleh siswa dan masyarakat?</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- App 1: Pembagian Kelompok / Barang -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-3 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-users-rectangle"></i>
+                    </div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">Aplikasi FPB</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Pembagian Kelompok Belajar & Bingkisan</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Ketika ketua kelas ingin membagi 36 pulpen dan 48 buku ke sebanyak mungkin kelompok secara adil tanpa sisa, FPB digunakan untuk menentukan jumlah kelompok maksimum dan rincian tiap kelompok.
+                    </p>
+                </div>
+
+                <!-- App 2: Penjadwalan Ekskul & Les -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-3 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">Aplikasi KPK</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Jadwal Ekskul & Les Bersama</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Jika Andi les matematika tiap 3 hari sekali dan Budi tiap 4 hari sekali, KPK digunakan untuk menghitung kapan mereka akan bertemu les bersama lagi di kalender.
+                    </p>
+                </div>
+
+                <!-- App 3: Penerapan Aljabar -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition space-y-3 relative overflow-hidden group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Matematika SMP</span>
+                    <h3 class="font-bold text-slate-900 text-sm">Penyederhanaan Pecahan Aljabar</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Di bab Aljabar Kelas 7, FPB suku aljabar digunakan untuk memfaktorkan bentuk $6x^2 + 9xy$ menjadi $3x(2x + 3y)$ dan menyederhanakan pecahan aljabar.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: KONSEP INTI & TRIK PENYELESAIAN TIDAK BIASA -->
+        <section id="materi" class="scroll-mt-20 space-y-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                    4
+                </div>
+                <div>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Konsep Inti, Trik Cepat & Aljabar</h2>
+                    <p class="text-xs text-slate-500">Pilih tab di bawah untuk mempelajari metode praktis!</p>
+                </div>
+            </div>
+
+            <!-- Interactive Tab System -->
+            <div class="glass-card rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-lg space-y-6">
+                <!-- Tab Selector Buttons -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
+                    <button onclick="switchTab('trik1')" id="btn-trik1" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-md">
+                        <i class="fa-solid fa-bolt"></i> 1. Trik Selisih (FPB)
+                    </button>
+                    <button onclick="switchTab('trik-aljabar')" id="btn-trik-aljabar" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-calculator"></i> 2. KPK & FPB Aljabar
+                    </button>
+                    <button onclick="switchTab('trik2')" id="btn-trik2" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-table-cells"></i> 3. Tabel Sengkedan
+                    </button>
+                    <button onclick="switchTab('trik3')" id="btn-trik3" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-infinity"></i> 4. Teorema Rumus $A \times B$
+                    </button>
+                </div>
+
+                <!-- Tab Content 1: Trik Selisih -->
+                <div id="content-trik1" class="tab-content space-y-4">
+                    <div class="bg-indigo-50/80 p-4 rounded-2xl border border-indigo-100 flex items-start space-x-3">
+                        <i class="fa-solid fa-lightbulb text-indigo-600 text-lg mt-0.5"></i>
+                        <div class="text-xs text-indigo-950 space-y-1">
+                            <strong class="text-sm block font-bold">Prinsip Rahasia Trik Selisih:</strong>
+                            <p>FPB dari dua bilangan $A$ dan $B$ <strong>pasti membagi habis selisih keduanya ($|A - B|$)</strong>. Daripada membuat pohon faktor panjang, cukup cari selisih kedua angka tersebut!</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-xs space-y-2">
+                            <span class="font-bold text-slate-900 text-sm block">Contoh 1: FPB dari 144 dan 180</span>
+                            <ol class="list-decimal list-inside space-y-1.5 text-slate-600">
+                                <li>Hitung selisih: $180 - 144 = 36$.</li>
+                                <li>Uji apakah $36$ membagi habis $144$ dan $180$?
+                                    <ul class="list-disc list-inside pl-4 text-emerald-700 font-semibold mt-0.5">
+                                        <li>$144 \div 36 = 4$ (Pas!)</li>
+                                        <li>$180 \div 36 = 5$ (Pas!)</li>
+                                    </ul>
+                                </li>
+                                <li class="text-indigo-700 font-bold">Maka $\text{FPB}(144, 180) = 36$ secara instant!</li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-xs space-y-2">
+                            <span class="font-bold text-slate-900 text-sm block">Contoh 2: Jika Selisih Tidak Langsung Membagi</span>
+                            <p class="text-slate-600 leading-relaxed">
+                                Misal cari FPB dari $72$ dan $120$:
+                            </p>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-700 space-y-1 font-mono text-[11px]">
+                                <p>• Selisih = $120 - 72 = 48$.</p>
+                                <p>• $48$ tidak membagi $72$. Maka cari faktor terbesar dari $48$, yaitu $24$.</p>
+                                <p>• Uji $24$: $72 \div 24 = 3$ dan $120 \div 24 = 5$.</p>
+                                <p class="text-emerald-700 font-bold">✓ Maka FPB = 24!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: KPK & FPB Aljabar -->
+                <div id="content-trik-aljabar" class="tab-content hidden space-y-4">
+                    <div class="bg-purple-50/80 p-4 rounded-2xl border border-purple-100 flex items-start space-x-3">
+                        <i class="fa-solid fa-square-root-variable text-purple-600 text-lg mt-0.5"></i>
+                        <div class="text-xs text-purple-950 space-y-1">
+                            <strong class="text-sm block font-bold">Aturan Emas KPK & FPB Bentuk Aljabar (Materi Kelas 7):</strong>
+                            <p>Untuk suku-suku aljabar, pisahkan antara <strong>Angka (Koefisien)</strong> dan <strong>Variabel (Huruf)</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-xs space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2">
+                                <h4 class="font-bold text-emerald-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-shield"></i> Aturan FPB Aljabar
+                                </h4>
+                                <ul class="list-disc list-inside space-y-1 text-emerald-900 leading-relaxed">
+                                    <li><strong>Koefisien:</strong> Cari FPB dari angka-angkanya.</li>
+                                    <li><strong>Variabel:</strong> Ambil huruf yang <u>SAMA SAJA</u> dengan <u>PANGKAT TERKECIL</u>.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 bg-indigo-50 rounded-xl border border-indigo-200 space-y-2">
+                                <h4 class="font-bold text-indigo-900 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-cubes"></i> Aturan KPK Aljabar
+                                </h4>
+                                <ul class="list-disc list-inside space-y-1 text-indigo-900 leading-relaxed">
+                                    <li><strong>Koefisien:</strong> Cari KPK dari angka-angkanya.</li>
+                                    <li><strong>Variabel:</strong> Ambil <u>SEMUA HURUF</u> yang ada dengan <u>PANGKAT TERBESAR</u>.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Worked Example -->
+                        <div class="bg-slate-900 text-slate-100 p-4 rounded-xl space-y-2">
+                            <span class="font-bold text-amber-400 text-xs block">Contoh Soal Aljabar Kelas 7:</span>
+                            <p class="text-xs">Tentukan FPB dan KPK dari $12x^2y^3$ dan $18x^3y$ !</p>
+                            <div class="border-t border-slate-800 pt-2 text-xs space-y-1 font-mono">
+                                <p>1. Angka $12$ dan $18$ $\rightarrow$ $\text{FPB}(12, 18) = 6$, $\text{KPK}(12, 18) = 36$.</p>
+                                <p>2. Variabel $x$: Pangkat terkecil = $x^2$, Pangkat terbesar = $x^3$.</p>
+                                <p>3. Variabel $y$: Pangkat terkecil = $y^1 = y$, Pangkat terbesar = $y^3$.</p>
+                                <div class="pt-2 flex flex-wrap gap-4 text-xs font-bold">
+                                    <span class="text-emerald-400">FPB = $6x^2y$</span>
+                                    <span class="text-indigo-400">KPK = $36x^3y^3$</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 3: Sengkedan -->
+                <div id="content-trik2" class="tab-content hidden space-y-4">
+                    <div class="bg-emerald-50/80 p-4 rounded-2xl border border-emerald-100 flex items-start space-x-3">
+                        <i class="fa-solid fa-table-list text-emerald-600 text-lg mt-0.5"></i>
+                        <div class="text-xs text-emerald-950 space-y-1">
+                            <strong class="text-sm block font-bold">Metode Tabel Sengkedan (Serbaguna):</strong>
+                            <p>Membagi semua angka sekaligus dengan bilangan prima ($2, 3, 5, 7, \dots$). Pembagi yang bisa membagi <strong>semua angka sekaligus</strong> dilingkari sebagai pembuat FPB.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 text-xs space-y-3 overflow-x-auto">
+                        <span class="font-bold text-slate-900 text-xs block">Simulasi Tabel Sengkedan untuk $24$, $36$, dan $60$:</span>
+                        <table class="w-full text-center border-collapse border border-slate-200 font-mono text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 font-bold">
+                                    <td class="border border-slate-200 p-2">Pembagi Prima</td>
+                                    <td class="border border-slate-200 p-2">24</td>
+                                    <td class="border border-slate-200 p-2">36</td>
+                                    <td class="border border-slate-200 p-2">60</td>
+                                    <td class="border border-slate-200 p-2">Keterangan</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-emerald-50 font-bold">
+                                    <td class="border border-slate-200 p-2 text-emerald-700">2 (Bisa semua)</td>
+                                    <td class="border border-slate-200 p-2">12</td>
+                                    <td class="border border-slate-200 p-2">18</td>
+                                    <td class="border border-slate-200 p-2">30</td>
+                                    <td class="border border-slate-200 p-2 text-emerald-700">✓ Faktor FPB</td>
+                                </tr>
+                                <tr class="bg-emerald-50 font-bold">
+                                    <td class="border border-slate-200 p-2 text-emerald-700">2 (Bisa semua)</td>
+                                    <td class="border border-slate-200 p-2">6</td>
+                                    <td class="border border-slate-200 p-2">9</td>
+                                    <td class="border border-slate-200 p-2">15</td>
+                                    <td class="border border-slate-200 p-2 text-emerald-700">✓ Faktor FPB</td>
+                                </tr>
+                                <tr class="bg-emerald-50 font-bold">
+                                    <td class="border border-slate-200 p-2 text-emerald-700">3 (Bisa semua)</td>
+                                    <td class="border border-slate-200 p-2">2</td>
+                                    <td class="border border-slate-200 p-2">3</td>
+                                    <td class="border border-slate-200 p-2">5</td>
+                                    <td class="border border-slate-200 p-2 text-emerald-700">✓ Faktor FPB</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-200 p-2 text-slate-500">2</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2">3</td>
+                                    <td class="border border-slate-200 p-2">5</td>
+                                    <td class="border border-slate-200 p-2 text-slate-400">Sebagian saja</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-200 p-2 text-slate-500">3</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2">5</td>
+                                    <td class="border border-slate-200 p-2 text-slate-400">Sebagian saja</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-200 p-2 text-slate-500">5</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2">1</td>
+                                    <td class="border border-slate-200 p-2 text-slate-400">Selesai (Semua 1)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="flex flex-wrap gap-4 pt-2 font-bold text-xs">
+                            <span class="text-emerald-700">FPB = $2 \times 2 \times 3 = 12$</span>
+                            <span class="text-indigo-700">KPK = $2^3 \times 3^2 \times 5 = 360$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content 4: Keajaiban A x B -->
+                <div id="content-trik3" class="tab-content hidden space-y-4">
+                    <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-100 flex items-start space-x-3">
+                        <i class="fa-solid fa-infinity text-amber-600 text-lg mt-0.5"></i>
+                        <div class="text-xs text-amber-950 space-y-1">
+                            <strong class="text-sm block font-bold">Teorema Hubungan Perkalian KPK & FPB:</strong>
+                            <p>Untuk sembarang dua bilangan asli $A$ dan $B$, berlaku rumus mutlak:</p>
+                            <div class="text-center font-bold text-xs sm:text-sm bg-white py-2 px-3 rounded-lg border border-amber-200 text-amber-900 my-1">
+                                $\text{KPK}(A, B) \times \text{FPB}(A, B) = A \times B$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 text-xs space-y-3">
+                        <span class="font-bold text-slate-900 text-sm block">Trik Cepat Menghitung KPK Tanpa Kelipatan:</span>
+                        <p class="text-slate-600 leading-relaxed">
+                            Jika kamu sudah menemukan FPB dengan Trik Selisih, kamu bisa langsung menghitung KPK dengan rumus:
+                        </p>
+                        <div class="p-3.5 bg-slate-900 text-white rounded-xl space-y-1.5 font-mono text-xs">
+                            <p>$$\text{KPK}(A, B) = \frac{A \times B}{\text{FPB}(A, B)}$$</p>
+                            <p class="text-amber-300 pt-1">• Misal $A = 24$, $B = 36$. FPB = $12$.</p>
+                            <p class="text-emerald-400">• $\text{KPK} = \frac{24 \times 36}{12} = 24 \times 3 = 72$ ! (Sangat cepat)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: CONTOH SOAL HOTS & KALKULATOR CERDAS -->
+        <section id="contoh" class="scroll-mt-20 space-y-8">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow">
+                    5
+                </div>
+                <div>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">Soal HOTS / ANBK & Kalkulator Interactive</h2>
+                    <p class="text-xs text-slate-500">Pelajari tipe soal ujian SMP lalu coba angkamu sendiri!</p>
+                </div>
+            </div>
+
+            <!-- Accordion Examples -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-indigo-600"></i> Pembahasan Soal Tipe Ujian SMP & ANBK
+                </h3>
+
+                <!-- Example 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion('acc1')" class="w-full p-4 text-left font-bold text-xs sm:text-sm text-slate-800 hover:bg-slate-50 transition flex items-center justify-between">
+                        <span class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 bg-rose-100 text-rose-700 rounded text-[10px] font-bold">HOTS - Sisa Pembagian</span>
+                            Tentukan bilangan terbesar yang jika membagi 105 bersisa 5 dan membagi 148 bersisa 4!
+                        </span>
+                        <i id="acc1-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform text-xs"></i>
+                    </button>
+                    <div id="acc1" class="hidden p-4 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-700 space-y-2">
+                        <p class="font-bold text-slate-800">Langkah Penyelesaian Solutif:</p>
+                        <p>Jika suatu bilangan $X$ membagi $A$ sisa $s$, maka $X$ membagi habis $(A - s)$.</p>
+                        <ol class="list-decimal list-inside space-y-1 font-mono text-[11px] bg-white p-3 rounded-xl border border-slate-200">
+                            <li>Kurangi angka dengan sisanya:
+                                <br>• $105 - 5 = 100$
+                                <br>• $148 - 4 = 144$
+                            </li>
+                            <li>Cari FPB($100, 144$) dengan <strong>Trik Selisih</strong>:
+                                <br>• Selisih = $144 - 100 = 44$.
+                                <br>• Faktor dari 44 = $\{44, 22, 11, 4, 2, 1\}$.
+                                <br>• Uji 44 (Gagal), Uji 22 (Gagal), Uji 4: $100 \div 4 = 25$ dan $144 \div 4 = 36$ (Pas!).
+                            </li>
+                        </ol>
+                        <p class="text-emerald-700 font-bold">Jadi, bilangan terbesar tersebut adalah 4.</p>
+                    </div>
+                </div>
+
+                <!-- Example 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion('acc2')" class="w-full p-4 text-left font-bold text-xs sm:text-sm text-slate-800 hover:bg-slate-50 transition flex items-center justify-between">
+                        <span class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded text-[10px] font-bold">ANBK - Kalender & Siklus</span>
+                            Lampu Merah A menyala tiap 8 detik, Lampu B tiap 12 detik. Jika menyala bersama jam 08:00, jam berapa menyala bersama lagi?
+                        </span>
+                        <i id="acc2-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform text-xs"></i>
+                    </button>
+                    <div id="acc2" class="hidden p-4 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-700 space-y-2">
+                        <p class="font-bold text-slate-800">Langkah Penyelesaian:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-600">
+                            <li>Kategori perulangan waktu menyala bersama $\rightarrow$ Menggunakan <strong>KPK</strong>.</li>
+                            <li>$\text{KPK}(8, 12) = 24$ detik.</li>
+                            <li>Waktu menyala bersama berikutnya = 08:00:00 + 24 detik = <strong class="text-indigo-700">08:00:24 WIB</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMART CALCULATOR & STEP SOLVER TOOL -->
+            <div id="solver" class="glass-card rounded-3xl p-5 sm:p-7 border-2 border-indigo-200 shadow-xl bg-white space-y-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl gradient-bg text-white flex items-center justify-center text-xl shadow-md">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg">Kalkulator Cerdas & Solver Langkah-Demi-Langkah</h3>
+                        <p class="text-xs text-slate-500">Masukkan 2 atau 3 angka untuk melihat FPB, KPK, dan analisisnya!</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Bilangan Pertama (A)</label>
+                        <input type="number" id="num-a" value="48" min="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm font-bold text-slate-800 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Bilangan Kedua (B)</label>
+                        <input type="number" id="num-b" value="72" min="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm font-bold text-slate-800 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Bilangan Ketiga (C - Opsional)</label>
+                        <input type="number" id="num-c" placeholder="Opsional" min="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm font-bold text-slate-800 outline-none">
+                    </div>
+                </div>
+
+                <button onclick="calculateInteractive()" class="w-full py-3.5 rounded-xl gradient-bg text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Hitung & Tampilkan Analisis Langkah
+                </button>
+
+                <!-- Solver Output Area -->
+                <div id="solver-output" class="hidden space-y-4 pt-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-extrabold">
+                                FPB
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">Faktor Persekutuan Terbesar</span>
+                                <span id="res-fpb" class="text-2xl font-extrabold text-emerald-900">0</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-2xl flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-lg font-extrabold">
+                                KPK
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold text-indigo-800 uppercase tracking-wider block">Kelipatan Persekutuan Terkecil</span>
+                                <span id="res-kpk" class="text-2xl font-extrabold text-indigo-900">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Analysis Box -->
+                    <div class="bg-slate-900 text-slate-100 p-5 rounded-2xl space-y-3 font-mono text-xs overflow-x-auto">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2 text-slate-400">
+                            <span class="font-bold text-amber-400"><i class="fa-solid fa-terminal mr-1"></i> Analisis Langkah Penyelesaian:</span>
+                            <span class="text-[10px]">Real-time Engine</span>
+                        </div>
+                        <div id="solver-steps" class="space-y-2 leading-relaxed">
+                            <!-- Populated via Javascript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-xs">
+        <div class="max-w-5xl mx-auto px-4 space-y-2">
+            <div class="flex justify-center space-x-2 text-slate-400">
+                <i class="fa-solid fa-shapes"></i>
+                <i class="fa-solid fa-calculator"></i>
+                <i class="fa-solid fa-square-root-variable"></i>
+            </div>
+            <p class="font-bold text-slate-700">Materi Interaktif KPK & FPB - Kelas 7 SMP (Fase D)</p>
+            <p class="text-[11px]">Dirancang untuk Penguatan Konsep, Aljabar, Pembelajaran HOTS & Persiapan ANBK.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ==========================================================================
+           1. WARM-UP QUIZ DATA & ENGINE FOR CLASS 7 SMP
+           ========================================================================== */
+        const warmupData = [
+            {
+                id: 1,
+                question: "Berapakah nilai FPB dari bilangan 24 dan 36?",
+                options: ["6", "12", "18", "72"],
+                correct: 1,
+                explanation: "Trik Selisih: $36 - 24 = 12$. Karena $12$ membagi habis $24$ ($24 \\div 12 = 2$) dan $36$ ($36 \\div 12 = 3$), maka FPB-nya langsung $12$!"
+            },
+            {
+                id: 2,
+                question: "Di antara soal cerita berikut, manakah masalah yang penyelesaiannya menggunakan konsep KPK?",
+                options: [
+                    "Membagi 30 apel dan 45 jeruk ke beberapa kantong plastik secara adil",
+                    "Dua siswa latihan futsal tiap 4 hari dan 6 hari sekali, kapan latihan bersama lagi?",
+                    "Memotong pita panjang 120 cm dan 80 cm menjadi potongan terbesar yang sama",
+                    "Membuat kelompok belajar dengan jumlah siswa laki-laki dan perempuan sama rata"
+                ],
+                correct: 1,
+                explanation: "Konsep perulangan waktu berulang (latihan bersama, lampu berkedip, bus berangkat bersama) selalu diselesaikan menggunakan KPK."
+            },
+            {
+                id: 3,
+                question: "Berapakah FPB dari bentuk aljabar $6a^2b$ dan $9ab^2$?",
+                options: ["$3ab$", "$18a^2b^2$", "$3a^2b^2$", "$6ab$"],
+                correct: 0,
+                explanation: "FPB Angka = FPB(6, 9) = 3. FPB Variabel = ambil pangkat terkecil, yaitu $a^1 = a$ dan $b^1 = b$. Jadi FPB = $3ab$."
+            },
+            {
+                id: 4,
+                question: "Berapakah KPK dari suku aljabar $4x^2$ dan $6x$?",
+                options: ["$2x$", "$12x^2$", "$24x^3$", "$12x$"],
+                correct: 1,
+                explanation: "KPK Angka = KPK(4, 6) = 12. KPK Variabel = ambil pangkat terbesar, yaitu $x^2$. Jadi KPK = $12x^2$."
+            }
+        ];
+
+        let userWarmupAnswers = {};
+        let warmupScore = 0;
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            container.innerHTML = '';
+
+            warmupData.forEach((q, idx) => {
+                const isAnswered = userWarmupAnswers[q.id] !== undefined;
+                const userAnswer = userWarmupAnswers[q.id];
+                const isCorrect = userAnswer === q.correct;
+
+                const qCard = document.createElement('div');
+                qCard.className = "bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-3";
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    let btnStyle = "bg-slate-50 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-slate-700";
+                    
+                    if (isAnswered) {
+                        if (optIdx === q.correct) {
+                            btnStyle = "bg-emerald-100 border-emerald-400 text-emerald-900 font-bold";
+                        } else if (optIdx === userAnswer && !isCorrect) {
+                            btnStyle = "bg-rose-100 border-rose-400 text-rose-900 font-bold";
+                        } else {
+                            btnStyle = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                        }
+                    }
+
+                    optionsHTML += `
+                        <button onclick="answerWarmup(${q.id}, ${optIdx})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border ${btnStyle} text-xs font-semibold transition flex items-center justify-between">
+                            <span>${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+                            ${isAnswered && optIdx === q.correct ? '<i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>' : ''}
+                            ${isAnswered && optIdx === userAnswer && !isCorrect ? '<i class="fa-solid fa-circle-xmark text-rose-600 text-sm"></i>' : ''}
+                        </button>
+                    `;
+                });
+
+                let explanationHTML = '';
+                if (isAnswered) {
+                    explanationHTML = `
+                        <div class="mt-3 p-3 rounded-xl text-xs ${isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+                            <strong>${isCorrect ? '✅ Benar!' : '❌ Pembahasan:'}</strong> ${q.explanation}
+                        </div>
+                    `;
+                }
+
+                qCard.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800">Soal ${idx + 1} dari 4</span>
+                        <span class="text-[10px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-bold">Diagnostic Kls 7</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        ${optionsHTML}
+                    </div>
+                    ${explanationHTML}
+                `;
+
+                container.appendChild(qCard);
+            });
+
+            // Update Score Display
+            document.getElementById('warmup-score').innerText = `Skor: ${warmupScore} / 4`;
+
+            // Trigger MathJax typeset for dynamic content
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([container]);
+            }
+        }
+
+        function answerWarmup(qId, selectedIdx) {
+            if (userWarmupAnswers[qId] !== undefined) return;
+            userWarmupAnswers[qId] = selectedIdx;
+            
+            const qObj = warmupData.find(q => q.id === qId);
+            if (qObj.correct === selectedIdx) {
+                warmupScore++;
+            }
+
+            renderWarmup();
+        }
+
+        /* ==========================================================================
+           2. TABS SWITCHER FOR TRICKS
+           ========================================================================== */
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.className = "tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-md";
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        /* ==========================================================================
+           3. ACCORDION TOGGLE
+           ========================================================================== */
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(`${id}-icon`);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        /* ==========================================================================
+           4. MATH HELPER FUNCTIONS & SOLVER ENGINE
+           ========================================================================== */
+        function gcd2(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
+            while (b) {
+                let t = b;
+                b = a % b;
+                a = t;
+            }
+            return a;
+        }
+
+        function lcm2(a, b) {
+            if (a === 0 || b === 0) return 0;
+            return Math.abs((a * b) / gcd2(a, b));
+        }
+
+        function getPrimeFactors(n) {
+            const factors = {};
+            let d = 2;
+            let temp = n;
+            while (temp >= 2) {
+                if (temp % d === 0) {
+                    factors[d] = (factors[d] || 0) + 1;
+                    temp = temp / d;
+                } else {
+                    d++;
+                    if (d * d > temp) {
+                        if (temp > 1) {
+                            factors[temp] = (factors[temp] || 0) + 1;
+                            break;
+                        }
+                    }
+                }
+            }
+            return factors;
+        }
+
+        function formatFactors(factorsObj) {
+            return Object.entries(factorsObj)
+                .map(([p, exp]) => exp > 1 ? `${p}^${exp}` : `${p}`)
+                .join(' \\times ');
+        }
+
+        function calculateInteractive() {
+            const valA = parseInt(document.getElementById('num-a').value);
+            const valB = parseInt(document.getElementById('num-b').value);
+            const valCInput = document.getElementById('num-c').value;
+            const valC = valCInput ? parseInt(valCInput) : null;
+
+            if (isNaN(valA) || isNaN(valB) || valA < 1 || valB < 1) {
+                return;
+            }
+
+            let finalFPB = 0;
+            let finalKPK = 0;
+            let stepsHTML = '';
+
+            if (!valC || isNaN(valC)) {
+                // 2 Numbers
+                finalFPB = gcd2(valA, valB);
+                finalKPK = lcm2(valA, valB);
+
+                const diff = Math.abs(valA - valB);
+                const factorsA = getPrimeFactors(valA);
+                const factorsB = getPrimeFactors(valB);
+
+                stepsHTML += `<p><span class="text-indigo-400 font-bold">1. Faktorisasi Prima:</span></p>`;
+                stepsHTML += `<p>   • $${valA} = ${formatFactors(factorsA)}$</p>`;
+                stepsHTML += `<p>   • $${valB} = ${formatFactors(factorsB)}$</p>`;
+
+                stepsHTML += `<p class="pt-2"><span class="text-amber-400 font-bold">2. Analisis Trik Selisih (FPB):</span></p>`;
+                stepsHTML += `<p>   • Selisih $|${valA} - ${valB}| = ${diff}$</p>`;
+                if (diff === 0) {
+                    stepsHTML += `<p>   • Bilangan sama, FPB = $${valA}$</p>`;
+                } else if (valA % diff === 0 && valB % diff === 0) {
+                    stepsHTML += `<p>   • Karena $${diff}$ membagi habis $${valA}$ dan $${valB}$, maka <strong class="text-emerald-400">FPB = ${diff}</strong>!</p>`;
+                } else {
+                    stepsHTML += `<p>   • Selisih $${diff}$ tidak membagi habis keduanya. Faktor terbesar dari $${diff}$ yang membagi $${valA}$ dan $${valB}$ adalah <strong class="text-emerald-400">${finalFPB}</strong>.</p>`;
+                }
+
+                stepsHTML += `<p class="pt-2"><span class="text-indigo-400 font-bold">3. Analisis Teorema KPK:</span></p>`;
+                stepsHTML += `<p>   • $\\text{KPK} = \\frac{${valA} \\times ${valB}}{\\text{FPB}} = \\frac{${valA * valB}}{${finalFPB}} =$ <strong class="text-indigo-400 font-bold">${finalKPK}</strong></p>`;
+
+            } else {
+                // 3 Numbers
+                finalFPB = gcd2(gcd2(valA, valB), valC);
+                finalKPK = lcm2(lcm2(valA, valB), valC);
+
+                const factorsA = getPrimeFactors(valA);
+                const factorsB = getPrimeFactors(valB);
+                const factorsC = getPrimeFactors(valC);
+
+                stepsHTML += `<p><span class="text-indigo-400 font-bold">1. Faktorisasi Prima 3 Bilangan:</span></p>`;
+                stepsHTML += `<p>   • $${valA} = ${formatFactors(factorsA)}$</p>`;
+                stepsHTML += `<p>   • $${valB} = ${formatFactors(factorsB)}$</p>`;
+                stepsHTML += `<p>   • $${valC} = ${formatFactors(factorsC)}$</p>`;
+
+                stepsHTML += `<p class="pt-2"><span class="text-amber-400 font-bold">2. Pembentukan FPB & KPK:</span></p>`;
+                stepsHTML += `<p>   • FPB = Faktor prima yang ada di KETIGA angka berpangkat terkecil = <strong class="text-emerald-400">${finalFPB}</strong></p>`;
+                stepsHTML += `<p>   • KPK = Seluruh faktor prima berpangkat terbesar = <strong class="text-indigo-400">${finalKPK}</strong></p>`;
+            }
+
+            // Display Results
+            document.getElementById('res-fpb').innerText = finalFPB;
+            document.getElementById('res-kpk').innerText = finalKPK;
+            
+            const stepsElem = document.getElementById('solver-steps');
+            stepsElem.innerHTML = stepsHTML;
+            document.getElementById('solver-output').classList.remove('hidden');
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([stepsElem]);
+            }
+        }
+
+        /* Initial Setup */
+        window.onload = function() {
+            renderWarmup();
+            calculateInteractive();
+        };
+    </script>
+</body>
+</html>
