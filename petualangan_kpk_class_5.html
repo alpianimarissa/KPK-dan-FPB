@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan KPK - Matematika Kelas 5 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Gamification -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Fredoka & Nunito for fun kid-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+        }
+        h1, h2, h3, .font-fun {
+            font-family: 'Fredoka', cursive;
+        }
+        .tree-node {
+            transition: all 0.3s ease;
+        }
+        .tree-node:hover {
+            transform: scale(1.05);
+        }
+        .tab-btn.active {
+            background-color: #0284c7;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .pulse-gentle {
+            animation: pulseGentle 2s infinite;
+        }
+        @keyframes pulseGentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-yellow-400 text-slate-900 p-2.5 rounded-2xl text-2xl font-bold shadow-md">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">Petualangan KPK!</h1>
+                    <p class="text-xs text-sky-100 font-medium">Matematika Kelas 5 SD - Kelipatan Persekutuan Terkecil</p>
+                </div>
+            </div>
+            
+            <div class="mt-2 sm:mt-0 flex items-center space-x-2 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/30 text-sm font-semibold">
+                <i class="fa-solid fa-star text-yellow-300"></i>
+                <span>Skor Warm-Up: <span id="header-score" class="text-yellow-300 font-bold">0</span>/8</span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white/10 backdrop-blur-sm border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-2 flex overflow-x-auto space-x-1 py-2 no-scrollbar">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-yellow-300"></i> 1. Tujuan
+                </button>
+                <button onclick="switchTab('warmup')" id="tab-warmup" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-bolt text-amber-300"></i> 2. Warm-Up (8 Soal)
+                </button>
+                <button onclick="switchTab('koneksi')" id="tab-koneksi" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-earth-americas text-emerald-300"></i> 3. Koneksi Nyata
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-book-open text-pink-300"></i> 4. Konsep & Pohon Faktor
+                </button>
+                <button onclick="switchTab('latihan')" id="tab-latihan" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition flex items-center gap-2 text-white hover:bg-white/20">
+                    <i class="fa-solid fa-pen-ruler text-orange-300"></i> 5. Latihan Terbimbing
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- SECTION 1: TUJUAN PEMBELAJARAN -->
+        <section id="sec-tujuan" class="tab-content block">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-sky-100 mb-6">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-sm">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Modul Pembelajaran</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Tujuan Pembelajaran Hari Ini</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 mb-6 leading-relaxed text-base md:text-lg">
+                    Halo Sobat Matematika! 👋 Selamat datang di petualangan seru memecahkan rahasia angka. Setelah menyelesaikan modul interaktif ini, kamu pasti akan jago dalam:
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-sky-50 p-4 rounded-2xl border border-sky-200 flex items-start gap-3">
+                        <div class="bg-sky-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 mt-1">1</div>
+                        <div>
+                            <h4 class="font-bold text-sky-900 mb-1">Memahami Kelipatan</h4>
+                            <p class="text-sm text-sky-700">Mampu menentukan kelipatan dan kelipatan persekutuan dari dua bilangan dengan cepat.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200 flex items-start gap-3">
+                        <div class="bg-indigo-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 mt-1">2</div>
+                        <div>
+                            <h4 class="font-bold text-indigo-900 mb-1">Mengenal Faktor Prima</h4>
+                            <p class="text-sm text-indigo-700">Memahami bilangan prima dan cara memfaktorkan angka sampai ke bentuk terdasarnya.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 flex items-start gap-3">
+                        <div class="bg-emerald-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 mt-1">3</div>
+                        <div>
+                            <h4 class="font-bold text-emerald-900 mb-1">Mahir Pohon Faktor</h4>
+                            <p class="text-sm text-emerald-700">Membuat pohon faktor dan menuliskan faktorisasi prima menggunakan bentuk pangkat.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-2xl border border-purple-200 flex items-start gap-3">
+                        <div class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 mt-1">4</div>
+                        <div>
+                            <h4 class="font-bold text-purple-900 mb-1">Menentukan KPK</h4>
+                            <p class="text-sm text-purple-700">Menghitung KPK dengan mudah dan menyelesaikan masalah kehidupan sehari-hari!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to action button -->
+                <div class="mt-8 text-center">
+                    <button onclick="switchTab('warmup')" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-900 font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-200 text-lg flex items-center gap-3 mx-auto pulse-gentle">
+                        <span>Ayo Mulai Warm-Up!</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: WARM-UP (8 SOAL) -->
+        <section id="sec-warmup" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-sky-100 mb-6">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Pemanasan Otak</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-slate-800">Warm-Up Perkalian & Kelipatan</h2>
+                    </div>
+                    <div class="bg-sky-50 px-4 py-2 rounded-2xl border border-sky-200 text-sky-800 font-bold text-sm">
+                        Progres: <span id="warmup-progress">0</span> / 8 Selesai
+                    </div>
+                </div>
+
+                <p class="text-slate-600 mb-6">Jawab 8 pertanyaan pemanasan di bawah ini untuk menyegarkan ingatanmu tentang perkalian dan kelipatan dasar!</p>
+
+                <!-- Grid Quiz Cards -->
+                <div id="warmup-quiz-container" class="grid sm:grid-cols-2 gap-4">
+                    <!-- Dynamic cards injected via JavaScript -->
+                </div>
+
+                <!-- Complete Banner -->
+                <div id="warmup-complete-banner" class="hidden mt-8 bg-emerald-100 border border-emerald-300 text-emerald-900 rounded-2xl p-6 text-center">
+                    <i class="fa-solid fa-circle-check text-4xl text-emerald-500 mb-2"></i>
+                    <h3 class="text-2xl font-bold">Luar Biasa! Pemanasan Selesai 🎉</h3>
+                    <p class="text-sm mt-1 text-emerald-700">Otakmu sudah siap untuk mempelajari konsep KPK!</p>
+                    <button onclick="switchTab('koneksi')" class="mt-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow transition inline-flex items-center gap-2">
+                        <span>Lanjut ke Koneksi Nyata</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KONEKSI NYATA -->
+        <section id="sec-koneksi" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-sky-100 mb-6">
+                <div class="mb-6">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Cerita Sehari-Hari</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-1">Di Mana Kita Menggunakan KPK? 🏊‍♂️🎶</h2>
+                </div>
+
+                <!-- Story Box -->
+                <div class="bg-gradient-to-r from-sky-500 to-indigo-600 rounded-3xl p-6 text-white shadow-md mb-8">
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="text-6xl md:text-8xl flex-shrink-0">
+                            🏊‍♀️
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold text-yellow-300 mb-2">Kisah Jadwal Renang Budi dan Siti</h3>
+                            <p class="text-sky-100 leading-relaxed text-sm md:text-base">
+                                Budi berlatih renang setiap <strong class="text-yellow-300">4 hari sekali</strong>. 
+                                Sedangkan Siti berlatih renang setiap <strong class="text-yellow-300">6 hari sekali</strong>.
+                                Jika hari ini (Hari ke-0) mereka berenang bersama-sama di kolam renang, <strong class="underline decoration-yellow-400">pada hari ke berapakah mereka akan berenang bersama-sama lagi?</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Calendar / Timeline Visualization -->
+                <h3 class="font-bold text-lg text-slate-800 mb-3 flex items-center gap-2">
+                    <i class="fa-regular fa-calendar-check text-sky-500"></i> Simulasi Kalender Latihan:
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">Klik tombol di bawah untuk melihat hari-hari Budi dan Siti berenang!</p>
+
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6">
+                    <div class="flex flex-wrap gap-2 justify-between items-center mb-4">
+                        <div class="flex items-center gap-4 text-xs font-bold">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-sky-500 rounded-full inline-block"></span> Budi (Kelipatan 4)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-pink-500 rounded-full inline-block"></span> Siti (Kelipatan 6)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-400 rounded-full inline-block"></span> Bersama Lagi! (KPK)</span>
+                        </div>
+                        <button onclick="resetCalendar()" class="text-xs text-sky-600 hover:text-sky-800 font-bold underline">Reset Simulasi</button>
+                    </div>
+
+                    <!-- Day Grid -->
+                    <div class="grid grid-cols-6 sm:grid-cols-12 gap-2 text-center" id="calendar-grid">
+                        <!-- Javascript will build days 1 to 24 -->
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-2xl text-amber-900 text-sm leading-relaxed mb-6">
+                    <strong class="font-bold">💡 Kesimpulan Cerita:</strong><br>
+                    Hari Budi berenang: <strong>4, 8, <span class="bg-amber-300 px-1 rounded">12</span>, 16, 20, <span class="bg-amber-300 px-1 rounded">24</span>, ...</strong><br>
+                    Hari Siti berenang: <strong>6, <span class="bg-amber-300 px-1 rounded">12</span>, 18, <span class="bg-amber-300 px-1 rounded">24</span>, ...</strong><br>
+                    Mereka berenang bersama pada hari ke-<strong>12</strong> dan <strong>24</strong>. 
+                    Hari paling awal (terkecil) mereka berenang bersama adalah hari ke-<strong>12</strong>. Angka <strong>12</strong> inilah yang dinamakan <strong>Kelipatan Persekutuan Terkecil (KPK)</strong> dari 4 dan 6!
+                </div>
+
+                <div class="text-center">
+                    <button onclick="switchTab('materi')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-6 py-3 rounded-2xl shadow transition inline-flex items-center gap-2">
+                        <span>Pelajari Konsep Lengkapnya</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: MATERI DAN KONSEP LENGKAP -->
+        <section id="sec-materi" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-sky-100 mb-6 space-y-8">
+                
+                <!-- Title Header -->
+                <div class="border-b pb-4 border-slate-100">
+                    <span class="bg-pink-100 text-pink-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Konsep Utama</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-1">Penjelasan Lengkap KPK & Pohon Faktor</h2>
+                </div>
+
+                <!-- Sub-Konsep 1: Kelipatan -->
+                <div class="bg-sky-50 rounded-2xl p-5 border border-sky-100">
+                    <h3 class="text-xl font-bold text-sky-900 flex items-center gap-2 mb-2">
+                        <span class="bg-sky-500 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">1</span>
+                        Apa itu Kelipatan & Kelipatan Persekutuan?
+                    </h3>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-3">
+                        • <strong>Kelipatan</strong> adalah hasil mengalikan suatu bilangan dengan bilangan asli (1, 2, 3, 4, dst).<br>
+                        • <strong>Kelipatan Persekutuan</strong> adalah kelipatan yang <i>sama</i> dimiliki oleh dua bilangan atau lebih.<br>
+                        • <strong>KPK</strong> adalah kelipatan persekutuan yang nilainya <i>paling kecil</i> di antara kelipatan persekutuan yang ada (selain 0).
+                    </p>
+                </div>
+
+                <!-- Sub-Konsep 2: Bilangan Prima & Faktor Prima -->
+                <div class="bg-purple-50 rounded-2xl p-5 border border-purple-100">
+                    <h3 class="text-xl font-bold text-purple-900 flex items-center gap-2 mb-2">
+                        <span class="bg-purple-500 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">2</span>
+                        Mengenal Bilangan Prima
+                    </h3>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-3">
+                        <strong>Bilangan Prima</strong> adalah bilangan yang hanya punya 2 faktor: yaitu angka <strong>1</strong> dan <strong>dirinya sendiri</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="text-xs font-bold text-slate-500">Contoh Bilangan Prima Terkecil:</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">2</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">3</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">5</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">7</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">11</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">13</span>
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">17</span>
+                        <span class="text-xs text-slate-400 font-semibold">...dst</span>
+                    </div>
+                </div>
+
+                <!-- Sub-Konsep 3: Interactive Pohon Faktor Explorer -->
+                <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200">
+                    <h3 class="text-xl font-bold text-amber-900 flex items-center gap-2 mb-2">
+                        <span class="bg-amber-500 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">3</span>
+                        Penggunaan Pohon Faktor (Interactive Tool)
+                    </h3>
+                    <p class="text-slate-700 text-sm mb-4">
+                        Pohon faktor digunakan untuk membagi bilangan secara terus-menerus dengan **bilangan prima terkecil** (2, 3, 5...) sampai sisa akhirnya berupa bilangan prima.
+                    </p>
+
+                    <!-- Pohon Faktor Visualizer Widget -->
+                    <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <label for="tree-number-select" class="text-sm font-bold text-slate-700">Pilih Contoh Angka:</label>
+                            <select id="tree-number-select" onchange="renderFactorTree()" class="bg-slate-100 border border-slate-300 font-bold text-slate-800 rounded-xl px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                                <option value="12">12</option>
+                                <option value="18" selected>18</option>
+                                <option value="24">24</option>
+                                <option value="30">30</option>
+                                <option value="36">36</option>
+                            </select>
+                        </div>
+
+                        <!-- Tree Display Area -->
+                        <div id="tree-display" class="py-4 flex flex-col items-center justify-center min-h-[220px]">
+                            <!-- Dynamic SVG / CSS Tree renders here -->
+                        </div>
+
+                        <div id="tree-explanation" class="mt-3 p-3 bg-amber-100/60 rounded-xl text-xs sm:text-sm text-amber-900 font-medium text-center">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-Konsep 4: Golden Rules KPK -->
+                <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-200">
+                    <h3 class="text-xl font-bold text-emerald-900 flex items-center gap-2 mb-3">
+                        <span class="bg-emerald-500 text-white w-7 h-7 rounded-lg flex items-center justify-center text-sm">4</span>
+                        Aturan Emas Menentukan KPK dari Faktorisasi Prima
+                    </h3>
+
+                    <div class="bg-white p-4 rounded-2xl border border-emerald-200 mb-4 shadow-sm">
+                        <p class="font-bold text-emerald-800 text-base mb-2">⭐ Rumus Rahasia KPK:</p>
+                        <blockquote class="text-sm text-slate-700 bg-emerald-50 p-3 rounded-xl border-l-4 border-emerald-500 italic">
+                            "KPK = Ambil <strong>SEMUA FAKTOR PRIMA</strong>. Jika ada faktor yang sama, pilih yang <strong>PANGKATNYA TERBESAR</strong>, lalu kalikan semuanya!"
+                        </blockquote>
+                    </div>
+
+                    <!-- Example Walkthrough -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-slate-800 text-sm">🔍 Contoh Soal: Cari KPK dari 12 dan 18</h4>
+                        
+                        <div class="grid sm:grid-cols-2 gap-3 text-xs md:text-sm">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="font-bold text-sky-700">Faktorisasi Prima 12:</span><br>
+                                12 = 2 × 2 × 3 = <strong class="text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded">2² × 3</strong>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="font-bold text-pink-700">Faktorisasi Prima 18:</span><br>
+                                18 = 2 × 3 × 3 = <strong class="text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded">2 × 3²</strong>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-100 text-emerald-900 p-3 rounded-xl text-xs md:text-sm">
+                            <p class="font-bold mb-1">Langkah Penyelesaian:</p>
+                            • Faktor prima yang ada: angka <strong>2</strong> dan <strong>3</strong>.<br>
+                            • Pangkat terbesar untuk 2 adalah <strong class="text-emerald-700">2²</strong>.<br>
+                            • Pangkat terbesar untuk 3 adalah <strong class="text-emerald-700">3²</strong>.<br>
+                            • Jadi, <strong>KPK = 2² × 3² = 4 × 9 = 36</strong>! 🎉
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="switchTab('latihan')" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg transition inline-flex items-center gap-2">
+                        <span>Uji Kemampuanmu di Latihan Terbimbing!</span>
+                        <i class="fa-solid fa-pencil"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: LATIHAN TERBIMBING -->
+        <section id="sec-latihan" class="tab-content hidden">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-sky-100 mb-6 space-y-8">
+                
+                <div>
+                    <span class="bg-orange-100 text-orange-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Ayo Berlatih</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-1">Latihan Terbimbing (Step-by-Step)</h2>
+                    <p class="text-slate-600 text-sm mt-1">Isi bagian yang kosong untuk menyelesaikan soal secara bertahap!</p>
+                </div>
+
+                <!-- SOAL 1 -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-sky-500 text-white font-bold text-xs px-3 py-1 rounded-lg">Soal 1 (Latihan Dasar)</span>
+                        <button onclick="toggleHint('hint-1')" class="text-xs text-sky-600 hover:text-sky-800 font-bold flex items-center gap-1">
+                            <i class="fa-regular fa-lightbulb"></i> <span id="hint-1-txt">Lihat Petunjuk</span>
+                        </button>
+                    </div>
+                    
+                    <h3 class="font-bold text-slate-800 text-base md:text-lg mb-3">Tentukan KPK dari 8 dan 12!</h3>
+
+                    <div id="hint-1" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-900 text-xs p-3 rounded-xl mb-4">
+                        💡 <strong>Petunjuk:</strong> 8 = 2 × 2 × 2 = 2³, sedangkan 12 = 2² × 3. Pilih pangkat terbesar dari 2 dan sertakan angka 3.
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center gap-2">
+                            <span>• Faktorisasi Prima 8 = 2<sup>3</sup> = </span>
+                            <span class="font-bold text-sky-700">8</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-wrap items-center gap-2">
+                            <span>• Faktorisasi Prima 12 = 2<sup>2</sup> × 3 = </span>
+                            <span class="font-bold text-sky-700">12</span>
+                        </div>
+                        <div class="bg-sky-100 p-4 rounded-xl border border-sky-200 flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-slate-800">• Hitung KPK = 2<sup>3</sup> × 3 = </span>
+                            <input type="number" id="ans-1" placeholder="?" class="w-20 px-3 py-1.5 border-2 border-sky-400 rounded-lg text-center font-bold text-slate-800 focus:outline-none focus:border-sky-600">
+                            <button onclick="checkPractice(1, 24)" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-1.5 rounded-lg font-bold text-xs transition">Cek Jawaban</button>
+                        </div>
+                    </div>
+                    <div id="feedback-1" class="mt-3 text-xs font-bold"></div>
+                </div>
+
+                <!-- SOAL 2 -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-indigo-500 text-white font-bold text-xs px-3 py-1 rounded-lg">Soal 2 (Lengkapkan Faktorisasi)</span>
+                        <button onclick="toggleHint('hint-2')" class="text-xs text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1">
+                            <i class="fa-regular fa-lightbulb"></i> <span id="hint-2-txt">Lihat Petunjuk</span>
+                        </button>
+                    </div>
+                    
+                    <h3 class="font-bold text-slate-800 text-base md:text-lg mb-3">Tentukan KPK dari 15 dan 20!</h3>
+
+                    <div id="hint-2" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-900 text-xs p-3 rounded-xl mb-4">
+                        💡 <strong>Petunjuk:</strong> 15 = 3 × 5. 20 = 2² × 5. KPK = 2² × 3 × 5.
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span>15 = 3 × 5</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span>20 = 2<sup>2</sup> × 5</span>
+                        </div>
+                        <div class="bg-indigo-100 p-4 rounded-xl border border-indigo-200 space-y-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-slate-800">Maka KPK = 2<sup>2</sup> × 3 × 5 = </span>
+                                <input type="number" id="ans-2" placeholder="?" class="w-20 px-3 py-1.5 border-2 border-indigo-400 rounded-lg text-center font-bold text-slate-800 focus:outline-none focus:border-indigo-600">
+                                <button onclick="checkPractice(2, 60)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-1.5 rounded-lg font-bold text-xs transition">Cek Jawaban</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-2" class="mt-3 text-xs font-bold"></div>
+                </div>
+
+                <!-- SOAL 3 (Cerita) -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-emerald-500 text-white font-bold text-xs px-3 py-1 rounded-lg">Soal 3 (Soal Cerita Tantangan)</span>
+                        <button onclick="toggleHint('hint-3')" class="text-xs text-emerald-600 hover:text-emerald-800 font-bold flex items-center gap-1">
+                            <i class="fa-regular fa-lightbulb"></i> <span id="hint-3-txt">Lihat Petunjuk</span>
+                        </button>
+                    </div>
+                    
+                    <h3 class="font-bold text-slate-800 text-base md:text-lg mb-2">Lampu Hias Taman 🚨</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                        Lampu Merah menyala setiap <strong>10 detik</strong> sekali. Lampu Hijau menyala setiap <strong>15 detik</strong> sekali. 
+                        Jika kedua lampu menyala bersamaan pada detik ke-0, detik ke berapakah kedua lampu akan menyala bersamaan lagi untuk pertama kalinya?
+                    </p>
+
+                    <div id="hint-3" class="hidden bg-yellow-50 border border-yellow-200 text-yellow-900 text-xs p-3 rounded-xl mb-4">
+                        💡 <strong>Petunjuk:</strong> Ini adalah masalah KPK! Cari KPK dari 10 (2 × 5) dan 15 (3 × 5). KPK = 2 × 3 × 5.
+                    </div>
+
+                    <div class="bg-emerald-100 p-4 rounded-xl border border-emerald-200 flex flex-wrap items-center gap-2 text-sm">
+                        <span class="font-bold text-slate-800">Kedua lampu menyala bersama pada detik ke-</span>
+                        <input type="number" id="ans-3" placeholder="?" class="w-20 px-3 py-1.5 border-2 border-emerald-400 rounded-lg text-center font-bold text-slate-800 focus:outline-none focus:border-emerald-600">
+                        <span class="font-bold text-slate-800">detik.</span>
+                        <button onclick="checkPractice(3, 30)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1.5 rounded-lg font-bold text-xs transition">Cek Jawaban</button>
+                    </div>
+                    <div id="feedback-3" class="mt-3 text-xs font-bold"></div>
+                </div>
+
+                <!-- Graduation Banner -->
+                <div id="practice-complete-banner" class="hidden bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-400 text-slate-900 p-6 rounded-3xl text-center shadow-lg">
+                    <div class="text-5xl mb-2">🎓🏆</div>
+                    <h3 class="text-2xl md:text-3xl font-bold">Selamat! Kamu Lulus Petualangan KPK!</h3>
+                    <p class="text-sm font-semibold mt-1 max-w-lg mx-auto">Kamu sudah berhasil memahami kelipatan, faktor prima, pohon faktor, hingga menyelesaikan soal cerita KPK secara tepat!</p>
+                    <button onclick="location.reload()" class="mt-4 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Petualangan
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-4 text-xs">
+        <div class="max-w-5xl mx-auto px-4">
+            <p>Petualangan Interaktif Matematika Kelas 5 SD - Pembelajaran KPK © 2026</p>
+            <p class="mt-1 text-slate-500">Didesain ramah anak, mudah diakses, dan menyenangkan!</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. TAB NAVIGATION SYSTEM ---
+        function switchTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+            // Show current tab content
+            const target = document.getElementById('sec-' + tabId);
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('block');
+            }
+
+            // Update tab button active styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-white');
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            if(activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-white');
+            }
+
+            // Scroll top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 2. WARM-UP QUIZ DATA & LOGIC (8 QUESTIONS) ---
+        const warmupData = [
+            { id: 1, q: "3 × 4 = ...", options: [10, 12, 14, 15], ans: 12 },
+            { id: 2, q: "Kelipatan pertama dari 5 setelah angka 5 adalah?", options: [8, 10, 12, 15], ans: 10 },
+            { id: 3, q: "6 × 7 = ...", options: [36, 42, 48, 54], ans: 42 },
+            { id: 4, q: "Berikut yang merupakan 3 kelipatan pertama dari 4 adalah...", options: ["2, 4, 6", "4, 8, 12", "4, 6, 8", "1, 2, 4"], ans: "4, 8, 12" },
+            { id: 5, q: "Apakah 15 merupakan kelipatan dari 3?", options: ["Ya", "Tidak"], ans: "Ya" },
+            { id: 6, q: "8 × 9 = ...", options: [64, 72, 80, 81], ans: 72 },
+            { id: 7, q: "Kelipatan dari 10 yang terletak di antara 15 dan 35 adalah...", options: ["20 dan 30", "10 dan 20", "25 dan 30", "30 dan 40"], ans: "20 dan 30" },
+            { id: 8, q: "7 × 8 = ...", options: [48, 54, 56, 63], ans: 56 }
+        ];
+
+        let warmupSolved = 0;
+        let warmupScores = 0;
+
+        function initWarmup() {
+            const container = document.getElementById('warmup-quiz-container');
+            container.innerHTML = '';
+
+            warmupData.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-between";
+                card.id = `warmup-card-${q.id}`;
+
+                let optionsHtml = q.options.map(opt => `
+                    <button onclick="checkWarmupAnswer(${q.id}, '${opt}', this)" className="" class="warmup-opt-btn w-full text-left bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-semibold py-2 px-3 rounded-xl text-xs transition flex justify-between items-center mb-1.5">
+                        <span>${opt}</span>
+                        <i class="fa-regular fa-circle text-slate-300"></i>
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-md">Soal #${idx+1}</span>
+                            <span id="status-icon-${q.id}"></span>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-3">${q.q}</h4>
+                        <div class="space-y-1" id="opts-container-${q.id}">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                    <div id="feedback-w-${q.id}" class="mt-2 text-[11px] font-bold hidden"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkWarmupAnswer(qId, selectedOpt, btn) {
+            const q = warmupData.find(item => item.id === qId);
+            const container = document.getElementById(`opts-container-${qId}`);
+            const feedback = document.getElementById(`feedback-w-${qId}`);
+            const statusIcon = document.getElementById(`status-icon-${qId}`);
+            
+            // Disable all buttons in this card
+            const allBtns = container.querySelectorAll('.warmup-opt-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedOpt == q.ans) {
+                btn.classList.remove('bg-white', 'hover:bg-sky-50');
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                btn.querySelector('i').className = "fa-solid fa-circle-check text-white";
+                
+                feedback.innerHTML = "<span class='text-emerald-600'>✅ Benar sekali! Great job!</span>";
+                feedback.classList.remove('hidden');
+                statusIcon.innerHTML = "<i class='fa-solid fa-check text-emerald-500'></i>";
+                
+                warmupScores++;
+                confetti({ particleCount: 25, spread: 40, origin: { y: 0.7 } });
+            } else {
+                btn.classList.remove('bg-white', 'hover:bg-sky-50');
+                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-600');
+                btn.querySelector('i').className = "fa-solid fa-circle-xmark text-white";
+
+                feedback.innerHTML = `<span class='text-rose-600'>❌ Kurang tepat. Jawaban benar: ${q.ans}</span>`;
+                feedback.classList.remove('hidden');
+                statusIcon.innerHTML = "<i class='fa-solid fa-xmark text-rose-500'></i>";
+            }
+
+            warmupSolved++;
+            document.getElementById('header-score').innerText = warmupScores;
+            document.getElementById('warmup-progress').innerText = warmupSolved;
+
+            if (warmupSolved === 8) {
+                document.getElementById('warmup-complete-banner').classList.remove('hidden');
+            }
+        }
+
+        // --- 3. REAL-WORLD CALENDAR INTERACTIVE SIMULATION ---
+        function initCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            for (let day = 1; day <= 24; day++) {
+                const dayBox = document.createElement('div');
+                dayBox.id = `cal-day-${day}`;
+                dayBox.className = "p-2 bg-white rounded-xl border border-slate-200 flex flex-col items-center justify-center cursor-pointer transition hover:shadow-md";
+                
+                const isBudi = (day % 4 === 0);
+                const isSiti = (day % 6 === 0);
+
+                let badgeHtml = '';
+                if (isBudi && isSiti) {
+                    badgeHtml = `<span class="mt-1 w-3 h-3 bg-amber-400 rounded-full animate-bounce" title="Berenang Bersama!"></span>`;
+                } else if (isBudi) {
+                    badgeHtml = `<span class="mt-1 w-2.5 h-2.5 bg-sky-500 rounded-full" title="Budi"></span>`;
+                } else if (isSiti) {
+                    badgeHtml = `<span class="mt-1 w-2.5 h-2.5 bg-pink-500 rounded-full" title="Siti"></span>`;
+                } else {
+                    badgeHtml = `<span class="mt-1 w-2.5 h-2.5 bg-transparent rounded-full"></span>`;
+                }
+
+                dayBox.innerHTML = `
+                    <span class="text-xs font-bold text-slate-700">Hari ${day}</span>
+                    ${badgeHtml}
+                `;
+
+                dayBox.onclick = () => highlightDay(day, isBudi, isSiti);
+                grid.appendChild(dayBox);
+            }
+        }
+
+        function highlightDay(day, isBudi, isSiti) {
+            let msg = `Hari ke-${day}: `;
+            if (isBudi && isSiti) {
+                msg += "🎉 KEDUA-DUANYA BERENANG BERSAMA! (Kelipatan dari 4 & 6)";
+                confetti({ particleCount: 30, spread: 50 });
+            } else if (isBudi) {
+                msg += "🏊‍♂️ Hari Budi berlatih (Kelipatan 4)";
+            } else if (isSiti) {
+                msg += "🏊‍♀️ Hari Siti berlatih (Kelipatan 6)";
+            } else {
+                msg += "😴 Hari Istirahat (Bukan kelipatan 4 atau 6)";
+            }
+            alert(msg); // friendly custom highlight standard
+        }
+
+        function resetCalendar() {
+            initCalendar();
+        }
+
+        // --- 4. POHON FAKTOR GENERATOR INTERACTIVE ---
+        const treeData = {
+            "12": {
+                html: `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-amber-500 text-white font-bold w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-md">12</div>
+                        <div class="text-slate-400 text-xs font-bold">/ &nbsp; \\</div>
+                        <div class="flex gap-12 items-center">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">6</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-16">/ &nbsp; \\</div>
+                        <div class="flex gap-8 items-center ml-16">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                        </div>
+                    </div>
+                `,
+                exp: "Faktorisasi Prima 12 = <strong class='text-purple-700'>2 × 2 × 3 = 2² × 3</strong> (Lingkaran ungu adalah faktor prima)"
+            },
+            "18": {
+                html: `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-amber-500 text-white font-bold w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-md">18</div>
+                        <div class="text-slate-400 text-xs font-bold">/ &nbsp; \\</div>
+                        <div class="flex gap-12 items-center">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">9</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-16">/ &nbsp; \\</div>
+                        <div class="flex gap-8 items-center ml-16">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                        </div>
+                    </div>
+                `,
+                exp: "Faktorisasi Prima 18 = <strong class='text-purple-700'>2 × 3 × 3 = 2 × 3²</strong>"
+            },
+            "24": {
+                html: `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-amber-500 text-white font-bold w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-md">24</div>
+                        <div class="text-slate-400 text-xs font-bold">/ &nbsp; \\</div>
+                        <div class="flex gap-12 items-center">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">12</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-16">/ &nbsp; \\</div>
+                        <div class="flex gap-8 items-center ml-16">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">6</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-28">/ &nbsp; \\</div>
+                        <div class="flex gap-6 items-center ml-28">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                        </div>
+                    </div>
+                `,
+                exp: "Faktorisasi Prima 24 = <strong class='text-purple-700'>2 × 2 × 2 × 3 = 2³ × 3</strong>"
+            },
+            "30": {
+                html: `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-amber-500 text-white font-bold w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-md">30</div>
+                        <div class="text-slate-400 text-xs font-bold">/ &nbsp; \\</div>
+                        <div class="flex gap-12 items-center">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">15</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-16">/ &nbsp; \\</div>
+                        <div class="flex gap-8 items-center ml-16">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">5</div>
+                        </div>
+                    </div>
+                `,
+                exp: "Faktorisasi Prima 30 = <strong class='text-purple-700'>2 × 3 × 5</strong>"
+            },
+            "36": {
+                html: `
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="bg-amber-500 text-white font-bold w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-md">36</div>
+                        <div class="text-slate-400 text-xs font-bold">/ &nbsp; \\</div>
+                        <div class="flex gap-12 items-center">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">18</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-16">/ &nbsp; \\</div>
+                        <div class="flex gap-8 items-center ml-16">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">2</div>
+                            <div class="bg-sky-500 text-white font-bold w-10 h-10 rounded-2xl flex items-center justify-center text-sm shadow">9</div>
+                        </div>
+                        <div class="text-slate-400 text-xs font-bold ml-28">/ &nbsp; \\</div>
+                        <div class="flex gap-6 items-center ml-28">
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                            <div class="bg-purple-600 text-white font-bold w-10 h-10 rounded-full flex items-center justify-center text-sm shadow">3</div>
+                        </div>
+                    </div>
+                `,
+                exp: "Faktorisasi Prima 36 = <strong class='text-purple-700'>2 × 2 × 3 × 3 = 2² × 3²</strong>"
+            }
+        };
+
+        function renderFactorTree() {
+            const val = document.getElementById('tree-number-select').value;
+            const data = treeData[val];
+            if(data) {
+                document.getElementById('tree-display').innerHTML = data.html;
+                document.getElementById('tree-explanation').innerHTML = data.exp;
+            }
+        }
+
+        // --- 5. GUIDED PRACTICE LOGIC ---
+        let solvedPracticeCount = 0;
+
+        function toggleHint(hintId) {
+            const hintEl = document.getElementById(hintId);
+            const txtEl = document.getElementById(hintId + '-txt');
+            if (hintEl.classList.contains('hidden')) {
+                hintEl.classList.remove('hidden');
+                if (txtEl) txtEl.innerText = "Sembunyikan Petunjuk";
+            } else {
+                hintEl.classList.add('hidden');
+                if (txtEl) txtEl.innerText = "Lihat Petunjuk";
+            }
+        }
+
+        function checkPractice(qNum, correctVal) {
+            const inputEl = document.getElementById(`ans-${qNum}`);
+            const feedbackEl = document.getElementById(`feedback-${qNum}`);
+            const userAns = parseInt(inputEl.value.trim());
+
+            if (isNaN(userAns)) {
+                feedbackEl.className = "mt-3 text-xs font-bold text-amber-600";
+                feedbackEl.innerText = "⚠️ Masukkan angkanya dulu ya!";
+                return;
+            }
+
+            if (userAns === correctVal) {
+                feedbackEl.className = "mt-3 text-xs font-bold text-emerald-600 bg-emerald-50 p-2 rounded-lg border border-emerald-200 inline-block";
+                feedbackEl.innerHTML = "🎉 Jawabanmu BENAR SEKALI! Luar biasa!";
+                inputEl.disabled = true;
+                confetti({ particleCount: 30, spread: 50 });
+
+                solvedPracticeCount++;
+                if (solvedPracticeCount >= 3) {
+                    document.getElementById('practice-complete-banner').classList.remove('hidden');
+                }
+            } else {
+                feedbackEl.className = "mt-3 text-xs font-bold text-rose-600 bg-rose-50 p-2 rounded-lg border border-rose-200 inline-block";
+                feedbackEl.innerHTML = "❌ Masih belum tepat. Coba hitung lagi atau gunakan petunjuk di atas!";
+            }
+        }
+
+        // --- INITIALIZATION ON WINDOW LOAD ---
+        window.onload = function() {
+            initWarmup();
+            initCalendar();
+            renderFactorTree();
+        };
+    </script>
+</body>
+</html>
