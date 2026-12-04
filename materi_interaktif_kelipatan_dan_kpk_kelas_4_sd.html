@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Kelipatan & KPK - Matematika Kelas 4 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito (Ramah anak & sangat jelas terbaca) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Animasi halus untuk perpindahan tab */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2s infinite ease-in-out;
+        }
+
+        /* Kustomisasi scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b-2 border-sky-100">
+        <div class="max-w-5xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Judul & Identitas -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-200">
+                        <i data-lucide="calculator" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 bg-sky-100 px-2.5 py-0.5 rounded-full">Matematika Kelas 4 SD</span>
+                        <h1 class="text-lg md:text-xl font-black text-slate-800 leading-tight mt-0.5">Kelipatan & Mengenal KPK</h1>
+                    </div>
+                </div>
+
+                <!-- Indikator Progres -->
+                <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl self-start md:self-auto">
+                    <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
+                    <span class="text-sm font-bold text-slate-600">Langkah:</span>
+                    <span id="step-indicator" class="text-sm font-black text-blue-600">1 / 5</span>
+                </div>
+            </div>
+
+            <!-- Menu Tahapan Belajar -->
+            <nav class="flex overflow-x-auto gap-2 mt-3 pb-1 no-scrollbar" id="nav-tabs">
+                <button onclick="switchTab(0)" class="nav-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition-all bg-blue-600 text-white shadow-md shadow-blue-200">
+                    <i data-lucide="target" class="w-4 h-4"></i> 1. Tujuan
+                </button>
+                <button onclick="switchTab(1)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-sky-50 border border-slate-200">
+                    <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i> 2. Warm-Up
+                </button>
+                <button onclick="switchTab(2)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-sky-50 border border-slate-200">
+                    <i data-lucide="bus" class="w-4 h-4 text-emerald-500"></i> 3. Koneksi Nyata
+                </button>
+                <button onclick="switchTab(3)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-sky-50 border border-slate-200">
+                    <i data-lucide="book-open" class="w-4 h-4 text-purple-500"></i> 4. Materi & Contoh
+                </button>
+                <button onclick="switchTab(4)" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-sky-50 border border-slate-200">
+                    <i data-lucide="pencil-ruler" class="w-4 h-4 text-rose-500"></i> 5. Latihan Terbimbing
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 md:py-8">
+
+        <!-- =========================================================
+             TAHAP 1: TUJUAN PEMBELAJARAN
+             ========================================================= -->
+        <section id="tab-0" class="tab-content active">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-sky-100/80 border-2 border-sky-100">
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
+                    <div class="w-24 h-24 rounded-3xl bg-amber-100 flex items-center justify-center text-amber-500 shrink-0 animate-bounce-gentle">
+                        <i data-lucide="compass" class="w-14 h-14"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-extrabold uppercase tracking-wide mb-2">Selamat Datang, Petualang Matematika!</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-800">Apa yang Akan Kita Pelajari Hari Ini?</h2>
+                        <p class="text-slate-600 mt-2 text-base md:text-lg">Hari ini kita akan berlatih melompat bersama angka-angka dan menemukan rahasia waktu pertemuan yang sama!</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <!-- Tujuan 1 -->
+                    <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-100 hover:border-sky-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500 text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">1</div>
+                        <h3 class="font-extrabold text-slate-800 text-lg mb-1">Mengenal Kelipatan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Siswa mampu menentukan kelipatan suatu bilangan menggunakan lompatan bilangan dan perkalian.</p>
+                    </div>
+
+                    <!-- Tujuan 2 -->
+                    <div class="bg-emerald-50 rounded-2xl p-5 border-2 border-emerald-100 hover:border-emerald-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">2</div>
+                        <h3 class="font-extrabold text-slate-800 text-lg mb-1">Kelipatan Persekutuan</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Siswa mampu menemukan angka kelipatan yang sama dari dua buah bilangan berbeda.</p>
+                    </div>
+
+                    <!-- Tujuan 3 -->
+                    <div class="bg-purple-50 rounded-2xl p-5 border-2 border-purple-100 hover:border-purple-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500 text-white font-black flex items-center justify-center text-lg mb-3 shadow-sm">3</div>
+                        <h3 class="font-extrabold text-slate-800 text-lg mb-1">Mengenal KPK</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Siswa mampu menentukan Kelipatan Persekutuan Terkecil (KPK) untuk menyelesaikan masalah sehari-hari.</p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50/70 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-4 border border-blue-100">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-blue-600 shrink-0"></i>
+                        <p class="text-sm font-bold text-slate-700">Sudah siap memulai petualangan belajarmu?</p>
+                    </div>
+                    <button onclick="switchTab(1)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-blue-200 transition-all cursor-pointer">
+                        Mulai Pemanasan (Warm-Up) <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAHAP 2: WARM-UP (PEMANASAN INTERAKTIF)
+             ========================================================= -->
+        <section id="tab-1" class="tab-content">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-sky-100/80 border-2 border-orange-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-extrabold uppercase tracking-wide">Pemanasan Otak</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-2">Ayo Bantu Katak Melompat! 🐸</h2>
+                <p class="text-slate-600 text-base mb-6">Sebelum masuk ke materi utama, yuk ingat kembali cara berhitung loncat! Pilih jarak lompatan katak di bawah ini, lalu tekan tombol lompat untuk melihat angka berapa saja yang diinjak katak.</p>
+
+                <!-- Kontrol Pemanasan -->
+                <div class="bg-orange-50 rounded-2xl p-5 border-2 border-orange-200 mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <label class="block text-sm font-extrabold text-slate-700 mb-2">Pilih Jarak Lompatan Katak:</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setFrogStep(2)" id="step-btn-2" class="frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-orange-500 text-white shadow-sm transition-all">Loncat 2</button>
+                                <button onclick="setFrogStep(3)" id="step-btn-3" class="frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-white text-slate-700 border border-orange-200 hover:bg-orange-100 transition-all">Loncat 3</button>
+                                <button onclick="setFrogStep(4)" id="step-btn-4" class="frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-white text-slate-700 border border-orange-200 hover:bg-orange-100 transition-all">Loncat 4</button>
+                                <button onclick="setFrogStep(5)" id="step-btn-5" class="frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-white text-slate-700 border border-orange-200 hover:bg-orange-100 transition-all">Loncat 5</button>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="jumpFrog()" id="btn-jump" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold flex items-center gap-2 shadow-md shadow-emerald-200 transition-all">
+                                <i data-lucide="play" class="w-4 h-4"></i> Lompat!
+                            </button>
+                            <button onclick="resetFrog()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-600 font-bold border border-slate-200 transition-all" title="Ulangi">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Batu Loncatan 1 - 20 -->
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-2.5" id="frog-stones">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+
+                    <!-- Hasil Jejak Lompatan -->
+                    <div class="mt-5 bg-white rounded-xl p-4 border border-orange-200">
+                        <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1">Angka yang Diinjak Katak (Loncat <span id="current-step-label">2</span>):</p>
+                        <div id="frog-trail" class="text-lg font-black text-orange-600 min-h-[28px]">
+                            Belum melompat. Tekan tombol "Lompat!" ya!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Kuis Pemanasan -->
+                <div class="bg-sky-50 rounded-2xl p-5 border-2 border-sky-200 mb-6">
+                    <h3 class="font-extrabold text-slate-800 text-base mb-2 flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-5 h-5 text-sky-600"></i> Pertanyaan Pemanasan:
+                    </h3>
+                    <p class="text-slate-700 text-sm mb-3">Jika katak melompat sejauh <span class="font-extrabold text-sky-700">3 langkah</span> setiap kali melompat, angka berapa yang diinjak pada lompatan ke-4?</p>
+                    <div class="flex flex-wrap gap-2" id="warmup-quiz-options">
+                        <button onclick="checkWarmupQuiz(9, this)" class="px-4 py-2 rounded-xl bg-white border-2 border-sky-200 font-extrabold text-slate-700 hover:bg-sky-100 transition-all">9</button>
+                        <button onclick="checkWarmupQuiz(12, this)" class="px-4 py-2 rounded-xl bg-white border-2 border-sky-200 font-extrabold text-slate-700 hover:bg-sky-100 transition-all">12</button>
+                        <button onclick="checkWarmupQuiz(15, this)" class="px-4 py-2 rounded-xl bg-white border-2 border-sky-200 font-extrabold text-slate-700 hover:bg-sky-100 transition-all">15</button>
+                    </div>
+                    <p id="warmup-feedback" class="text-sm font-bold mt-3 hidden"></p>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="switchTab(0)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-2 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button onclick="switchTab(2)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold flex items-center gap-2 shadow-lg shadow-blue-200 transition-all">
+                        Lanjut ke Koneksi Nyata <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAHAP 3: KONEKSI NYATA (CERITA & SIMULASI KEHIDUPAN)
+             ========================================================= -->
+        <section id="tab-2" class="tab-content">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-sky-100/80 border-2 border-emerald-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold uppercase tracking-wide">Koneksi Dunia Nyata</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-2">Untuk Apa Kita Belajar Kelipatan dan KPK?</h2>
+                <p class="text-slate-600 text-base mb-6">Ternyata, kelipatan dan KPK sering kita temui dalam kehidupan sehari-hari! Perhatikan cerita tentang jadwal latihan renang di bawah ini.</p>
+
+                <!-- Kartu Cerita -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border-2 border-emerald-200 mb-6">
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="flex gap-3 shrink-0">
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-100 text-center w-28">
+                                <div class="text-3xl mb-1">🏊‍♂️</div>
+                                <div class="font-black text-slate-800 text-sm">Budi</div>
+                                <div class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full mt-1">Setiap 2 hari</div>
+                            </div>
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-100 text-center w-28">
+                                <div class="text-3xl mb-1">🏊‍♀️</div>
+                                <div class="font-black text-slate-800 text-sm">Siti</div>
+                                <div class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full mt-1">Setiap 3 hari</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg mb-2">Jadwal Latihan Renang Budi & Siti</h3>
+                            <p class="text-slate-700 text-sm leading-relaxed">
+                                Budi berlatih renang setiap <span class="font-extrabold text-blue-600">2 hari sekali</span>. Sedangkan Siti berlatih renang setiap <span class="font-extrabold text-rose-600">3 hari sekali</span>. 
+                                Jika hari ini (Hari ke-0) mereka berlatih bersama-sama, <span class="font-extrabold text-emerald-700 underline decoration-wavy">pada hari ke berapa lagi mereka akan bertemu di kolam renang?</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Simulasi Kalender Interaktif -->
+                    <div class="mt-6 bg-white rounded-2xl p-5 border border-emerald-200">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="text-sm font-extrabold text-slate-700">Klik tombol di samping untuk menandai jadwal mereka:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="toggleSchedule('budi')" id="btn-sched-budi" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-100 text-blue-700 border border-blue-300 hover:bg-blue-200 transition-all">
+                                    Tampilkan Jadwal Budi (2)
+                                </button>
+                                <button onclick="toggleSchedule('siti')" id="btn-sched-siti" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200 transition-all">
+                                    Tampilkan Jadwal Siti (3)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grid Hari 1 sampai 12 -->
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5" id="calendar-grid">
+                            <!-- Diisi oleh JS -->
+                        </div>
+
+                        <div id="schedule-insight" class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm text-slate-700 hidden">
+                            <!-- Diisi oleh JS saat kedua jadwal aktif -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contoh Koneksi Nyata Lainnya -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-800 text-sm">Lampu Hias Berkedip</h4>
+                            <p class="text-xs text-slate-600 mt-1">Lampu merah berkedip tiap 4 detik dan lampu kuning tiap 6 detik. Keduanya akan menyala bersamaan pada detik ke-12.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="bus" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-slate-800 text-sm">Keberangkatan Bus</h4>
+                            <p class="text-xs text-slate-600 mt-1">Bus A berangkat setiap 15 menit dan Bus B setiap 20 menit. Keduanya berangkat bersamaan lagi setelah 60 menit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-2 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button onclick="switchTab(3)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold flex items-center gap-2 shadow-lg shadow-blue-200 transition-all">
+                        Pelajari Materi Lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAHAP 4: MATERI LENGKAP & CONTOH SOAL
+             ========================================================= -->
+        <section id="tab-3" class="tab-content">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-sky-100/80 border-2 border-purple-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold uppercase tracking-wide">Materi Inti & Contoh</span>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-6">Memahami Kelipatan dan KPK Secara Bertahap</h2>
+
+                <!-- Bagian A: Pengertian Kelipatan -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-black flex items-center justify-center">A</span>
+                        <h3 class="text-xl font-black text-slate-800">Apa Itu Kelipatan Bilangan?</h3>
+                    </div>
+                    <div class="bg-blue-50/70 rounded-2xl p-5 border border-blue-200">
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            <span class="font-extrabold text-blue-700">Kelipatan suatu bilangan</span> adalah hasil perkalian bilangan tersebut dengan bilangan asli (1, 2, 3, 4, 5, dan seterusnya). Kita juga bisa menemukannya dengan cara <span class="font-extrabold text-blue-700">penjumlahan berulang</span>.
+                        </p>
+
+                        <div class="bg-white rounded-xl p-4 border border-blue-100">
+                            <h4 class="font-extrabold text-slate-800 text-sm mb-3">Contoh 1: Tentukan kelipatan dari bilangan 4!</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-sm mb-3">
+                                <div class="p-2 rounded-lg bg-sky-50 border border-sky-200">
+                                    <div class="text-xs text-slate-500">1 × 4</div>
+                                    <div class="font-black text-blue-700 text-lg">4</div>
+                                </div>
+                                <div class="p-2 rounded-lg bg-sky-50 border border-sky-200">
+                                    <div class="text-xs text-slate-500">2 × 4</div>
+                                    <div class="font-black text-blue-700 text-lg">8</div>
+                                </div>
+                                <div class="p-2 rounded-lg bg-sky-50 border border-sky-200">
+                                    <div class="text-xs text-slate-500">3 × 4</div>
+                                    <div class="font-black text-blue-700 text-lg">12</div>
+                                </div>
+                                <div class="p-2 rounded-lg bg-sky-50 border border-sky-200">
+                                    <div class="text-xs text-slate-500">4 × 4</div>
+                                    <div class="font-black text-blue-700 text-lg">16</div>
+                                </div>
+                                <div class="p-2 rounded-lg bg-sky-50 border border-sky-200 col-span-2 sm:col-span-1">
+                                    <div class="text-xs text-slate-500">5 × 4</div>
+                                    <div class="font-black text-blue-700 text-lg">20</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700">
+                                Jadi, kelipatan dari 4 adalah: <span class="font-black text-blue-700">4, 8, 12, 16, 20, 24, ...</span> (dan seterusnya).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian B: Kelipatan Persekutuan & KPK -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-black flex items-center justify-center">B</span>
+                        <h3 class="text-xl font-black text-slate-800">Kelipatan Persekutuan & Mengenal KPK</h3>
+                    </div>
+                    <div class="bg-purple-50/70 rounded-2xl p-5 border border-purple-200 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-purple-100">
+                                <h4 class="font-extrabold text-purple-700 text-base mb-1">1. Kelipatan Persekutuan</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Artinya kelipatan yang <span class="font-extrabold text-slate-800">sama</span> dari dua bilangan atau lebih. Kata "persekutuan" artinya berteman atau sama.
+                                </p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-purple-100">
+                                <h4 class="font-extrabold text-amber-600 text-base mb-1">2. Apa Itu KPK?</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    KPK adalah singkatan dari <span class="font-extrabold text-slate-800">Kelipatan Persekutuan Terkecil</span>. Artinya, bilangan kelipatan yang sama dan nilainya <span class="font-extrabold text-amber-600">paling kecil</span>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Contoh 2 -->
+                        <div class="bg-white rounded-xl p-5 border border-purple-200">
+                            <h4 class="font-extrabold text-slate-800 text-base mb-3">Contoh 2: Tentukan KPK dari 3 dan 4!</h4>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 p-2.5 rounded-lg bg-slate-50">
+                                    <span class="font-extrabold text-slate-700 w-36 shrink-0">Kelipatan 3:</span>
+                                    <div class="flex flex-wrap gap-1.5 font-bold">
+                                        <span class="px-2 py-0.5 bg-white border rounded">3</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">6</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">9</span>
+                                        <span class="px-2 py-0.5 bg-amber-200 border-amber-400 border text-amber-900 rounded font-black">12</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">15</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">18</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">21</span>
+                                        <span class="px-2 py-0.5 bg-emerald-100 border-emerald-400 border text-emerald-900 rounded font-black">24</span>
+                                        <span class="px-2 py-0.5 text-slate-400">...</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 p-2.5 rounded-lg bg-slate-50">
+                                    <span class="font-extrabold text-slate-700 w-36 shrink-0">Kelipatan 4:</span>
+                                    <div class="flex flex-wrap gap-1.5 font-bold">
+                                        <span class="px-2 py-0.5 bg-white border rounded">4</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">8</span>
+                                        <span class="px-2 py-0.5 bg-amber-200 border-amber-400 border text-amber-900 rounded font-black">12</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">16</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">20</span>
+                                        <span class="px-2 py-0.5 bg-emerald-100 border-emerald-400 border text-emerald-900 rounded font-black">24</span>
+                                        <span class="px-2 py-0.5 bg-white border rounded">28</span>
+                                        <span class="px-2 py-0.5 text-slate-400">...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-sm">
+                                <p class="text-slate-700">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 inline text-emerald-600 mr-1"></i>
+                                    Kelipatan persekutuan (yang sama) dari 3 dan 4 adalah: <span class="font-extrabold text-slate-900">12, 24, 36, ...</span>
+                                </p>
+                                <p class="text-slate-700">
+                                    <i data-lucide="star" class="w-4 h-4 inline text-amber-500 mr-1"></i>
+                                    Bilangan yang paling kecil di antara kelipatan yang sama tersebut adalah <span class="font-black text-purple-700 bg-purple-100 px-2 py-0.5 rounded">12</span>.
+                                </p>
+                                <p class="font-black text-slate-800 pt-1">
+                                    Jadi, KPK dari 3 dan 4 adalah 12.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian C: Alat Eksplorasi KPK Mandiri -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-black flex items-center justify-center">C</span>
+                        <h3 class="text-xl font-black text-slate-800">Mesin Pencari KPK Interaktif</h3>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-200">
+                        <p class="text-sm text-slate-700 mb-4">Coba masukkan dua bilangan kecil (antara 2 sampai 10) untuk melihat bagaimana kelipatan persekutuan dan KPK-nya ditemukan!</p>
+                        <div class="flex flex-wrap items-end gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-600 mb-1">Bilangan Pertama:</label>
+                                <select id="calc-num1" onchange="calculateKPKExplorer()" class="px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-black text-slate-800 focus:outline-none">
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="8">8</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-slate-600 mb-1">Bilangan Kedua:</label>
+                                <select id="calc-num2" onchange="calculateKPKExplorer()" class="px-4 py-2 rounded-xl bg-white border-2 border-amber-300 font-black text-slate-800 focus:outline-none">
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5" selected>5</option>
+                                    <option value="6">6</option>
+                                    <option value="8">8</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="kpk-explorer-result" class="bg-white rounded-xl p-4 border border-amber-200 space-y-2 text-sm">
+                            <!-- Diisi otomatis oleh JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="switchTab(2)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-2 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button onclick="switchTab(4)" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold flex items-center gap-2 shadow-lg shadow-blue-200 transition-all">
+                        Mulai Latihan Terbimbing <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TAHAP 5: LATIHAN SOAL TERBIMBING
+             ========================================================= -->
+        <section id="tab-4" class="tab-content">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-sky-100/80 border-2 border-rose-100">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold uppercase tracking-wide">Latihan Soal Terbimbing</span>
+                    <div class="text-sm font-extrabold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                        Skor Kamu: <span id="guided-score" class="text-emerald-600">0</span> / 3
+                    </div>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-800 mb-2">Ayo Berlatih Langkah demi Langkah!</h2>
+                <p class="text-slate-600 text-base mb-6">Isi kotak-kotak kosong berikut secara berurutan. Jika kamu bingung, gunakan tombol <span class="font-extrabold text-amber-600">Bantuan Petunjuk</span> ya!</p>
+
+                <div class="space-y-6">
+                    <!-- SOAL TERBIMBING 1 -->
+                    <div class="bg-sky-50/70 rounded-2xl p-5 md:p-6 border-2 border-sky-200" id="q1-card">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-sky-600 text-white font-black text-xs">Soal 1: Menentukan Kelipatan</span>
+                            <button onclick="toggleHint('hint-1')" class="text-xs font-extrabold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Bantuan Petunjuk
+                            </button>
+                        </div>
+
+                        <p class="font-extrabold text-slate-800 text-base mb-3">Lengkapilah 5 bilangan kelipatan pertama dari angka <span class="text-sky-700 underline">6</span> di bawah ini:</p>
+
+                        <div id="hint-1" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
+                            <span class="font-extrabold text-amber-700">Petunjuk:</span> Tambahkan 6 pada setiap langkah! Setelah 6, hitung 6 + 6 = 12, lalu 12 + 6 = ..., dan seterusnya.
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
+                            <div class="w-14 h-12 rounded-xl bg-white border-2 border-sky-300 flex items-center justify-center font-black text-slate-700 text-lg">6</div>
+                            <span class="font-black text-slate-400">,</span>
+                            <input type="number" id="q1-in1" placeholder="?" class="w-16 h-12 rounded-xl bg-white border-2 border-sky-300 text-center font-black text-lg text-blue-700 focus:outline-none focus:border-blue-600">
+                            <span class="font-black text-slate-400">,</span>
+                            <div class="w-14 h-12 rounded-xl bg-white border-2 border-sky-300 flex items-center justify-center font-black text-slate-700 text-lg">18</div>
+                            <span class="font-black text-slate-400">,</span>
+                            <input type="number" id="q1-in2" placeholder="?" class="w-16 h-12 rounded-xl bg-white border-2 border-sky-300 text-center font-black text-lg text-blue-700 focus:outline-none focus:border-blue-600">
+                            <span class="font-black text-slate-400">,</span>
+                            <input type="number" id="q1-in3" placeholder="?" class="w-16 h-12 rounded-xl bg-white border-2 border-sky-300 text-center font-black text-lg text-blue-700 focus:outline-none focus:border-blue-600">
+                        </div>
+
+                        <button onclick="checkQ1()" id="q1-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-sm transition-all">
+                            Periksa Jawaban Soal 1
+                        </button>
+                        <div id="q1-feedback" class="mt-3 text-sm font-bold hidden"></div>
+                    </div>
+
+                    <!-- SOAL TERBIMBING 2 -->
+                    <div class="bg-purple-50/70 rounded-2xl p-5 md:p-6 border-2 border-purple-200" id="q2-card">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-purple-600 text-white font-black text-xs">Soal 2: Menemukan KPK dari Dua Bilangan</span>
+                            <button onclick="toggleHint('hint-2')" class="text-xs font-extrabold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Bantuan Petunjuk
+                            </button>
+                        </div>
+
+                        <p class="font-extrabold text-slate-800 text-base mb-3">Tentukan <span class="text-purple-700 underline">KPK dari 4 dan 6</span> dengan mengikuti langkah terbimbing berikut:</p>
+
+                        <div id="hint-2" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
+                            <span class="font-extrabold text-amber-700">Petunjuk:</span> Lihat daftar kelipatan 4 dan 6 di bawah. Cari angka yang muncul di kedua baris tersebut. Pilih yang paling kecil!
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-purple-100 space-y-2 text-sm mb-4">
+                            <div><span class="font-extrabold text-slate-700">Kelipatan 4:</span> 4, 8, 12, 16, 20, 24, 28, ...</div>
+                            <div><span class="font-extrabold text-slate-700">Kelipatan 6:</span> 6, 12, 18, 24, 30, 36, ...</div>
+                        </div>
+
+                        <div class="space-y-3 mb-4 text-sm">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-slate-700">1) Kelipatan yang sama (persekutuan) pertama adalah:</span>
+                                <input type="number" id="q2-in1" placeholder="?" class="w-20 h-10 rounded-xl bg-white border-2 border-purple-300 text-center font-black text-purple-700">
+                                <span class="font-bold text-slate-700">dan</span>
+                                <input type="number" id="q2-in2" placeholder="?" class="w-20 h-10 rounded-xl bg-white border-2 border-purple-300 text-center font-black text-purple-700">
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-slate-700">2) Jadi, KPK dari 4 dan 6 adalah:</span>
+                                <input type="number" id="q2-kpk" placeholder="KPK" class="w-24 h-10 rounded-xl bg-white border-2 border-purple-400 text-center font-black text-purple-700">
+                            </div>
+                        </div>
+
+                        <button onclick="checkQ2()" id="q2-btn" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm shadow-sm transition-all">
+                            Periksa Jawaban Soal 2
+                        </button>
+                        <div id="q2-feedback" class="mt-3 text-sm font-bold hidden"></div>
+                    </div>
+
+                    <!-- SOAL TERBIMBING 3 (SOAL CERITA) -->
+                    <div class="bg-emerald-50/70 rounded-2xl p-5 md:p-6 border-2 border-emerald-200" id="q3-card">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black text-xs">Soal 3: Soal Cerita Sehari-hari</span>
+                            <button onclick="toggleHint('hint-3')" class="text-xs font-extrabold text-amber-700 bg-amber-100 hover:bg-amber-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-all">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Bantuan Petunjuk
+                            </button>
+                        </div>
+
+                        <p class="text-slate-800 text-base mb-3 leading-relaxed">
+                            Andi pergi ke perpustakaan setiap <span class="font-extrabold text-emerald-700">3 hari sekali</span>, sedangkan Rina pergi ke perpustakaan setiap <span class="font-extrabold text-emerald-700">5 hari sekali</span>. Jika hari ini mereka bertemu di perpustakaan, berapa hari lagi mereka akan bertemu bersama kembali?
+                        </p>
+
+                        <div id="hint-3" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700">
+                            <span class="font-extrabold text-amber-700">Petunjuk:</span> Tuliskan kelipatan 3 (3, 6, 9, 12, 15, ...) dan kelipatan 5 (5, 10, 15, 20, ...). Angka kembar pertama itulah jawabannya!
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="text-sm font-bold text-slate-700">Pilih jawaban yang paling tepat:</span>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="checkQ3(8, this)" class="q3-opt px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-black text-slate-700 hover:bg-emerald-100 transition-all">8 hari lagi</button>
+                                <button onclick="checkQ3(10, this)" class="q3-opt px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-black text-slate-700 hover:bg-emerald-100 transition-all">10 hari lagi</button>
+                                <button onclick="checkQ3(15, this)" class="q3-opt px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-black text-slate-700 hover:bg-emerald-100 transition-all">15 hari lagi</button>
+                            </div>
+                        </div>
+                        <div id="q3-feedback" class="mt-3 text-sm font-bold hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Selamat Selesai Semua -->
+                <div id="completion-banner" class="hidden mt-8 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 rounded-2xl p-6 text-white text-center shadow-lg">
+                    <div class="text-4xl mb-2">🏆🎉</div>
+                    <h3 class="text-2xl font-black mb-1">Hebat Sekali! Kamu Menyelesaikan Semua Latihan!</h3>
+                    <p class="text-sm font-bold text-white/95 mb-4">Kamu sudah memahami cara menentukan kelipatan bilangan, kelipatan persekutuan, dan KPK dengan sangat baik.</p>
+                    <button onclick="resetAllExercises()" class="px-5 py-2.5 rounded-xl bg-white text-orange-600 font-extrabold text-sm hover:bg-orange-50 transition-all shadow">
+                        Ulangi Latihan dari Awal
+                    </button>
+                </div>
+
+                <!-- Navigasi Bawah -->
+                <div class="flex justify-between items-center pt-6 mt-4 border-t border-slate-100">
+                    <button onclick="switchTab(3)" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center gap-2 transition-all">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Materi
+                    </button>
+                    <button onclick="switchTab(0)" class="px-5 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 font-extrabold flex items-center gap-2 transition-all">
+                        <i data-lucide="home" class="w-4 h-4"></i> Ke Halaman Awal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="text-center py-4 text-xs font-bold text-slate-400">
+        Media Pembelajaran Interaktif Matematika Kelas 4 SD • Kelipatan & KPK
+    </footer>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // =========================================================
+        // 1. LOGIKA NAVIGASI TAB
+        // =========================================================
+        let currentTab = 0;
+        function switchTab(index) {
+            currentTab = index;
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach((el, i) => {
+                if (i === index) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+
+            // Perbarui gaya tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'nav-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-extrabold whitespace-nowrap transition-all bg-blue-600 text-white shadow-md shadow-blue-200';
+                } else {
+                    btn.className = 'nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-sky-50 border border-slate-200';
+                }
+            });
+
+            // Perbarui teks indikator langkah
+            document.getElementById('step-indicator').textContent = `${index + 1} / 5`;
+
+            // Gulir ke atas dengan halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // 2. LOGIKA WARM-UP (KATAK MELOMPAT)
+        // =========================================================
+        let frogStep = 2;
+        let frogCurrentPos = 0;
+        let frogHistory = [];
+
+        function renderFrogStones() {
+            const container = document.getElementById('frog-stones');
+            container.innerHTML = '';
+            for (let i = 1; i <= 20; i++) {
+                const isVisited = frogHistory.includes(i);
+                const isCurrent = frogCurrentPos === i;
+                const stone = document.createElement('div');
+                stone.className = `h-12 rounded-xl flex flex-col items-center justify-center font-black text-sm border-2 transition-all ${
+                    isCurrent
+                        ? 'bg-emerald-500 border-emerald-600 text-white scale-105 shadow-md'
+                        : isVisited
+                        ? 'bg-orange-200 border-orange-400 text-orange-900'
+                        : 'bg-white border-orange-100 text-slate-500'
+                }`;
+                stone.innerHTML = isCurrent ? `<span class="text-base leading-none">🐸</span><span class="text-xs">${i}</span>` : i;
+                container.appendChild(stone);
+            }
+        }
+
+        function setFrogStep(step) {
+            frogStep = step;
+            document.getElementById('current-step-label').textContent = step;
+            document.querySelectorAll('.frog-step-btn').forEach(btn => {
+                btn.className = 'frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-white text-slate-700 border border-orange-200 hover:bg-orange-100 transition-all';
+            });
+            document.getElementById(`step-btn-${step}`).className = 'frog-step-btn px-4 py-2 rounded-xl font-black text-sm bg-orange-500 text-white shadow-sm transition-all';
+            resetFrog();
+        }
+
+        function jumpFrog() {
+            if (frogCurrentPos + frogStep <= 20) {
+                frogCurrentPos += frogStep;
+                frogHistory.push(frogCurrentPos);
+                renderFrogStones();
+                document.getElementById('frog-trail').textContent = frogHistory.join('  →  ');
+            } else {
+                document.getElementById('frog-trail').textContent = frogHistory.join('  →  ') + '  (Sudah mencapai ujung batu!)';
+            }
+        }
+
+        function resetFrog() {
+            frogCurrentPos = 0;
+            frogHistory = [];
+            renderFrogStones();
+            document.getElementById('frog-trail').textContent = 'Belum melompat. Tekan tombol "Lompat!" ya!';
+        }
+
+        function checkWarmupQuiz(answer, btn) {
+            const feedback = document.getElementById('warmup-feedback');
+            feedback.classList.remove('hidden');
+            if (answer === 12) {
+                feedback.className = 'text-sm font-extrabold mt-3 text-emerald-700 bg-emerald-100 p-3 rounded-xl';
+                feedback.textContent = '🎉 Tepat sekali! Lompatan ke-1 = 3, ke-2 = 6, ke-3 = 9, dan lompatan ke-4 = 12.';
+            } else {
+                feedback.className = 'text-sm font-extrabold mt-3 text-rose-700 bg-rose-100 p-3 rounded-xl';
+                feedback.textContent = '🤔 Belum tepat. Coba hitung loncat 3 sebanyak 4 kali: 3, 6, 9, ... ayo coba lagi!';
+            }
+        }
+
+        // =========================================================
+        // 3. LOGIKA KONEKSI NYATA (KALENDER JADWAL RENANG)
+        // =========================================================
+        let showBudi = false;
+        let showSiti = false;
+
+        function toggleSchedule(person) {
+            if (person === 'budi') {
+                showBudi = !showBudi;
+                const btn = document.getElementById('btn-sched-budi');
+                btn.className = showBudi
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-100 text-blue-700 border border-blue-300 hover:bg-blue-200 transition-all';
+            } else {
+                showSiti = !showSiti;
+                const btn = document.getElementById('btn-sched-siti');
+                btn.className = showSiti
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-sm transition-all'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-700 border border-rose-300 hover:bg-rose-200 transition-all';
+            }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            for (let day = 1; day <= 12; day++) {
+                const isBudi = showBudi && (day % 2 === 0);
+                const isSiti = showSiti && (day % 3 === 0);
+                const isBoth = isBudi && isSiti;
+
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border-2 text-center transition-all ${
+                    isBoth
+                        ? 'bg-amber-100 border-amber-400 ring-2 ring-amber-300'
+                        : 'bg-slate-50 border-slate-200'
+                }`;
+
+                let badges = '';
+                if (isBudi) badges += `<span class="inline-block px-1.5 py-0.5 text-[10px] font-black rounded bg-blue-600 text-white">Budi</span> `;
+                if (isSiti) badges += `<span class="inline-block px-1.5 py-0.5 text-[10px] font-black rounded bg-rose-600 text-white">Siti</span>`;
+                if (!badges) badges = `<span class="text-[10px] text-slate-400">-</span>`;
+
+                card.innerHTML = `
+                    <div class="text-xs font-bold text-slate-500">Hari ke-${day}</div>
+                    <div class="mt-1.5 min-h-[22px] flex items-center justify-center gap-1 flex-wrap">${badges}</div>
+                    ${isBoth ? '<div class="text-[10px] font-black text-amber-800 mt-1">⭐ Bertemu!</div>' : ''}
+                `;
+                grid.appendChild(card);
+            }
+
+            const insight = document.getElementById('schedule-insight');
+            if (showBudi && showSiti) {
+                insight.classList.remove('hidden');
+                insight.innerHTML = `
+                    <span class="font-black text-amber-800">💡 Lihat hasilnya!</span> Budi dan Siti berlatih bersama pada <span class="font-black text-slate-900">Hari ke-6</span> dan <span class="font-black text-slate-900">Hari ke-12</span>. Jadi, mereka akan bertemu paling cepat <span class="font-black text-emerald-700 underline">6 hari lagi</span>. Angka 6 inilah yang disebut KPK dari 2 dan 3!
+                `;
+            } else {
+                insight.classList.add('hidden');
+            }
+        }
+
+        // =========================================================
+        // 4. LOGIKA MESIN PENCARI KPK INTERAKTIF (MATERI)
+        // =========================================================
+        function calculateKPKExplorer() {
+            const n1 = parseInt(document.getElementById('calc-num1').value);
+            const n2 = parseInt(document.getElementById('calc-num2').value);
+            const resDiv = document.getElementById('kpk-explorer-result');
+
+            if (n1 === n2) {
+                resDiv.innerHTML = `<p class="font-bold text-amber-700">Pilih dua bilangan yang berbeda agar lebih seru melihat perbandingannya!</p>`;
+                return;
+            }
+
+            // Hitung KPK
+            const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+            const kpk = (n1 * n2) / gcd(n1, n2);
+
+            // Buat daftar kelipatan sampai sedikit melewati KPK
+            const limit = Math.max(kpk * 2, Math.max(n1, n2) * 6);
+            let mult1 = [];
+            let mult2 = [];
+            let common = [];
+
+            for (let i = n1; i <= limit; i += n1) mult1.push(i);
+            for (let i = n2; i <= limit; i += n2) mult2.push(i);
+
+            mult1.forEach(val => {
+                if (mult2.includes(val)) common.push(val);
+            });
+
+            const formatList = (arr) => arr.slice(0, 8).map(num => {
+                if (num === kpk) {
+                    return `<span class="px-2 py-0.5 rounded bg-amber-300 text-amber-950 font-black border border-amber-500">${num}</span>`;
+                } else if (common.includes(num)) {
+                    return `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">${num}</span>`;
+                }
+                return `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${num}</span>`;
+            }).join(' ');
+
+            resDiv.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-extrabold text-slate-700 w-28">Kelipatan ${n1}:</span>
+                    <div class="flex flex-wrap gap-1">${formatList(mult1)} ...</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-extrabold text-slate-700 w-28">Kelipatan ${n2}:</span>
+                    <div class="flex flex-wrap gap-1">${formatList(mult2)} ...</div>
+                </div>
+                <div class="pt-2 mt-2 border-t border-amber-100 text-slate-800">
+                    Kelipatan Persekutuan Terkecil (KPK) dari <span class="font-black">${n1}</span> dan <span class="font-black">${n2}</span> adalah <span class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-900 font-black text-base">${kpk}</span>.
+                </div>
+            `;
+        }
+
+        // =========================================================
+        // 5. LOGIKA LATIHAN SOAL TERBIMBING
+        // =========================================================
+        let scoreState = { q1: false, q2: false, q3: false };
+
+        function updateScoreDisplay() {
+            const total = (scoreState.q1 ? 1 : 0) + (scoreState.q2 ? 1 : 0) + (scoreState.q3 ? 1 : 0);
+            document.getElementById('guided-score').textContent = total;
+            if (total === 3) {
+                document.getElementById('completion-banner').classList.remove('hidden');
+            }
+        }
+
+        function toggleHint(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function checkQ1() {
+            const v1 = parseInt(document.getElementById('q1-in1').value);
+            const v2 = parseInt(document.getElementById('q1-in2').value);
+            const v3 = parseInt(document.getElementById('q1-in3').value);
+            const fb = document.getElementById('q1-feedback');
+            fb.classList.remove('hidden');
+
+            if (v1 === 12 && v2 === 24 && v3 === 30) {
+                fb.className = 'mt-3 text-sm font-extrabold text-emerald-700 bg-emerald-100 p-3 rounded-xl';
+                fb.textContent = '🎉 Benar sekali! 5 kelipatan pertama dari 6 adalah 6, 12, 18, 24, dan 30.';
+                scoreState.q1 = true;
+                updateScoreDisplay();
+            } else {
+                fb.className = 'mt-3 text-sm font-extrabold text-rose-700 bg-rose-100 p-3 rounded-xl';
+                fb.textContent = '🤔 Masih ada yang kurang tepat. Ingat perkalian 6: 2 × 6 = 12, 4 × 6 = 24, dan 5 × 6 = 30. Yuk perbaiki!';
+            }
+        }
+
+        function checkQ2() {
+            const c1 = parseInt(document.getElementById('q2-in1').value);
+            const c2 = parseInt(document.getElementById('q2-in2').value);
+            const kpk = parseInt(document.getElementById('q2-kpk').value);
+            const fb = document.getElementById('q2-feedback');
+            fb.classList.remove('hidden');
+
+            const validPair = (c1 === 12 && c2 === 24) || (c1 === 24 && c2 === 12);
+
+            if (validPair && kpk === 12) {
+                fb.className = 'mt-3 text-sm font-extrabold text-emerald-700 bg-emerald-100 p-3 rounded-xl';
+                fb.textContent = '🌟 Luar biasa! Kelipatan persekutuan pertama adalah 12 dan 24, sehingga KPK dari 4 dan 6 adalah 12.';
+                scoreState.q2 = true;
+                updateScoreDisplay();
+            } else if (!validPair) {
+                fb.className = 'mt-3 text-sm font-extrabold text-rose-700 bg-rose-100 p-3 rounded-xl';
+                fb.textContent = '🤔 Periksa lagi dua angka pertama yang muncul di baris kelipatan 4 dan kelipatan 6 (yaitu 12 dan 24).';
+            } else {
+                fb.className = 'mt-3 text-sm font-extrabold text-rose-700 bg-rose-100 p-3 rounded-xl';
+                fb.textContent = '🤔 Kelipatan persekutuannya sudah benar (12 dan 24), sekarang pilih yang paling kecil untuk kotak KPK!';
+            }
+        }
+
+        function checkQ3(val, btn) {
+            const fb = document.getElementById('q3-feedback');
+            fb.classList.remove('hidden');
+
+            document.querySelectorAll('.q3-opt').forEach(b => {
+                b.className = 'q3-opt px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-black text-slate-700 hover:bg-emerald-100 transition-all';
+            });
+
+            if (val === 15) {
+                btn.className = 'q3-opt px-4 py-2 rounded-xl bg-emerald-600 border-2 border-emerald-700 font-black text-white shadow-sm';
+                fb.className = 'mt-3 text-sm font-extrabold text-emerald-700 bg-emerald-100 p-3 rounded-xl';
+                fb.textContent = '🏆 Jawabanmu benar! Kelipatan 3 (3, 6, 9, 12, 15) dan kelipatan 5 (5, 10, 15) bertemu pertama kali di angka 15. Jadi mereka bertemu 15 hari lagi!';
+                scoreState.q3 = true;
+                updateScoreDisplay();
+            } else {
+                btn.className = 'q3-opt px-4 py-2 rounded-xl bg-rose-500 border-2 border-rose-600 font-black text-white';
+                fb.className = 'mt-3 text-sm font-extrabold text-rose-700 bg-rose-100 p-3 rounded-xl';
+                fb.textContent = '🤔 Belum tepat. Coba cari KPK dari 3 dan 5 dengan mendaftar kelipatannya masing-masing ya!';
+            }
+        }
+
+        function resetAllExercises() {
+            scoreState = { q1: false, q2: false, q3: false };
+            updateScoreDisplay();
+            document.getElementById('completion-banner').classList.add('hidden');
+            ['q1-in1', 'q1-in2', 'q1-in3', 'q2-in1', 'q2-in2', 'q2-kpk'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            ['q1-feedback', 'q2-feedback', 'q3-feedback'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.querySelectorAll('.q3-opt').forEach(b => {
+                b.className = 'q3-opt px-4 py-2 rounded-xl bg-white border-2 border-emerald-200 font-black text-slate-700 hover:bg-emerald-100 transition-all';
+            });
+        }
+
+        // Inisialisasi tampilan awal saat halaman dimuat
+        window.onload = function() {
+            renderFrogStones();
+            renderCalendar();
+            calculateKPKExplorer();
+        };
+    </script>
+</body>
+</html>
