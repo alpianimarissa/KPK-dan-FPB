@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Faktor & FPB: Metode Faktor (Kelas 4 SD)</title>
+    <!-- Menggunakan Tailwind CSS untuk desain responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Menggunakan Font Fredoka & Nunito agar ramah anak dan mudah dibaca -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #ecfdf5;
+            background-image: radial-gradient(#a7f3d0 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi halus untuk perpindahan tab dan umpan balik */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bounce-short {
+            animation: bounceShort 0.5s ease;
+        }
+        @keyframes bounceShort {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        /* Custom scrollbar untuk navigasi horizontal di HP */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER / BANNER UTAMA -->
+    <header class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-slate-900 w-12 h-12 rounded-2xl flex items-center justify-center font-display text-2xl font-bold shadow-md transform -rotate-3">
+                    FPB
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide">Petualangan Faktor & FPB</h1>
+                    <p class="text-xs sm:text-sm text-emerald-100 font-semibold">Metode Faktor (Pembagi) • Matematika Kelas 4 SD</p>
+                </div>
+            </div>
+
+            <!-- Skor Bintang Siswa -->
+            <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+                <span class="text-2xl">⭐</span>
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-emerald-100 font-bold">Bintangku</p>
+                    <p class="font-display text-lg font-bold leading-none"><span id="total-stars">0</span> Bintang</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGASI TAHAPAN BELAJAR (SESUAI URUTAN) -->
+        <nav class="bg-white/95 text-slate-700 border-b border-emerald-100 shadow-sm">
+            <div class="max-w-5xl mx-auto px-2 py-2 flex overflow-x-auto no-scrollbar gap-2 justify-start sm:justify-center" id="nav-tabs">
+                <button onclick="switchTab(0)" class="nav-btn active flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all bg-emerald-600 text-white shadow-sm">
+                    <span>🎯</span> 1. Tujuan
+                </button>
+                <button onclick="switchTab(1)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-emerald-50 text-slate-600">
+                    <span>🔥</span> 2. Warm-Up (4 Soal)
+                </button>
+                <button onclick="switchTab(2)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-emerald-50 text-slate-600">
+                    <span>🎁</span> 3. Penerapan Nyata
+                </button>
+                <button onclick="switchTab(3)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-emerald-50 text-slate-600">
+                    <span>📖</span> 4. Materi & Contoh
+                </button>
+                <button onclick="switchTab(4)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-emerald-50 text-slate-600">
+                    <span>🧩</span> 5. Latihan Terbimbing
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 1: TUJUAN PEMBELAJARAN                              -->
+        <!-- ========================================================= -->
+        <section id="tab-0" class="tab-content fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-400 to-orange-400 p-6 sm:p-8 text-slate-900">
+                    <span class="inline-block bg-white/90 text-orange-700 font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Langkah 1 dari 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Halo, Detektif Matematika! 🕵️‍♂️</h2>
+                    <p class="mt-2 text-slate-800 font-semibold text-base sm:text-lg">
+                        Hari ini kita akan berpetualang memahami <strong>Faktor Bilangan</strong> dan <strong>FPB (Faktor Persekutuan Terbesar)</strong> dengan cara yang seru dan gampang: <strong>Metode Faktor!</strong>
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <h3 class="text-xl font-bold text-emerald-800 flex items-center gap-2">
+                        <span class="bg-emerald-100 text-emerald-600 p-2 rounded-xl">🎯</span> Tujuan Pembelajaran Kita Hari Ini:
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Tujuan 1 -->
+                        <div class="bg-emerald-50 border-2 border-emerald-100 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-emerald-500 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">1</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Menemukan Faktor Bilangan</h4>
+                                <p class="text-sm text-slate-600 mt-1">Kamu bisa mencari semua bilangan yang dapat <strong>membagi habis</strong> suatu angka (pasangan perkalian).</p>
+                            </div>
+                        </div>
+
+                        <!-- Tujuan 2 -->
+                        <div class="bg-teal-50 border-2 border-teal-100 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-teal-500 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">2</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Menemukan Faktor Persekutuan</h4>
+                                <p class="text-sm text-slate-600 mt-1">Kamu bisa menemukan angka-angka pembagi yang <strong>sama</strong> dari dua bilangan.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tujuan 3 -->
+                        <div class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-sky-500 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">3</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Menentukan FPB (Soal Langsung)</h4>
+                                <p class="text-sm text-slate-600 mt-1">Kamu bisa memilih faktor yang sama dan <strong>paling besar</strong> sebagai nilai FPB.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tujuan 4 -->
+                        <div class="bg-amber-50 border-2 border-amber-100 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-amber-500 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">4</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Memecahkan Soal Cerita FPB</h4>
+                                <p class="text-sm text-slate-600 mt-1">Kamu bisa mengenali kata kunci soal cerita tentang <strong>membagi sama banyak</strong> dan menyelesaikannya dengan tepat.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-teal-50 rounded-2xl p-4 border border-teal-200 flex items-center gap-3 text-sm text-teal-900">
+                        <span class="text-2xl">💡</span>
+                        <p><strong>Ingat Perbedaannya:</strong> Kalau <em>Kelipatan</em> itu dikali terus ke depan, kalau <strong>Faktor</strong> itu mencari angka pembagi yang habis membagi!</p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="switchTab(1)" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-lg">
+                            Mulai Pemanasan (Warm-Up) <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 2: WARM-UP (4 SOAL PEMANASAN)                      -->
+        <!-- ========================================================= -->
+        <section id="tab-1" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-orange-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-amber-500 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Langkah 2 dari 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🔥 Pemanasan Otak (Warm-Up)</h2>
+                    <p class="mt-1 text-orange-50 text-sm sm:text-base">
+                        Sebelum mencari FPB, yuk latih kemampuan <strong>membagi habis dan mencari pasangan perkalian</strong> dulu! Ada 4 soal pemanasan untukmu.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Progress Warmup -->
+                    <div class="flex items-center justify-between bg-orange-50 px-4 py-3 rounded-2xl border border-orange-200">
+                        <span class="text-sm font-bold text-orange-800">Progres Pemanasan:</span>
+                        <span id="warmup-progress-text" class="font-display font-bold text-orange-600">0 / 4 Selesai</span>
+                    </div>
+
+                    <!-- Container 4 Soal Warmup -->
+                    <div id="warmup-container" class="space-y-5">
+                        <!-- Soal akan dirender oleh JavaScript -->
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(0)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Tujuan
+                        </button>
+                        <button onclick="switchTab(2)" class="px-8 py-4 rounded-2xl font-bold text-white bg-orange-500 hover:bg-orange-600 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Lanjut ke Penerapan Nyata <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 3: PENERAPAN NYATA                                 -->
+        <!-- ========================================================= -->
+        <section id="tab-2" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-teal-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-600 to-cyan-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Langkah 3 dari 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🎁 Untuk Apa Belajar Faktor & FPB?</h2>
+                    <p class="mt-1 text-teal-100 text-sm sm:text-base">
+                        FPB sangat berguna saat kita ingin <strong>membagi barang ke dalam beberapa bingkisan dengan jumlah yang sama rata</strong>!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Simulasi Interaktif Paket Bingkisan Ulang Tahun -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-inner border-4 border-slate-800">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Simulasi Interaktif</span>
+                                <h3 class="text-xl font-bold">🛍️ Membagi Bingkisan Kue & Permen</h3>
+                            </div>
+                            <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 text-center">
+                                <span class="text-xs text-slate-400 block">Target</span>
+                                <span class="font-display text-sm font-bold text-emerald-400">Kantong Terbanyak!</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-300 mb-5 leading-relaxed">
+                            Ibu punya <strong class="text-amber-300">8 Kue Donat 🍩</strong> dan <strong class="text-pink-300">12 Permen 🍬</strong>. <br>
+                            Ibu ingin memasukkannya ke dalam kantong plastik dengan isi yang <strong>sama rata</strong> tanpa sisa. Coba klik jumlah kantong di bawah ini untuk melihat mana yang berhasil dan mana yang <strong>paling banyak (FPB)</strong>!
+                        </p>
+
+                        <!-- Pilihan Jumlah Kantong (Faktor Persekutuan 8 dan 12 adalah 1, 2, 4; ditambah pengecoh 3 dan 6) -->
+                        <div class="flex flex-wrap gap-2.5 mb-5">
+                            <button onclick="testGiftBags(1)" class="bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
+                                1 Kantong
+                            </button>
+                            <button onclick="testGiftBags(2)" class="bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
+                                2 Kantong
+                            </button>
+                            <button onclick="testGiftBags(3)" class="bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
+                                3 Kantong
+                            </button>
+                            <button onclick="testGiftBags(4)" class="bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
+                                4 Kantong
+                            </button>
+                            <button onclick="testGiftBags(6)" class="bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 transition-all">
+                                6 Kantong
+                            </button>
+                        </div>
+
+                        <!-- Hasil Visual Kantong -->
+                        <div id="bag-visual-area" class="bg-slate-800/90 rounded-2xl p-4 border border-slate-700 min-h-[110px] flex flex-col justify-center">
+                            <p class="text-center text-slate-400 text-sm font-semibold">👆 Pilih salah satu tombol jumlah kantong di atas untuk mencoba membagi!</p>
+                        </div>
+                    </div>
+
+                    <!-- 3 Contoh Penerapan Lainnya -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">📌 Contoh Lain di Kehidupan Sehari-hari:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
+                                <div class="text-3xl mb-2">✏️</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Paket Alat Tulis</h4>
+                                <p class="text-xs text-slate-600 mt-1">Membagi 15 buku dan 20 pensil ke beberapa anak yatim sama banyak.</p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl">
+                                <div class="text-3xl mb-2">🍎</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Parsel Buah</h4>
+                                <p class="text-xs text-slate-600 mt-1">Menyusun 18 apel dan 24 jeruk ke dalam keranjang parsel paling banyak dengan isi sama.</p>
+                            </div>
+                            <div class="bg-sky-50 border border-sky-200 p-4 rounded-2xl">
+                                <div class="text-3xl mb-2">👦👧</div>
+                                <h4 class="font-bold text-slate-800 text-sm">Kelompok Pramuka</h4>
+                                <p class="text-xs text-slate-600 mt-1">Membagi 16 siswa putra dan 20 siswa putri ke dalam regu terbanyak yang sama rata.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(1)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Warm-Up
+                        </button>
+                        <button onclick="switchTab(3)" class="px-8 py-4 rounded-2xl font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Pelajari Materi Lengkap <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 4: MATERI LENGKAP & CONTOH SOAL                    -->
+        <!-- ========================================================= -->
+        <section id="tab-3" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Langkah 4 dari 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">📖 Materi Inti: Faktor & FPB (Metode Faktor)</h2>
+                    <p class="mt-1 text-emerald-100 text-sm sm:text-base">
+                        Pahami cara mencari faktor bilangan dan FPB untuk soal langsung maupun soal cerita!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+
+                    <!-- Kotak Konsep 1: Apa itu Faktor Bilangan? -->
+                    <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 sm:p-6 space-y-3">
+                        <h3 class="text-xl font-bold text-amber-900">1️⃣ Apa itu Faktor Bilangan?</h3>
+                        <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                            <strong>Faktor</strong> adalah semua bilangan yang dapat <strong>membagi habis</strong> suatu bilangan tanpa sisa. Cara termudah mencarinya adalah menggunakan <strong>Tabel Pasangan Perkalian (T-Chart)</strong>!
+                        </p>
+                        <div class="bg-white p-4 rounded-xl border border-amber-200 flex flex-col sm:flex-row items-center gap-4">
+                            <div class="bg-amber-100 px-4 py-3 rounded-xl text-center">
+                                <span class="text-xs font-bold text-amber-800 block">Contoh: Faktor dari 12</span>
+                                <div class="mt-2 font-mono text-sm font-bold text-slate-800 space-y-1">
+                                    <div>1 × 12 = 12</div>
+                                    <div>2 × 6 &nbsp;= 12</div>
+                                    <div>3 × 4 &nbsp;= 12</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-slate-700 space-y-1">
+                                <p>Urutkan semua angka yang muncul dari kecil ke besar:</p>
+                                <p class="font-bold text-emerald-700 text-base">Faktor dari 12 = 1, 2, 3, 4, 6, 12</p>
+                                <p class="text-xs text-slate-500">Semua angka tersebut habis membagi 12!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Konsep 2: Apa itu FPB? -->
+                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-xl font-bold text-emerald-900 mb-3">2️⃣ Apa itu FPB?</h3>
+                        <p class="text-slate-700 leading-relaxed mb-4">
+                            <strong>FPB</strong> adalah singkatan dari <span class="bg-amber-200 px-1.5 py-0.5 rounded font-bold text-slate-900">Faktor Persekutuan Terbesar</span>.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm border border-emerald-100">
+                                <span class="font-bold text-emerald-600 block mb-1">1. Faktor</span>
+                                Daftar semua angka pembagi habis dari tiap bilangan.
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm border border-emerald-100">
+                                <span class="font-bold text-sky-600 block mb-1">2. Persekutuan</span>
+                                Angka faktor yang <strong>SAMA</strong> dari kedua bilangan tersebut.
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl shadow-sm border border-emerald-100">
+                                <span class="font-bold text-rose-600 block mb-1">3. Terbesar</span>
+                                Pilih faktor yang sama dan <strong>PALING BESAR</strong> nilainya.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Switcher Contoh Soal: Langsung vs Cerita -->
+                    <div>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <button id="btn-ex-direct" onclick="toggleExample('direct')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-md transition-all">
+                                🔢 Contoh 1: Soal Langsung
+                            </button>
+                            <button id="btn-ex-story" onclick="toggleExample('story')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                                📚 Contoh 2: Soal Cerita
+                            </button>
+                        </div>
+
+                        <!-- KONTEN CONTOH 1: SOAL LANGSUNG -->
+                        <div id="example-direct" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-bold uppercase text-emerald-600 tracking-wider">Soal Langsung</span>
+                                <h4 class="text-lg sm:text-xl font-bold text-slate-800 mt-1">Tentukan FPB dari 12 dan 18!</h4>
+                            </div>
+
+                            <!-- Langkah 1 -->
+                            <div class="space-y-2">
+                                <p class="font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="bg-emerald-600 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs">1</span>
+                                    Tuliskan semua faktor dari masing-masing bilangan:
+                                </p>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3 overflow-x-auto">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sky-700 w-28 flex-shrink-0">Faktor 12 :</span>
+                                        <div class="flex gap-2">
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">1</span>
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">2</span>
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">3</span>
+                                            <span class="px-3 py-1 bg-slate-100 text-slate-700 font-bold rounded-lg">4</span>
+                                            <span class="px-3 py-1 bg-amber-300 text-slate-900 font-extrabold rounded-lg ring-2 ring-amber-500">6</span>
+                                            <span class="px-3 py-1 bg-slate-100 text-slate-700 font-bold rounded-lg">12</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-purple-700 w-28 flex-shrink-0">Faktor 18 :</span>
+                                        <div class="flex gap-2">
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">1</span>
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">2</span>
+                                            <span class="px-3 py-1 bg-sky-100 text-sky-900 font-bold rounded-lg">3</span>
+                                            <span class="px-3 py-1 bg-amber-300 text-slate-900 font-extrabold rounded-lg ring-2 ring-amber-500">6</span>
+                                            <span class="px-3 py-1 bg-slate-100 text-slate-700 font-bold rounded-lg">9</span>
+                                            <span class="px-3 py-1 bg-slate-100 text-slate-700 font-bold rounded-lg">18</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Langkah 2 -->
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="bg-emerald-600 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs">2</span>
+                                    Cari Faktor Persekutuan (angka yang SAMA):
+                                </p>
+                                <p class="pl-8 text-slate-700">Angka yang sama di kedua baris adalah <strong>1, 2, 3, dan 6</strong>.</p>
+                            </div>
+
+                            <!-- Langkah 3 -->
+                            <div class="space-y-1">
+                                <p class="font-bold text-slate-800 flex items-center gap-2">
+                                    <span class="bg-emerald-600 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs">3</span>
+                                    Pilih yang TERBESAR:
+                                </p>
+                                <div class="ml-8 bg-emerald-100 border border-emerald-300 text-emerald-900 p-3 rounded-xl font-bold">
+                                    Jadi, FPB dari 12 dan 18 adalah <span class="text-xl underline">6</span>!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KONTEN CONTOH 2: SOAL CERITA -->
+                        <div id="example-story" class="hidden bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5 sm:p-6 space-y-5">
+                            <!-- Kotak Kata Kunci -->
+                            <div class="bg-white p-4 rounded-xl border-l-4 border-rose-500 shadow-sm">
+                                <h4 class="font-bold text-rose-600 text-sm uppercase tracking-wider mb-1">🔑 Rahasia Menaklukkan Soal Cerita FPB:</h4>
+                                <p class="text-sm text-slate-700">
+                                    Jika di soal cerita ada kata-kata seperti: <span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded">sama banyak</span>, <span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded">paling banyak</span>, <span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded">sebanyak-banyaknya</span>, atau <span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded">dibagi rata</span>, itu artinya kita harus mencari <strong>FPB</strong>!
+                                </p>
+                            </div>
+
+                            <!-- Soal Cerita -->
+                            <div class="bg-white p-4 rounded-xl border border-amber-200">
+                                <span class="text-xs font-bold uppercase text-amber-600 tracking-wider">Soal Cerita</span>
+                                <p class="text-base sm:text-lg font-bold text-slate-800 mt-1 leading-relaxed">
+                                    "Bu Guru mempunyai <strong>16 buku tulis</strong> dan <strong>24 pensil</strong>. Kedua barang tersebut akan dibagikan kepada beberapa siswa <span class="underline decoration-rose-500 decoration-2">sama banyak</span>. Berapa jumlah siswa <span class="underline decoration-rose-500 decoration-2">paling banyak</span> yang dapat menerima hadiah tersebut?"
+                                </p>
+                            </div>
+
+                            <!-- Penyelesaian -->
+                            <div class="space-y-3">
+                                <p class="font-bold text-slate-800">Cara Menyelesaikan:</p>
+                                <div class="bg-white p-4 rounded-xl border border-amber-200 space-y-2 text-sm sm:text-base">
+                                    <p>🔹 <strong>Diketahui:</strong> 16 buku tulis dan 24 pensil.</p>
+                                    <p>🔹 <strong>Ditanya:</strong> Jumlah siswa <em>paling banyak</em> yang menerima <em>sama banyak</em> (artinya cari <strong>FPB dari 16 dan 24</strong>).</p>
+                                    <hr class="my-2 border-slate-100">
+                                    <p><strong>Faktor 16:</strong> 1, 2, 4, <span class="bg-amber-300 px-2 py-0.5 rounded font-bold">8</span>, 16</p>
+                                    <p><strong>Faktor 24:</strong> 1, 2, 3, 4, 6, <span class="bg-amber-300 px-2 py-0.5 rounded font-bold">8</span>, 12, 24</p>
+                                    <p><strong>Faktor yang sama:</strong> 1, 2, 4, 8 (yang terbesar adalah 8).</p>
+                                    <div class="mt-3 bg-emerald-100 border border-emerald-300 text-emerald-900 p-3 rounded-xl font-bold">
+                                        ✅ FPB dari 16 dan 24 adalah <strong>8</strong>. <br>
+                                        Jadi, jumlah siswa paling banyak yang menerima hadiah adalah <strong>8 siswa</strong> (masing-masing dapat 2 buku & 3 pensil).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kalkulator Visual Eksplorasi Faktor & FPB (Bonus Interaktif) -->
+                    <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-lg font-bold text-teal-900 mb-1">🧪 Mesin Pencari Faktor & FPB!</h3>
+                        <p class="text-xs sm:text-sm text-teal-700 mb-4">Pilih dua bilangan di bawah ini untuk melihat daftar faktornya dan menemukan FPB-nya!</p>
+                        
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Bilangan Pertama:</label>
+                                <select id="calc-num1" onchange="updateFpbExplorer()" class="bg-white border-2 border-teal-300 rounded-xl px-4 py-2 font-bold text-slate-800 focus:outline-none">
+                                    <option value="8">8</option>
+                                    <option value="10">10</option>
+                                    <option value="12" selected>12</option>
+                                    <option value="15">15</option>
+                                    <option value="16">16</option>
+                                    <option value="18">18</option>
+                                    <option value="20">20</option>
+                                    <option value="24">24</option>
+                                </select>
+                            </div>
+                            <span class="font-bold text-slate-400 mt-4">dan</span>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Bilangan Kedua:</label>
+                                <select id="calc-num2" onchange="updateFpbExplorer()" class="bg-white border-2 border-teal-300 rounded-xl px-4 py-2 font-bold text-slate-800 focus:outline-none">
+                                    <option value="10">10</option>
+                                    <option value="12">12</option>
+                                    <option value="15">15</option>
+                                    <option value="16" selected>16</option>
+                                    <option value="18">18</option>
+                                    <option value="20">20</option>
+                                    <option value="24">24</option>
+                                    <option value="30">30</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="explorer-output" class="bg-white p-4 rounded-xl border border-teal-200 space-y-2 text-sm">
+                            <!-- Diisi otomatis oleh JS -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(2)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Penerapan
+                        </button>
+                        <button onclick="switchTab(4)" class="px-8 py-4 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Mulai Latihan Terbimbing <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BAGIAN 5: LATIHAN SOAL TERBIMBING                          -->
+        <!-- ========================================================= -->
+        <section id="tab-4" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-teal-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-600 to-emerald-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Langkah 5 dari 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🧩 Latihan Soal Terbimbing</h2>
+                    <p class="mt-1 text-teal-100 text-sm sm:text-base">
+                        Ayo kerjakan soal langkah demi langkah! Lengkapi daftar faktornya dulu, baru tentukan FPB-nya.
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Navigasi Nomor Soal Latihan -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-teal-50 p-4 rounded-2xl border border-teal-200">
+                        <div class="flex items-center gap-2" id="guided-pills">
+                            <!-- Pill soal 1-4 di-render JS -->
+                        </div>
+                        <span id="guided-score-badge" class="text-xs font-bold bg-teal-700 text-white px-3 py-1.5 rounded-xl">
+                            Selesai: 0 / 4
+                        </span>
+                    </div>
+
+                    <!-- Area Soal Terbimbing Aktif -->
+                    <div id="guided-question-card" class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 sm:p-7 space-y-6">
+                        <!-- Konten soal terbimbing dirender oleh JS -->
+                    </div>
+
+                    <!-- Layar Perayaan Akhir jika semua selesai -->
+                    <div id="completion-banner" class="hidden bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 rounded-3xl p-6 sm:p-8 text-center text-slate-900 shadow-lg">
+                        <div class="text-5xl mb-3">🏆🎉</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold">Luar Biasa! Kamu Hebat!</h3>
+                        <p class="mt-2 font-semibold text-slate-800">
+                            Kamu telah menaklukkan seluruh materi dan latihan Faktor & FPB dengan Metode Faktor!
+                        </p>
+                        <p class="mt-1 text-sm font-bold text-slate-900">
+                            Total Bintang yang Kamu Kumpulkan: <span id="final-stars-display" class="text-xl underline">0</span> ⭐
+                        </p>
+                        <button onclick="resetAllProgress()" class="mt-5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-2xl shadow transition-all">
+                            🔄 Ulangi Belajar dari Awal
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex justify-start border-t border-slate-100">
+                        <button onclick="switchTab(3)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Materi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SEDERHANA -->
+    <footer class="text-center py-6 text-xs text-slate-500">
+        Media Pembelajaran Interaktif Matematika Kelas 4 SD • Materi Faktor & FPB (Metode Faktor)
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- SCRIPT LOGIKA INTERAKTIF                                  -->
+    <!-- ========================================================= -->
+    <script>
+        // --- STATE APLIKASI ---
+        let totalStars = 0;
+        let currentTab = 0;
+
+        // State Warm-Up (4 Soal)
+        const warmupQuestions = [
+            {
+                id: 0,
+                badge: "Soal 1 • Pembagi Habis",
+                question: "Manakah di bawah ini yang dapat membagi habis angka 10 tanpa sisa?",
+                options: ["3", "4", "5"],
+                correct: "5",
+                explanation: "Benar! 10 ÷ 5 = 2 (habis tanpa sisa). Jadi 5 adalah faktor dari 10."
+            },
+            {
+                id: 1,
+                badge: "Soal 2 • Pasangan Perkalian",
+                question: "Lengkapi pasangan perkalian untuk angka 14:  1 × 14 = 14, dan  2 × [ ... ] = 14",
+                options: ["6", "7", "8"],
+                correct: "7",
+                explanation: "Tepat sekali! 2 × 7 = 14. Jadi 2 dan 7 adalah faktor dari 14."
+            },
+            {
+                id: 2,
+                badge: "Soal 3 • Bukan Faktor",
+                question: "Faktor dari 8 adalah 1, 2, 4, dan 8. Angka manakah yang BUKAN faktor dari 8?",
+                options: ["2", "3", "4"],
+                correct: "3",
+                explanation: "Hebat! 8 tidak bisa dibagi habis oleh 3 (8 ÷ 3 = 2 sisa 2)."
+            },
+            {
+                id: 3,
+                badge: "Soal 4 • Mencari Angka yang Sama",
+                question: "Faktor dari 6: 1, 2, 3, 6. Faktor dari 9: 1, 3, 9. Angka yang SAMA dan PALING BESAR adalah...",
+                options: ["1", "3", "6"],
+                correct: "3",
+                explanation: "Mantap! Angka yang sama adalah 1 dan 3, dan yang paling besar adalah 3."
+            }
+        ];
+        let warmupCompleted = [false, false, false, false];
+
+        // State Latihan Soal Terbimbing (4 Soal: 2 Langsung, 2 Cerita)
+        const guidedQuestions = [
+            {
+                id: 0,
+                type: "Soal Langsung",
+                title: "Tentukan FPB dari 8 dan 12!",
+                hint: "Faktor 8 = 1, 2, 4, 8. Faktor 12 = 1, 2, 3, 4, 6, 12. Cari angka yang sama dan paling besar!",
+                step1Label: "Langkah 1: Lengkapi faktor dari 8 dan 12 yang masih kosong di bawah ini:",
+                step1HTML: `
+                    <div class="space-y-2 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-700 w-24">Faktor 8:</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <input type="number" id="g-step1-a" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">8</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-700 w-24">Faktor 12:</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">3</span>
+                            <input type="number" id="g-step1-b" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">6</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">12</span>
+                        </div>
+                    </div>
+                `,
+                step1Values: ["4", "4"],
+                validateStep1: () => {
+                    const a = document.getElementById('g-step1-a').value.trim();
+                    const b = document.getElementById('g-step1-b').value.trim();
+                    return a === "4" && b === "4";
+                },
+                step1Error: "Coba cek lagi! 2 × 4 = 8, dan 3 × 4 = 12.",
+                step2Label: "Langkah 2: Jadi, berapakah FPB (faktor yang sama dan terbesar) dari 8 dan 12?",
+                finalAnswer: "4",
+                conclusion: "Keren! Faktor yang sama dari 8 dan 12 adalah 1, 2, dan 4. Yang terbesar adalah 4. Jadi FPB(8, 12) = 4."
+            },
+            {
+                id: 1,
+                type: "Soal Langsung",
+                title: "Tentukan FPB dari 15 dan 20!",
+                hint: "Faktor 15 = 1, 3, 5, 15. Faktor 20 = 1, 2, 4, 5, 10, 20. Angka berapa yang sama dan paling besar?",
+                step1Label: "Langkah 1: Lengkapi faktor 15 dan 20 yang hilang berikut ini:",
+                step1HTML: `
+                    <div class="space-y-2 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-700 w-24">Faktor 15:</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">3</span>
+                            <input type="number" id="g-step1-a" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">15</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-700 w-24">Faktor 20:</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">4</span>
+                            <input type="number" id="g-step1-b" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">10</span>
+                            <span class="px-3 py-1 bg-white border rounded-lg font-bold">20</span>
+                        </div>
+                    </div>
+                `,
+                step1Values: ["5", "5"],
+                validateStep1: () => {
+                    const a = document.getElementById('g-step1-a').value.trim();
+                    const b = document.getElementById('g-step1-b').value.trim();
+                    return a === "5" && b === "5";
+                },
+                step1Error: "Hitung pelan-pelan ya: 3 × 5 = 15, dan 4 × 5 = 20.",
+                step2Label: "Langkah 2: Jadi, berapakah FPB dari 15 dan 20?",
+                finalAnswer: "5",
+                conclusion: "Mantap! Faktor persekutuan terbesar dari 15 dan 20 adalah 5."
+            },
+            {
+                id: 2,
+                type: "Soal Cerita",
+                title: "Siti memiliki 10 jeruk dan 15 apel. Ia ingin memasukkan buah-buahan tersebut ke dalam beberapa piring sama banyak. Berapa piring paling banyak yang dibutuhkan Siti?",
+                hint: "Kata kunci 'sama banyak' dan 'paling banyak' artinya mencari FPB dari 10 dan 15.",
+                step1Label: "Langkah 1: Lengkapilah daftar faktor dari 10 dan 15 di bawah ini:",
+                step1HTML: `
+                    <div class="space-y-2 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-700 w-28">Faktor 10:</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <input type="number" id="g-step1-a" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">10</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-700 w-28">Faktor 15:</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">3</span>
+                            <input type="number" id="g-step1-b" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">15</span>
+                        </div>
+                    </div>
+                `,
+                step1Values: ["5", "5"],
+                validateStep1: () => {
+                    const a = document.getElementById('g-step1-a').value.trim();
+                    const b = document.getElementById('g-step1-b').value.trim();
+                    return a === "5" && b === "5";
+                },
+                step1Error: "Yuk cek lagi: 2 × 5 = 10, dan 3 × 5 = 15.",
+                step2Label: "Langkah 2: Jadi, berapa piring paling banyak yang dibutuhkan Siti?",
+                finalAnswer: "5",
+                conclusion: "Benar sekali! FPB dari 10 dan 15 adalah 5. Jadi Siti membutuhkan paling banyak 5 piring."
+            },
+            {
+                id: 3,
+                type: "Soal Cerita",
+                title: "Pak RT menyiapkan 18 paket beras dan 24 botol minyak goreng untuk warga. Setiap warga mendapat bagian yang sama banyak. Berapa warga paling banyak yang menerima bantuan tersebut?",
+                hint: "Cari FPB dari 18 dan 24 dengan menuliskan faktor pembagi keduanya.",
+                step1Label: "Langkah 1: Lengkapi faktor pembagi 18 dan 24 yang hilang di bawah ini:",
+                step1HTML: `
+                    <div class="space-y-2 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-700 w-28">Faktor 18:</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">3</span>
+                            <input type="number" id="g-step1-a" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">9</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">18</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-700 w-28">Faktor 24:</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">1</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">2</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">3</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">4</span>
+                            <input type="number" id="g-step1-b" placeholder="?" class="w-16 text-center border-2 border-teal-400 rounded-lg py-1 font-bold bg-teal-50 focus:outline-none">
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">8</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">12</span>
+                            <span class="px-2.5 py-1 bg-white border rounded-lg font-bold">24</span>
+                        </div>
+                    </div>
+                `,
+                step1Values: ["6", "6"],
+                validateStep1: () => {
+                    const a = document.getElementById('g-step1-a').value.trim();
+                    const b = document.getElementById('g-step1-b').value.trim();
+                    return a === "6" && b === "6";
+                },
+                step1Error: "Periksa kembali perkaliannya: 3 × 6 = 18, dan 4 × 6 = 24.",
+                step2Label: "Langkah 2: Jadi, berapa warga paling banyak yang menerima bantuan?",
+                finalAnswer: "6",
+                conclusion: "Sempurna! FPB dari 18 dan 24 adalah 6. Bantuan dapat dibagikan kepada paling banyak 6 warga."
+            }
+        ];
+
+        let currentGuidedIdx = 0;
+        let guidedCompleted = [false, false, false, false];
+        let guidedStep1Done = [false, false, false, false];
+
+        // --- FUNGSI NAVIGASI TAB ---
+        function switchTab(index) {
+            currentTab = index;
+            document.querySelectorAll('.tab-content').forEach((el, idx) => {
+                if (idx === index) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "nav-btn active flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all bg-emerald-600 text-white shadow-md";
+                } else {
+                    btn.className = "nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-emerald-50 text-slate-600";
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- TAMBAH BINTANG SKOR ---
+        function addStars(amount) {
+            totalStars += amount;
+            const starEl = document.getElementById('total-stars');
+            starEl.textContent = totalStars;
+            starEl.parentElement.parentElement.classList.add('bounce-short');
+            setTimeout(() => {
+                starEl.parentElement.parentElement.classList.remove('bounce-short');
+            }, 500);
+        }
+
+        // --- RENDER & LOGIKA WARM-UP ---
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            container.innerHTML = '';
+
+            warmupQuestions.forEach((q, idx) => {
+                const isDone = warmupCompleted[idx];
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border-2 transition-all ${isDone ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'}`;
+                
+                let optionsHTML = q.options.map(opt => `
+                    <button onclick="checkWarmup(${idx}, '${opt}')" ${isDone ? 'disabled' : ''} 
+                        class="px-5 py-2.5 rounded-xl font-bold text-base border-2 transition-all ${
+                            isDone && opt === q.correct 
+                            ? 'bg-emerald-500 text-white border-emerald-600' 
+                            : isDone 
+                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                            : 'bg-white hover:bg-orange-50 text-slate-800 border-slate-300 hover:border-orange-400 active:scale-95'
+                        }">
+                        ${opt}
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${isDone ? 'bg-emerald-200 text-emerald-800' : 'bg-orange-100 text-orange-700'}">
+                            ${q.badge}
+                        </span>
+                        ${isDone ? '<span class="text-sm font-bold text-emerald-600">✅ +1 Bintang</span>' : ''}
+                    </div>
+                    <p class="font-bold text-slate-800 text-base sm:text-lg mb-4">${q.question}</p>
+                    <div class="flex flex-wrap gap-3">
+                        ${optionsHTML}
+                    </div>
+                    <div id="warmup-feedback-${idx}" class="mt-3 text-sm font-bold ${isDone ? 'text-emerald-700' : 'hidden'}">
+                        ${isDone ? '🎉 ' + q.explanation : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkWarmup(idx, selected) {
+            if (warmupCompleted[idx]) return;
+            const q = warmupQuestions[idx];
+            const fb = document.getElementById(`warmup-feedback-${idx}`);
+
+            if (selected === q.correct) {
+                warmupCompleted[idx] = true;
+                addStars(1);
+                const doneCount = warmupCompleted.filter(Boolean).length;
+                document.getElementById('warmup-progress-text').textContent = `${doneCount} / 4 Selesai`;
+                renderWarmup();
+            } else {
+                fb.className = "mt-3 text-sm font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl border border-rose-200";
+                fb.textContent = "❌ Belum tepat, coba cek lagi hasil pembagian atau perkaliannya ya!";
+            }
+        }
+
+        // --- LOGIKA SIMULASI KANTONG BINGKISAN (PENERAPAN NYATA) ---
+        function testGiftBags(bagsCount) {
+            const totalDonuts = 8;
+            const totalCandies = 12;
+            const area = document.getElementById('bag-visual-area');
+
+            // Sorot tombol yang diklik
+            document.querySelectorAll('.bag-btn').forEach(btn => {
+                if (btn.textContent.trim().startsWith(bagsCount + " ")) {
+                    btn.className = "bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-amber-400 text-slate-950 border-2 border-amber-300 shadow-lg scale-105 transition-all";
+                } else {
+                    btn.className = "bag-btn px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition-all";
+                }
+            });
+
+            const canDivideDonuts = totalDonuts % bagsCount === 0;
+            const canDivideCandies = totalCandies % bagsCount === 0;
+
+            if (canDivideDonuts && canDivideCandies) {
+                const donutsPerBag = totalDonuts / bagsCount;
+                const candiesPerBag = totalCandies / bagsCount;
+                const isFPB = bagsCount === 4;
+
+                let bagsHTML = '';
+                for (let i = 1; i <= bagsCount; i++) {
+                    bagsHTML += `
+                        <div class="bg-slate-700/90 border border-slate-600 rounded-xl p-2.5 text-center">
+                            <span class="text-[11px] font-bold text-slate-300 block mb-1">Kantong ${i}</span>
+                            <div class="text-base">${'🍩'.repeat(donutsPerBag)}</div>
+                            <div class="text-sm mt-0.5">${'🍬'.repeat(candiesPerBag)}</div>
+                        </div>
+                    `;
+                }
+
+                area.innerHTML = `
+                    <div class="space-y-3 fade-in">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            ${bagsHTML}
+                        </div>
+                        <div class="p-3 rounded-xl text-sm font-bold ${isFPB ? 'bg-emerald-500 text-slate-950' : 'bg-sky-500/20 text-sky-200 border border-sky-500/40'}">
+                            ${isFPB 
+                                ? `🏆 TEPAT SEKALI! 4 kantong adalah jumlah PALING BANYAK yang bisa dibagi rata (FPB dari 8 dan 12 = 4). Setiap kantong berisi 2 donat & 3 permen!`
+                                : `✅ Berhasil dibagi rata! Setiap kantong berisi ${donutsPerBag} donat dan ${candiesPerBag} permen. Tapi coba cek, apakah masih ada jumlah kantong yang lebih banyak?`
+                            }
+                        </div>
+                    </div>
+                `;
+            } else {
+                area.innerHTML = `
+                    <div class="p-3.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-sm font-bold fade-in">
+                        ❌ Tidak bisa dibagi rata untuk ${bagsCount} kantong! <br>
+                        <span class="font-normal text-xs text-rose-100">
+                            8 donat ${canDivideDonuts ? 'bisa' : 'TIDAK habis'} dibagi ${bagsCount}, dan 12 permen ${canDivideCandies ? 'bisa' : 'TIDAK habis'} dibagi ${bagsCount}.
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        // --- LOGIKA MATERI: TOGGLE CONTOH & MESIN FAKTOR ---
+        function toggleExample(type) {
+            const directEl = document.getElementById('example-direct');
+            const storyEl = document.getElementById('example-story');
+            const btnDirect = document.getElementById('btn-ex-direct');
+            const btnStory = document.getElementById('btn-ex-story');
+
+            if (type === 'direct') {
+                directEl.classList.remove('hidden');
+                storyEl.classList.add('hidden');
+                btnDirect.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-md transition-all";
+                btnStory.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+            } else {
+                directEl.classList.add('hidden');
+                storyEl.classList.remove('hidden');
+                btnStory.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-md transition-all";
+                btnDirect.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+            }
+        }
+
+        function getFactors(num) {
+            let factors = [];
+            for (let i = 1; i <= num; i++) {
+                if (num % i === 0) factors.push(i);
+            }
+            return factors;
+        }
+
+        function updateFpbExplorer() {
+            const n1 = parseInt(document.getElementById('calc-num1').value);
+            const n2 = parseInt(document.getElementById('calc-num2').value);
+
+            const f1 = getFactors(n1);
+            const f2 = getFactors(n2);
+            const common = f1.filter(x => f2.includes(x));
+            const fpb = Math.max(...common);
+
+            const formatList = (arr) => arr.map(val => {
+                if (val === fpb) {
+                    return `<span class="bg-amber-300 px-2 py-0.5 rounded font-extrabold text-slate-900 ring-1 ring-amber-500">${val}</span>`;
+                } else if (common.includes(val)) {
+                    return `<span class="bg-emerald-100 px-2 py-0.5 rounded font-bold text-emerald-800">${val}</span>`;
+                }
+                return val;
+            }).join(', ');
+
+            document.getElementById('explorer-output').innerHTML = `
+                <p><strong>Faktor ${n1}:</strong> ${formatList(f1)}</p>
+                <p><strong>Faktor ${n2}:</strong> ${formatList(f2)}</p>
+                <p class="text-xs text-slate-500">Faktor yang sama (Persekutuan): <strong>${common.join(', ')}</strong></p>
+                <div class="pt-2 border-t border-slate-100 text-emerald-700 font-bold">
+                    ✨ Faktor yang sama dan TERBESAR (FPB) dari ${n1} dan ${n2} adalah <span class="text-lg underline">${fpb}</span>!
+                </div>
+            `;
+        }
+
+        // --- LOGIKA LATIHAN SOAL TERBIMBING ---
+        function renderGuidedQuestion() {
+            const pillsContainer = document.getElementById('guided-pills');
+            pillsContainer.innerHTML = guidedQuestions.map((q, idx) => {
+                const isActive = idx === currentGuidedIdx;
+                const isDone = guidedCompleted[idx];
+                let style = "bg-white text-slate-600 border-slate-300";
+                if (isDone) style = "bg-emerald-500 text-white border-emerald-600";
+                if (isActive) style += " ring-2 ring-teal-600 scale-105";
+
+                return `
+                    <button onclick="selectGuided(${idx})" class="w-10 h-10 rounded-xl font-display font-bold border-2 transition-all ${style}">
+                        ${isDone ? '✓' : idx + 1}
+                    </button>
+                `;
+            }).join('');
+
+            const doneTotal = guidedCompleted.filter(Boolean).length;
+            document.getElementById('guided-score-badge').textContent = `Selesai: ${doneTotal} / 4`;
+
+            if (doneTotal === 4) {
+                document.getElementById('completion-banner').classList.remove('hidden');
+                document.getElementById('final-stars-display').textContent = totalStars;
+            }
+
+            const q = guidedQuestions[currentGuidedIdx];
+            const isStep1Done = guidedStep1Done[currentGuidedIdx];
+            const isAllDone = guidedCompleted[currentGuidedIdx];
+
+            const card = document.getElementById('guided-question-card');
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${q.type === 'Soal Cerita' ? 'bg-amber-200 text-amber-900' : 'bg-teal-200 text-teal-900'}">
+                        Soal ${currentGuidedIdx + 1} • ${q.type}
+                    </span>
+                    <button onclick="toggleGuidedHint()" class="text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1.5 rounded-xl transition-all">
+                        💡 Butuh Bantuan?
+                    </button>
+                </div>
+
+                <!-- Kotak Bantuan -->
+                <div id="guided-hint-box" class="hidden bg-sky-50 border border-sky-200 text-sky-900 p-4 rounded-2xl text-sm">
+                    <strong>Petunjuk Guru:</strong> ${q.hint}
+                </div>
+
+                <!-- Teks Soal -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed">${q.title}</p>
+                </div>
+
+                <!-- LANGKAH 1 TERBIMBING -->
+                <div class="space-y-3 bg-white p-5 rounded-2xl border-2 ${isStep1Done ? 'border-emerald-300 bg-emerald-50/30' : 'border-teal-200'}">
+                    <p class="font-bold text-teal-900 text-sm sm:text-base">${q.step1Label}</p>
+                    ${q.step1HTML}
+                    
+                    ${!isStep1Done ? `
+                        <button onclick="checkGuidedStep1()" class="mt-2 bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition-all">
+                            Cek Faktor ✓
+                        </button>
+                    ` : `
+                        <p class="text-sm font-bold text-emerald-600">✅ Bagus! Daftar faktor sudah lengkap.</p>
+                    `}
+                    <div id="guided-step1-msg" class="text-sm font-bold"></div>
+                </div>
+
+                <!-- LANGKAH 2 TERBIMBING -->
+                <div id="guided-step2-box" class="${isStep1Done ? '' : 'hidden'} space-y-3 bg-white p-5 rounded-2xl border-2 ${isAllDone ? 'border-emerald-400 bg-emerald-50/50' : 'border-amber-300'} fade-in">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${q.step2Label}</p>
+                    
+                    ${!isAllDone ? `
+                        <div class="flex flex-wrap items-center gap-3">
+                            <input type="number" id="g-final-input" placeholder="Jawaban FPB" class="w-40 px-4 py-2.5 border-2 border-amber-400 rounded-xl font-bold text-lg focus:outline-none">
+                            <button onclick="checkGuidedFinal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl shadow transition-all">
+                                Jawab FPB ⭐
+                            </button>
+                        </div>
+                        <div id="guided-final-msg" class="text-sm font-bold"></div>
+                    ` : `
+                        <div class="bg-emerald-100 border border-emerald-300 text-emerald-900 p-4 rounded-xl space-y-2">
+                            <p class="font-extrabold text-base">🎉 Jawaban Benar! (+2 Bintang)</p>
+                            <p class="text-sm">${q.conclusion}</p>
+                            ${currentGuidedIdx < 3 ? `
+                                <button onclick="selectGuided(${currentGuidedIdx + 1})" class="mt-2 bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2 rounded-xl text-sm shadow">
+                                    Lanjut ke Soal ${currentGuidedIdx + 2} ➡️
+                                </button>
+                            ` : ''}
+                        </div>
+                    `}
+                </div>
+            `;
+
+            if (isStep1Done) {
+                const inpA = document.getElementById('g-step1-a');
+                const inpB = document.getElementById('g-step1-b');
+                if (inpA) { inpA.value = q.step1Values[0]; inpA.disabled = true; }
+                if (inpB) { inpB.value = q.step1Values[1]; inpB.disabled = true; }
+            }
+        }
+
+        function selectGuided(idx) {
+            currentGuidedIdx = idx;
+            renderGuidedQuestion();
+        }
+
+        function toggleGuidedHint() {
+            const box = document.getElementById('guided-hint-box');
+            box.classList.toggle('hidden');
+        }
+
+        function checkGuidedStep1() {
+            const q = guidedQuestions[currentGuidedIdx];
+            const msgEl = document.getElementById('guided-step1-msg');
+
+            if (q.validateStep1()) {
+                guidedStep1Done[currentGuidedIdx] = true;
+                renderGuidedQuestion();
+            } else {
+                msgEl.className = "text-sm font-bold text-rose-600 mt-2";
+                msgEl.textContent = "❌ " + q.step1Error;
+            }
+        }
+
+        function checkGuidedFinal() {
+            const q = guidedQuestions[currentGuidedIdx];
+            const val = document.getElementById('g-final-input').value.trim();
+            const msgEl = document.getElementById('guided-final-msg');
+
+            if (val === q.finalAnswer) {
+                if (!guidedCompleted[currentGuidedIdx]) {
+                    guidedCompleted[currentGuidedIdx] = true;
+                    addStars(2);
+                }
+                renderGuidedQuestion();
+            } else {
+                msgEl.className = "text-sm font-bold text-rose-600 mt-2";
+                msgEl.textContent = "❌ Belum tepat. Cari angka yang sama dan paling besar pada Langkah 1!";
+            }
+        }
+
+        function resetAllProgress() {
+            totalStars = 0;
+            document.getElementById('total-stars').textContent = "0";
+            warmupCompleted = [false, false, false, false];
+            document.getElementById('warmup-progress-text').textContent = "0 / 4 Selesai";
+            guidedCompleted = [false, false, false, false];
+            guidedStep1Done = [false, false, false, false];
+            currentGuidedIdx = 0;
+            document.getElementById('completion-banner').classList.add('hidden');
+            renderWarmup();
+            renderGuidedQuestion();
+            switchTab(0);
+        }
+
+        // --- INISIALISASI AWAL ---
+        window.onload = function() {
+            renderWarmup();
+            updateFpbExplorer();
+            renderGuidedQuestion();
+        };
+    </script>
+</body>
+</html>
