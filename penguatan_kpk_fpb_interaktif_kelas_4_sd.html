@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penguatan KPK & FPB (Level Lanjut) • Kelas 4 SD</title>
+    <!-- Tailwind CSS untuk tata letak responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Fredoka & Nunito agar ramah anak dan jelas terbaca -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .bounce-short {
+            animation: bounceShort 0.45s ease;
+        }
+        @keyframes bounceShort {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER UTAMA -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-400 text-slate-900 w-12 h-12 rounded-2xl flex items-center justify-center font-display text-lg font-bold shadow-md transform -rotate-3">
+                    KPK<br><span class="text-xs">& FPB</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-wide">Penguatan KPK & FPB</h1>
+                        <span class="bg-white/20 text-amber-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Level Penguatan +</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-indigo-100 font-semibold">Metode Kelipatan & Metode Faktor • Kelas 4 SD</p>
+                </div>
+            </div>
+
+            <!-- Skor Bintang Siswa -->
+            <div class="flex items-center gap-3 bg-white/15 backdrop-blur-sm px-4 py-2 rounded-2xl border border-white/25">
+                <span class="text-2xl">⭐</span>
+                <div>
+                    <p class="text-[11px] uppercase tracking-wider text-indigo-100 font-bold">Bintangku</p>
+                    <p class="font-display text-lg font-bold leading-none"><span id="total-stars">0</span> Bintang</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGASI 5 TAHAPAN BELAJAR -->
+        <nav class="bg-white/95 text-slate-700 border-b border-slate-200 shadow-sm">
+            <div class="max-w-5xl mx-auto px-2 py-2 flex overflow-x-auto no-scrollbar gap-2 justify-start sm:justify-center" id="nav-tabs">
+                <button onclick="switchTab(0)" class="nav-btn active flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all bg-indigo-600 text-white shadow-sm">
+                    <span>🎯</span> 1. Tujuan
+                </button>
+                <button onclick="switchTab(1)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-indigo-50 text-slate-600">
+                    <span>🔥</span> 2. Warm-Up (4 Soal)
+                </button>
+                <button onclick="switchTab(2)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-indigo-50 text-slate-600">
+                    <span>🌍</span> 3. Penerapan Nyata
+                </button>
+                <button onclick="switchTab(3)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-indigo-50 text-slate-600">
+                    <span>📖</span> 4. Materi & Contoh
+                </button>
+                <button onclick="switchTab(4)" class="nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-indigo-50 text-slate-600">
+                    <span>🧩</span> 5. Latihan Terbimbing
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. TUJUAN PEMBELAJARAN                                    -->
+        <!-- ========================================================= -->
+        <section id="tab-0" class="tab-content fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-indigo-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-amber-400 text-slate-950 font-extrabold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Tahap 1 dari 5 • Tujuan Penguatan</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">Naik Level Jadi Master KPK & FPB! 🚀</h2>
+                    <p class="mt-2 text-indigo-100 font-semibold text-base sm:text-lg leading-relaxed">
+                        Kamu sudah mengenal dasar KPK dan FPB sebelumnya. Sekarang saatnya menguatkan pemahamanmu agar makin tajam—termasuk membedakan mana yang pakai <strong>KPK</strong> dan mana yang pakai <strong>FPB</strong>, serta tantangan bilangan yang sedikit lebih tinggi!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 p-2 rounded-xl">🎯</span> Target Penguatan Hari Ini:
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-sky-600 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">1</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Membedakan KPK & FPB</h4>
+                                <p class="text-sm text-slate-600 mt-1">Tidak lagi tertukar antara <em>Kelipatan Persekutuan Terkecil</em> (dikali ke depan) dan <em>Faktor Persekutuan Terbesar</em> (pembagi habis).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-emerald-600 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">2</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Menghitung Soal Langsung Level Lanjut</h4>
+                                <p class="text-sm text-slate-600 mt-1">Menentukan KPK dan FPB pada pasangan bilangan dua digit dan tiga bilangan dengan metode kelipatan serta metode faktor.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-amber-500 text-slate-950 font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">3</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Membaca Kata Kunci Soal Cerita</h4>
+                                <p class="text-sm text-slate-600 mt-1">Cepat mengenali apakah soal cerita meminta <em>waktu bertemu/bersamaan lagi</em> (KPK) atau <em>membagi sama banyak/paling banyak</em> (FPB).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-5 flex items-start gap-4">
+                            <div class="bg-purple-600 text-white font-display font-bold w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">4</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">Menjawab Pertanyaan Lanjutan Cerita</h4>
+                                <p class="text-sm text-slate-600 mt-1">Tidak berhenti di hasil KPK/FPB saja, tetapi juga melatih menjawab pertanyaan lanjutan dari cerita (seperti isi tiap paket atau jam pertemuan).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="switchTab(1)" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 text-lg">
+                            Mulai Warm-Up (4 Soal) <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. WARM-UP (4 SOAL PENGUATAN)                             -->
+        <!-- ========================================================= -->
+        <section id="tab-1" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-orange-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-orange-500 to-amber-500 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Tahap 2 dari 5 • Warm-Up</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🔥 Warm-Up: Uji Kecepatan & Ketelitian!</h2>
+                    <p class="mt-1 text-orange-50 text-sm sm:text-base">
+                        4 soal pemanasan penguatan untuk mengasah insting kelipatan dan faktor sebelum masuk ke materi & simulasi!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between bg-orange-50 px-4 py-3 rounded-2xl border border-orange-200">
+                        <span class="text-sm font-bold text-orange-900">Progres Warm-Up:</span>
+                        <span id="warmup-progress-text" class="font-display font-bold text-orange-600">0 / 4 Selesai</span>
+                    </div>
+
+                    <div id="warmup-container" class="space-y-5">
+                        <!-- Dirender oleh JavaScript -->
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(0)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Tujuan
+                        </button>
+                        <button onclick="switchTab(2)" class="px-8 py-4 rounded-2xl font-bold text-white bg-orange-500 hover:bg-orange-600 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Lanjut ke Penerapan Nyata <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. PENERAPAN NYATA                                        -->
+        <!-- ========================================================= -->
+        <section id="tab-2" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-teal-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-600 to-emerald-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Tahap 3 dari 5 • Penerapan Nyata</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🌍 Kapan Pakai KPK, Kapan Pakai FPB?</h2>
+                    <p class="mt-1 text-teal-100 text-sm sm:text-base">
+                        Di kehidupan nyata, dua situasi ini sering muncul. Yuk uji simulasi kasus nyata di bawah ini!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+                    <!-- Simulasi Kasus Nyata Ganda (KPK vs FPB) -->
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 shadow-inner border-4 border-slate-800 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Laboratorium Kasus Nyata</span>
+                                <h3 class="text-xl font-bold">🎪 Persiapan Festival Kelas 4</h3>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="sim-btn-kpk" onclick="switchRealSim('kpk')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950 shadow">
+                                    Kasus A: Jadwal (KPK)
+                                </button>
+                                <button id="sim-btn-fpb" onclick="switchRealSim('fpb')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700">
+                                    Kasus B: Bingkisan (FPB)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kasus A: KPK (Jadwal Sirine / Patroli) -->
+                        <div id="sim-panel-kpk" class="space-y-4">
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                <strong>Kasus Jadwal (KPK):</strong> Sirine Pos A berbunyi setiap <strong class="text-amber-300">4 menit</strong> dan Sirine Pos B berbunyi setiap <strong class="text-sky-300">6 menit</strong>. Tekan tombol <strong>"+1 Menit"</strong> untuk menemukan kapan keduanya berbunyi bersamaan pertama kali!
+                            </p>
+                            <div class="flex items-center justify-between bg-slate-800 px-4 py-3 rounded-2xl border border-slate-700">
+                                <span class="text-sm font-bold text-slate-300">Waktu berjalan: <strong id="kpk-sim-min" class="text-amber-400 text-xl font-display">0</strong> menit</span>
+                                <div class="flex gap-2">
+                                    <button onclick="stepKpkSim()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                                        ⏱️ +1 Menit
+                                    </button>
+                                    <button onclick="resetKpkSim()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-2 rounded-xl text-xs sm:text-sm">
+                                        🔄 Reset
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="kpk-sim-status" class="p-3.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold text-center">
+                                Klik "+1 Menit" untuk melihat bunyi kelipatan 4 dan kelipatan 6!
+                            </div>
+                        </div>
+
+                        <!-- Kasus B: FPB (Membagi 18 Roti & 24 Susu) -->
+                        <div id="sim-panel-fpb" class="hidden space-y-4">
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                <strong>Kasus Pembagian (FPB):</strong> Panitia memiliki <strong class="text-amber-300">18 roti</strong> dan <strong class="text-emerald-300">24 kotak susu</strong> untuk dibagi ke beberapa meja tamu sama rata. Pilih jumlah meja untuk menguji!
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="testFpbSim(2)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">2 Meja</button>
+                                <button onclick="testFpbSim(3)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">3 Meja</button>
+                                <button onclick="testFpbSim(4)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">4 Meja</button>
+                                <button onclick="testFpbSim(6)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">6 Meja</button>
+                                <button onclick="testFpbSim(8)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">8 Meja</button>
+                            </div>
+                            <div id="fpb-sim-status" class="p-3.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">
+                                Pilih jumlah meja di atas untuk mengecek pembagian 18 roti dan 24 susu!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(1)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Warm-Up
+                        </button>
+                        <button onclick="switchTab(3)" class="px-8 py-4 rounded-2xl font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Pelajari Materi & Contoh <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. MATERI LENGKAP & CONTOH SOAL                           -->
+        <!-- ========================================================= -->
+        <section id="tab-3" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-indigo-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-emerald-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Tahap 4 dari 5 • Materi Lengkap & Contoh</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">📖 Penguatan Metode Kelipatan & Metode Faktor</h2>
+                    <p class="mt-1 text-indigo-100 text-sm sm:text-base">
+                        Bandingkan kedua metode, pelajari contoh soal langsung maupun cerita dengan level penguatan, lalu coba kalkulatornya!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-8">
+
+                    <!-- Tabel Perbandingan Singkat KPK vs FPB -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-5 space-y-2">
+                            <span class="text-xs font-extrabold uppercase text-sky-700 bg-sky-200/70 px-2.5 py-0.5 rounded-full">Metode Kelipatan</span>
+                            <h3 class="text-lg font-bold text-slate-900">KPK (Kelipatan Persekutuan Terkecil)</h3>
+                            <p class="text-sm text-slate-700">
+                                <strong>Cara:</strong> Daftarkan hasil perkalian (lompatan) bilangan 1×, 2×, 3×, ... lalu ambil kelipatan yang <strong>sama dan paling kecil</strong>.
+                            </p>
+                            <p class="text-xs font-bold text-sky-800 bg-white p-2.5 rounded-xl border border-sky-100">
+                                Kata kunci cerita: <em>bersama-sama lagi, bersamaan, serentak, setiap ... sekali</em>.
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 space-y-2">
+                            <span class="text-xs font-extrabold uppercase text-emerald-700 bg-emerald-200/70 px-2.5 py-0.5 rounded-full">Metode Faktor</span>
+                            <h3 class="text-lg font-bold text-slate-900">FPB (Faktor Persekutuan Terbesar)</h3>
+                            <p class="text-sm text-slate-700">
+                                <strong>Cara:</strong> Daftarkan semua bilangan pembagi habis (pasangan perkalian), lalu ambil faktor yang <strong>sama dan paling besar</strong>.
+                            </p>
+                            <p class="text-xs font-bold text-emerald-800 bg-white p-2.5 rounded-xl border border-emerald-100">
+                                Kata kunci cerita: <em>sama banyak, sama rata, paling banyak, sebanyak-banyaknya</em>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Switcher 4 Contoh Soal Penguatan (KPK Langsung, FPB Langsung, KPK Cerita, FPB Cerita) -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap gap-2">
+                            <button id="ex-tab-0" onclick="selectExample(0)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow">
+                                1. KPK Langsung (3 Bilangan)
+                            </button>
+                            <button id="ex-tab-1" onclick="selectExample(1)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">
+                                2. FPB Langsung (Level +)
+                            </button>
+                            <button id="ex-tab-2" onclick="selectExample(2)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">
+                                3. KPK Cerita (Lanjutan Waktu)
+                            </button>
+                            <button id="ex-tab-3" onclick="selectExample(3)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100">
+                                4. FPB Cerita (Isi Tiap Paket)
+                            </button>
+                        </div>
+
+                        <div id="example-detail-box" class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3 fade-in">
+                            <!-- Diisi otomatis oleh JS -->
+                        </div>
+                    </div>
+
+                    <!-- Kalkulator Eksplorasi KPK & FPB Sekaligus -->
+                    <div class="bg-indigo-50/80 border-2 border-indigo-200 rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-lg font-bold text-indigo-950 mb-1">🧪 Kalkulator Banding KPK & FPB</h3>
+                        <p class="text-xs sm:text-sm text-indigo-800 mb-4">Pilih dua bilangan untuk melihat Kelipatan & KPK sekaligus Faktor & FPB-nya!</p>
+
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Bilangan 1:</label>
+                                <select id="dual-n1" onchange="updateDualExplorer()" class="bg-white border-2 border-indigo-300 rounded-xl px-4 py-2 font-bold text-slate-800">
+                                    <option value="6">6</option>
+                                    <option value="8" selected>8</option>
+                                    <option value="9">9</option>
+                                    <option value="10">10</option>
+                                    <option value="12">12</option>
+                                    <option value="15">15</option>
+                                    <option value="18">18</option>
+                                </select>
+                            </div>
+                            <span class="font-bold text-slate-400 mt-4">dan</span>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Bilangan 2:</label>
+                                <select id="dual-n2" onchange="updateDualExplorer()" class="bg-white border-2 border-indigo-300 rounded-xl px-4 py-2 font-bold text-slate-800">
+                                    <option value="6">6</option>
+                                    <option value="8">8</option>
+                                    <option value="10">10</option>
+                                    <option value="12" selected>12</option>
+                                    <option value="15">15</option>
+                                    <option value="18">18</option>
+                                    <option value="20">20</option>
+                                    <option value="24">24</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="dual-explorer-output" class="bg-white p-4 rounded-xl border border-indigo-200 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <!-- Diisi oleh JS -->
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row justify-between gap-3 border-t border-slate-100">
+                        <button onclick="switchTab(2)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Penerapan
+                        </button>
+                        <button onclick="switchTab(4)" class="px-8 py-4 rounded-2xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg transition-all flex items-center justify-center gap-2">
+                            Mulai Latihan Terbimbing <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. LATIHAN SOAL TERBIMBING                                 -->
+        <!-- ========================================================= -->
+        <section id="tab-4" class="tab-content hidden fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-purple-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-indigo-600 p-6 sm:p-8 text-white">
+                    <span class="inline-block bg-white/20 text-white font-bold text-xs px-3 py-1 rounded-full mb-2 uppercase tracking-wider">Tahap 5 dari 5 • Latihan Terbimbing</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">🧩 Latihan Soal Terbimbing (Penguatan)</h2>
+                    <p class="mt-1 text-purple-100 text-sm sm:text-base">
+                        Kerjakan 4 soal penguatan bertahap (KPK langsung, FPB langsung, KPK cerita, dan FPB cerita) langkah demi langkah!
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-purple-50 p-4 rounded-2xl border border-purple-200">
+                        <div class="flex items-center gap-2" id="guided-pills">
+                            <!-- Dirender JS -->
+                        </div>
+                        <span id="guided-score-badge" class="text-xs font-bold bg-purple-700 text-white px-3 py-1.5 rounded-xl">
+                            Selesai: 0 / 4
+                        </span>
+                    </div>
+
+                    <div id="guided-question-card" class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-5 sm:p-7 space-y-6">
+                        <!-- Dirender JS -->
+                    </div>
+
+                    <div id="completion-banner" class="hidden bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 rounded-3xl p-6 sm:p-8 text-center text-slate-900 shadow-lg">
+                        <div class="text-5xl mb-3">🏆🌟</div>
+                        <h3 class="text-2xl sm:text-3xl font-bold">Hebat Sekali! Penguatan Selesai!</h3>
+                        <p class="mt-2 font-semibold text-slate-800">
+                            Kamu sudah menguatkan konsep KPK (metode kelipatan) dan FPB (metode faktor) pada soal langsung maupun soal cerita!
+                        </p>
+                        <p class="mt-1 text-sm font-bold text-slate-900">
+                            Total Bintang yang Kamu Kumpulkan: <span id="final-stars-display" class="text-xl underline">0</span> ⭐
+                        </p>
+                        <button onclick="resetAllProgress()" class="mt-5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-2xl shadow transition-all">
+                            🔄 Ulangi Penguatan dari Awal
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex justify-start border-t border-slate-100">
+                        <button onclick="switchTab(3)" class="px-6 py-3 rounded-2xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-all">
+                            ⬅️ Kembali ke Materi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-xs text-slate-500">
+        Materi Penguatan Interaktif Matematika Kelas 4 SD • KPK (Metode Kelipatan) & FPB (Metode Faktor)
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- LOGIKA INTERAKTIF PENGUATAN KPK & FPB                     -->
+    <!-- ========================================================= -->
+    <script>
+        let totalStars = 0;
+
+        // --- 1. WARM-UP (4 SOAL PENGUATAN) ---
+        const warmupQuestions = [
+            {
+                id: 0,
+                badge: "Warm-Up 1 • Kelipatan vs Faktor",
+                question: "Jika kita mencari angka yang HABIS MEMBAGI 18 dan 24 lalu mengambil yang PALING BESAR, kita sedang mencari...",
+                options: ["KPK", "FPB", "Kelipatan"],
+                correct: "FPB",
+                explanation: "Tepat! Membagi habis lalu memilih yang paling besar adalah konsep FPB (Faktor Persekutuan Terbesar)."
+            },
+            {
+                id: 1,
+                badge: "Warm-Up 2 • Kelipatan Loncat",
+                question: "Kelipatan 6 setelah 18 adalah 24. Berapakah kelipatan 6 berikutnya setelah 24?",
+                options: ["28", "30", "32"],
+                correct: "30",
+                explanation: "Benar! 24 + 6 = 30. Jadi urutan kelipatan 6: 6, 12, 18, 24, 30, ..."
+            },
+            {
+                id: 2,
+                badge: "Warm-Up 3 • Faktor Pembagi",
+                question: "Pasangan perkalian untuk 18 adalah 1×18, 2×9, dan 3×[ ... ]. Angka yang tepat untuk melengkapi adalah...",
+                options: ["4", "6", "8"],
+                correct: "6",
+                explanation: "Hebat! 3 × 6 = 18. Jadi semua faktor dari 18 adalah 1, 2, 3, 6, 9, dan 18."
+            },
+            {
+                id: 3,
+                badge: "Warm-Up 4 • Kata Kunci Cerita",
+                question: "Di soal cerita tertulis: 'Lampu merah menyala tiap 5 detik, lampu biru tiap 8 detik. Kapan menyala BERSAMAAN lagi?' Ini dikerjakan dengan...",
+                options: ["Metode Kelipatan (KPK)", "Metode Faktor (FPB)", "Pengurangan"],
+                correct: "Metode Kelipatan (KPK)",
+                explanation: "Mantap! Kata 'bersamaan lagi' pada jadwal waktu menunjukkan kita mencari KPK dari 5 dan 8 (yaitu 40)."
+            }
+        ];
+        let warmupCompleted = [false, false, false, false];
+
+        function addStars(amount) {
+            totalStars += amount;
+            const el = document.getElementById('total-stars');
+            el.textContent = totalStars;
+            el.parentElement.parentElement.classList.add('bounce-short');
+            setTimeout(() => el.parentElement.parentElement.classList.remove('bounce-short'), 450);
+        }
+
+        function switchTab(index) {
+            document.querySelectorAll('.tab-content').forEach((sec, i) => {
+                sec.classList.toggle('hidden', i !== index);
+            });
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.className = i === index
+                    ? "nav-btn active flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all bg-indigo-600 text-white shadow-sm"
+                    : "nav-btn flex-shrink-0 px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition-all hover:bg-indigo-50 text-slate-600";
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-container');
+            container.innerHTML = '';
+
+            warmupQuestions.forEach((q, idx) => {
+                const done = warmupCompleted[idx];
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border-2 transition-all ${done ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'}`;
+
+                const optsHtml = q.options.map(opt => `
+                    <button onclick="checkWarmup(${idx}, '${opt}')" ${done ? 'disabled' : ''}
+                        class="px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base border-2 transition-all ${
+                            done && opt === q.correct
+                                ? 'bg-emerald-500 text-white border-emerald-600'
+                                : done
+                                ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                                : 'bg-white hover:bg-orange-50 text-slate-800 border-slate-300 hover:border-orange-400 active:scale-95'
+                        }">
+                        ${opt}
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg ${done ? 'bg-emerald-200 text-emerald-800' : 'bg-orange-100 text-orange-800'}">
+                            ${q.badge}
+                        </span>
+                        ${done ? '<span class="text-sm font-bold text-emerald-600">✅ +1 Bintang</span>' : ''}
+                    </div>
+                    <p class="font-bold text-slate-800 text-base sm:text-lg mb-4">${q.question}</p>
+                    <div class="flex flex-wrap gap-2.5">${optsHtml}</div>
+                    <div id="wu-fb-${idx}" class="mt-3 text-sm font-bold ${done ? 'text-emerald-700' : 'hidden'}">
+                        ${done ? '🎉 ' + q.explanation : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkWarmup(idx, selected) {
+            if (warmupCompleted[idx]) return;
+            const q = warmupQuestions[idx];
+            const fb = document.getElementById(`wu-fb-${idx}`);
+            if (selected === q.correct) {
+                warmupCompleted[idx] = true;
+                addStars(1);
+                document.getElementById('warmup-progress-text').textContent = `${warmupCompleted.filter(Boolean).length} / 4 Selesai`;
+                renderWarmup();
+            } else {
+                fb.className = "mt-3 text-sm font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl border border-rose-200";
+                fb.textContent = "❌ Kurang tepat, coba perhatikan petunjuk konsepnya lagi ya!";
+            }
+        }
+
+        // --- 2. SIMULASI PENERAPAN NYATA ---
+        let kpkSimMin = 0;
+
+        function switchRealSim(mode) {
+            const pKpk = document.getElementById('sim-panel-kpk');
+            const pFpb = document.getElementById('sim-panel-fpb');
+            const bKpk = document.getElementById('sim-btn-kpk');
+            const bFpb = document.getElementById('sim-btn-fpb');
+
+            if (mode === 'kpk') {
+                pKpk.classList.remove('hidden');
+                pFpb.classList.add('hidden');
+                bKpk.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950 shadow";
+                bFpb.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700";
+            } else {
+                pFpb.classList.remove('hidden');
+                pKpk.classList.add('hidden');
+                bFpb.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow";
+                bKpk.className = "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700";
+            }
+        }
+
+        function stepKpkSim() {
+            kpkSimMin++;
+            document.getElementById('kpk-sim-min').textContent = kpkSimMin;
+            const a = kpkSimMin % 4 === 0;
+            const b = kpkSimMin % 6 === 0;
+            const st = document.getElementById('kpk-sim-status');
+
+            if (a && b) {
+                st.className = "p-3.5 rounded-xl bg-emerald-500 text-slate-950 text-sm font-extrabold text-center bounce-short";
+                st.textContent = `🔔 MENIT KE-${kpkSimMin}: POS A & POS B BUNYI BERSAMAAN! (KPK 4 & 6 = ${kpkSimMin})`;
+            } else if (a) {
+                st.className = "p-3.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-sm font-bold text-center";
+                st.textContent = `Menit ke-${kpkSimMin}: Hanya Sirine Pos A (kelipatan 4) yang berbunyi.`;
+            } else if (b) {
+                st.className = "p-3.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-sm font-bold text-center";
+                st.textContent = `Menit ke-${kpkSimMin}: Hanya Sirine Pos B (kelipatan 6) yang berbunyi.`;
+            } else {
+                st.className = "p-3.5 rounded-xl bg-slate-800 text-slate-400 text-sm font-bold text-center";
+                st.textContent = `Menit ke-${kpkSimMin}: Belum ada sirine berbunyi.`;
+            }
+        }
+
+        function resetKpkSim() {
+            kpkSimMin = 0;
+            document.getElementById('kpk-sim-min').textContent = "0";
+            const st = document.getElementById('kpk-sim-status');
+            st.className = "p-3.5 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold text-center";
+            st.textContent = "Klik '+1 Menit' untuk melihat bunyi kelipatan 4 dan kelipatan 6!";
+        }
+
+        function testFpbSim(tables) {
+            const roti = 18;
+            const susu = 24;
+            const st = document.getElementById('fpb-sim-status');
+            if (roti % tables === 0 && susu % tables === 0) {
+                const isMax = tables === 6;
+                st.className = isMax
+                    ? "p-3.5 rounded-xl bg-emerald-500 text-slate-950 text-sm font-extrabold"
+                    : "p-3.5 rounded-xl bg-sky-500/20 text-sky-200 border border-sky-500/40 text-sm font-bold";
+                st.innerHTML = isMax
+                    ? `🏆 TEPAT! ${tables} meja adalah jumlah PALING BANYAK (FPB dari 18 & 24 = 6). Tiap meja dapat ${roti / tables} roti dan ${susu / tables} susu!`
+                    : `✅ Bisa dibagi rata ke ${tables} meja (${roti / tables} roti & ${susu / tables} susu per meja). Coba cek angka yang lebih besar!`;
+            } else {
+                st.className = "p-3.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-500/40 text-sm font-bold";
+                st.textContent = `❌ Tidak bisa dibagi sama rata untuk ${tables} meja (ada yang bersisa).`;
+            }
+        }
+
+        // --- 3. CONTOH SOAL & KALKULATOR EKSPLORASI ---
+        const examplesData = [
+            {
+                badge: "Contoh 1 • KPK Soal Langsung (3 Bilangan)",
+                question: "Tentukan KPK dari 4, 6, dan 8!",
+                steps: [
+                    "<strong>Kelipatan 4:</strong> 4, 8, 12, 16, 20, <span class='bg-amber-200 px-1.5 rounded font-bold'>24</span>, ...",
+                    "<strong>Kelipatan 6:</strong> 6, 12, 18, <span class='bg-amber-200 px-1.5 rounded font-bold'>24</span>, ...",
+                    "<strong>Kelipatan 8:</strong> 8, 16, <span class='bg-amber-200 px-1.5 rounded font-bold'>24</span>, ...",
+                    "Angka terkecil yang ada di ketiga daftar kelipatan adalah <strong>24</strong>. Jadi KPK(4, 6, 8) = <strong>24</strong>."
+                ]
+            },
+            {
+                badge: "Contoh 2 • FPB Soal Langsung (Level +)",
+                question: "Tentukan FPB dari 18 dan 24!",
+                steps: [
+                    "<strong>Faktor 18:</strong> 1, 2, 3, <span class='bg-amber-200 px-1.5 rounded font-bold'>6</span>, 9, 18",
+                    "<strong>Faktor 24:</strong> 1, 2, 3, 4, <span class='bg-amber-200 px-1.5 rounded font-bold'>6</span>, 8, 12, 24",
+                    "Faktor yang sama: 1, 2, 3, 6. Faktor yang <strong>terbesar</strong> adalah <strong>6</strong>. Jadi FPB(18, 24) = <strong>6</strong>."
+                ]
+            },
+            {
+                badge: "Contoh 3 • KPK Soal Cerita + Pertanyaan Lanjutan",
+                question: "Dina les renang tiap 6 hari, Bima tiap 8 hari. Jika hari ini mereka les bersama pada hari Senin, berapa hari lagi mereka les bersama lagi, dan hari apa itu?",
+                steps: [
+                    "Kata 'bersama lagi' pada jadwal → cari <strong>KPK dari 6 dan 8</strong>.",
+                    "Kelipatan 6: 6, 12, 18, <strong>24</strong> | Kelipatan 8: 8, 16, <strong>24</strong> → KPK = <strong>24 hari lagi</strong>.",
+                    "Pertanyaan lanjutan: 24 hari = 3 minggu (21 hari) + 3 hari. Senin + 3 hari = <strong>Kamis</strong>."
+                ]
+            },
+            {
+                badge: "Contoh 4 • FPB Soal Cerita + Isi Tiap Paket",
+                question: "Ibu membuat 15 kue cokelat dan 20 kue keju untuk dimasukkan ke bingkisan sama banyak. Berapa bingkisan paling banyak, dan berapa kue cokelat di tiap bingkisan?",
+                steps: [
+                    "Kata 'sama banyak' dan 'paling banyak' → cari <strong>FPB dari 15 dan 20</strong>.",
+                    "Faktor 15: 1, 3, <strong>5</strong>, 15 | Faktor 20: 1, 2, 4, <strong>5</strong>, 10, 20 → FPB = <strong>5 bingkisan</strong>.",
+                    "Isi kue cokelat tiap bingkisan: 15 kue cokelat ÷ 5 bingkisan = <strong>3 kue cokelat</strong>."
+                ]
+            }
+        ];
+
+        function selectExample(idx) {
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`ex-tab-${i}`);
+                btn.className = i === idx
+                    ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow"
+                    : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100";
+            }
+            const ex = examplesData[idx];
+            document.getElementById('example-detail-box').innerHTML = `
+                <span class="inline-block text-xs font-extrabold uppercase bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">${ex.badge}</span>
+                <h4 class="text-base sm:text-lg font-bold text-slate-900 mt-2">${ex.question}</h4>
+                <ul class="space-y-2 text-sm text-slate-700 pt-2 border-t border-slate-100">
+                    ${ex.steps.map(s => `<li class="flex items-start gap-2"><span>▸</span><span>${s}</span></li>`).join('')}
+                </ul>
+            `;
+        }
+
+        function calcKpk(a, b) {
+            let m = Math.max(a, b);
+            while (m % a !== 0 || m % b !== 0) m++;
+            return m;
+        }
+
+        function calcFactors(n) {
+            const arr = [];
+            for (let i = 1; i <= n; i++) if (n % i === 0) arr.push(i);
+            return arr;
+        }
+
+        function updateDualExplorer() {
+            const n1 = parseInt(document.getElementById('dual-n1').value);
+            const n2 = parseInt(document.getElementById('dual-n2').value);
+
+            const kpk = calcKpk(n1, n2);
+            const m1 = [];
+            for (let x = n1; x <= kpk; x += n1) m1.push(x === kpk ? `<strong class="bg-amber-200 px-1.5 rounded">${x}</strong>` : x);
+            const m2 = [];
+            for (let x = n2; x <= kpk; x += n2) m2.push(x === kpk ? `<strong class="bg-amber-200 px-1.5 rounded">${x}</strong>` : x);
+
+            const f1 = calcFactors(n1);
+            const f2 = calcFactors(n2);
+            const commonF = f1.filter(x => f2.includes(x));
+            const fpb = Math.max(...commonF);
+
+            document.getElementById('dual-explorer-output').innerHTML = `
+                <div class="bg-sky-50 p-3.5 rounded-xl border border-sky-200 space-y-1.5">
+                    <p class="font-extrabold text-sky-900 text-xs uppercase">Metode Kelipatan (KPK)</p>
+                    <p class="text-xs">Kelipatan ${n1}: ${m1.join(', ')}, ...</p>
+                    <p class="text-xs">Kelipatan ${n2}: ${m2.join(', ')}, ...</p>
+                    <p class="font-bold text-sky-800 pt-1">KPK(${n1}, ${n2}) = <span class="text-base underline">${kpk}</span></p>
+                </div>
+                <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 space-y-1.5">
+                    <p class="font-extrabold text-emerald-900 text-xs uppercase">Metode Faktor (FPB)</p>
+                    <p class="text-xs">Faktor ${n1}: ${f1.join(', ')}</p>
+                    <p class="text-xs">Faktor ${n2}: ${f2.join(', ')}</p>
+                    <p class="font-bold text-emerald-800 pt-1">FPB(${n1}, ${n2}) = <span class="text-base underline">${fpb}</span></p>
+                </div>
+            `;
+        }
+
+        // --- 4. LATIHAN SOAL TERBIMBING (4 SOAL PENGUATAN) ---
+        const guidedQuestions = [
+            {
+                id: 0,
+                type: "Soal Langsung • KPK (Level +)",
+                title: "Tentukan KPK dari 6 dan 10 menggunakan metode kelipatan!",
+                hint: "Isi tiap kotak dengan kelipatan berurutan (kelipatan 6: 6, 12, 18, 24, 30... dan kelipatan 10: 10, 20, 30...). Cari angka pertama yang sama!",
+                step1Label: "Langkah 1: Tuliskan kelipatan 6 dan kelipatan 10 pada kolom kosong berikut:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-800 w-28">Kelipatan 6:</span>
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-purple-800 w-28">Kelipatan 10:</span>
+                            <input type="number" data-group="b" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["6", "12", "18", "24", "30"],
+                    b: ["10", "20", "30"]
+                },
+                step1Err: "Pastikan urutan kelipatan 6 adalah 6, 12, 18, 24, 30 dan kelipatan 10 adalah 10, 20, 30.",
+                step2Label: "Langkah 2: Jadi, berapakah KPK dari 6 dan 10?",
+                finalAns: "30",
+                conclusion: "Tepat! Kelipatan pertama yang sama dari 6 dan 10 adalah 30."
+            },
+            {
+                id: 1,
+                type: "Soal Langsung • FPB (Level +)",
+                title: "Tentukan FPB dari 16 dan 24 menggunakan metode faktor!",
+                hint: "Tuliskan semua bilangan pembagi habis secara berurutan dari kecil ke besar (faktor 16 ada 5 bilangan, faktor 24 ada 8 bilangan).",
+                step1Label: "Langkah 1: Tuliskan seluruh faktor dari 16 dan 24 pada kolom berikut:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-800 w-28">Faktor 16:</span>
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-teal-800 w-28">Faktor 24:</span>
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["1", "2", "4", "8", "16"],
+                    b: ["1", "2", "3", "4", "6", "8", "12", "24"]
+                },
+                step1Err: "Faktor 16 adalah 1, 2, 4, 8, 16; sedangkan faktor 24 adalah 1, 2, 3, 4, 6, 8, 12, 24.",
+                step2Label: "Langkah 2: Jadi, berapakah FPB dari 16 dan 24?",
+                finalAns: "8",
+                conclusion: "Mantap! Faktor persekutuan terbesar dari 16 dan 24 adalah 8."
+            },
+            {
+                id: 2,
+                type: "Soal Cerita • KPK",
+                title: "Lampu taman A berkedip tiap 6 menit dan lampu taman B tiap 9 menit. Jika menyala bersamaan pukul 18.00, berapa menit lagi keduanya menyala bersamaan?",
+                hint: "Cari KPK dari 6 dan 9 dengan mengisi kelipatan masing-masing (6, 12, 18... dan 9, 18...).",
+                step1Label: "Langkah 1: Tuliskan kelipatan 6 dan kelipatan 9 sampai bertemu angka yang sama:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-800 w-28">Kelipatan 6:</span>
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-purple-800 w-28">Kelipatan 9:</span>
+                            <input type="number" data-group="b" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["6", "12", "18"],
+                    b: ["9", "18"]
+                },
+                step1Err: "Isi kelipatan 6 dengan 6, 12, 18 dan kelipatan 9 dengan 9, 18.",
+                step2Label: "Langkah 2: Berapa menit lagi keduanya menyala bersamaan?",
+                finalAns: "18",
+                conclusion: "Keren! KPK dari 6 dan 9 adalah 18, jadi 18 menit lagi (pukul 18.18)."
+            },
+            {
+                id: 3,
+                type: "Soal Cerita • FPB",
+                title: "Kakak mempunyai 12 stiker mobil dan 18 stiker pesawat untuk dibagikan ke beberapa teman sama banyak. Berapa teman paling banyak yang dapat menerima stiker?",
+                hint: "Kata 'sama banyak' dan 'paling banyak' berarti mencari FPB dari 12 dan 18. Isikan seluruh faktor pembagi keduanya!",
+                step1Label: "Langkah 1: Tuliskan seluruh faktor dari 12 dan 18 pada kolom kosong berikut:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-800 w-28">Faktor 12:</span>
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-teal-800 w-28">Faktor 18:</span>
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["6", "12", "18", "24", "30"],
+                    b: ["10", "20", "30"]
+                },
+                step1Err: "Pastikan urutan kelipatan 6 adalah 6, 12, 18, 24, 30 dan kelipatan 10 adalah 10, 20, 30.",
+                step2Label: "Langkah 2: Jadi, berapakah KPK dari 6 dan 10?",
+                finalAns: "30",
+                conclusion: "Tepat! Kelipatan pertama yang sama dari 6 dan 10 adalah 30."
+            },
+            {
+                id: 1,
+                type: "Soal Langsung • FPB (Level +)",
+                title: "Tentukan FPB dari 16 dan 24 menggunakan metode faktor!",
+                hint: "Tuliskan semua bilangan pembagi habis secara berurutan dari kecil ke besar (faktor 16 ada 5 bilangan, faktor 24 ada 8 bilangan).",
+                step1Label: "Langkah 1: Tuliskan seluruh faktor dari 16 dan 24 pada kolom berikut:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-800 w-28">Faktor 16:</span>
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-teal-800 w-28">Faktor 24:</span>
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-12 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["1", "2", "4", "8", "16"],
+                    b: ["1", "2", "3", "4", "6", "8", "12", "24"]
+                },
+                step1Err: "Faktor 16 adalah 1, 2, 4, 8, 16; sedangkan faktor 24 adalah 1, 2, 3, 4, 6, 8, 12, 24.",
+                step2Label: "Langkah 2: Jadi, berapakah FPB dari 16 dan 24?",
+                finalAns: "8",
+                conclusion: "Mantap! Faktor persekutuan terbesar dari 16 dan 24 adalah 8."
+            },
+            {
+                id: 2,
+                type: "Soal Cerita • KPK",
+                title: "Lampu taman A berkedip tiap 6 menit dan lampu taman B tiap 9 menit. Jika menyala bersamaan pukul 18.00, berapa menit lagi keduanya menyala bersamaan?",
+                hint: "Cari KPK dari 6 dan 9 dengan mengisi kelipatan masing-masing (6, 12, 18... dan 9, 18...).",
+                step1Label: "Langkah 1: Tuliskan kelipatan 6 dan kelipatan 9 sampai bertemu angka yang sama:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-sky-800 w-28">Kelipatan 6:</span>
+                            <input type="number" data-group="a" placeholder="1" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" placeholder="2" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <input type="number" data-group="a" placeholder="3" class="g-step1-inp w-16 text-center border-2 border-indigo-300 rounded-lg py-1 font-bold bg-indigo-50/60">
+                            <span class="text-slate-400 font-bold">...</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-purple-800 w-28">Kelipatan 9:</span>
+                            <input type="number" data-group="b" placeholder="1" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                            <input type="number" data-group="b" placeholder="2" class="g-step1-inp w-16 text-center border-2 border-purple-300 rounded-lg py-1 font-bold bg-purple-50/60">
+                            <span class="text-slate-400 font-bold">...</span>
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["6", "12", "18"],
+                    b: ["9", "18"]
+                },
+                step1Err: "Isi kelipatan 6 dengan 6, 12, 18 dan kelipatan 9 dengan 9, 18.",
+                step2Label: "Langkah 2: Berapa menit lagi keduanya menyala bersamaan?",
+                finalAns: "18",
+                conclusion: "Keren! KPK dari 6 dan 9 adalah 18, jadi 18 menit lagi (pukul 18.18)."
+            },
+            {
+                id: 3,
+                type: "Soal Cerita • FPB",
+                title: "Kakak mempunyai 12 stiker mobil dan 18 stiker pesawat untuk dibagikan ke beberapa teman sama banyak. Berapa teman paling banyak yang dapat menerima stiker?",
+                hint: "Kata 'sama banyak' dan 'paling banyak' berarti mencari FPB dari 12 dan 18. Isikan seluruh faktor pembagi keduanya!",
+                step1Label: "Langkah 1: Tuliskan seluruh faktor dari 12 dan 18 pada kolom kosong berikut:",
+                step1HTML: `
+                    <div class="space-y-3 text-sm sm:text-base">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-emerald-800 w-28">Faktor 12:</span>
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                            <input type="number" data-group="a" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-emerald-300 rounded-lg py-1 font-bold bg-emerald-50/60">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-teal-800 w-28">Faktor 18:</span>
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                            <input type="number" data-group="b" placeholder="?" class="g-step1-inp w-14 text-center border-2 border-teal-300 rounded-lg py-1 font-bold bg-teal-50/60">
+                        </div>
+                    </div>
+                `,
+                step1Expected: {
+                    a: ["1", "2", "3", "4", "6", "12"],
+                    b: ["1", "2", "3", "6", "9", "18"]
+                },
+                step1Err: "Faktor 12 adalah 1, 2, 3, 4, 6, 12; sedangkan faktor 18 adalah 1, 2, 3, 6, 9, 18.",
+                step2Label: "Langkah 2: Jadi, berapa teman paling banyak yang menerima stiker?",
+                finalAns: "6",
+                conclusion: "Sempurna! FPB dari 12 dan 18 adalah 6 teman (masing-masing mendapat 2 stiker mobil & 3 stiker pesawat)."
+            }
+        ];
+
+        let curGuided = 0;
+        let gStep1Done = [false, false, false, false];
+        let gAllDone = [false, false, false, false];
+
+        // Membantu mencocokkan nilai input per kelompok ('a' dan 'b') secara berurutan
+        function evaluateStep1Inputs(q) {
+            const groupA = Array.from(document.querySelectorAll('.g-step1-inp[data-group="a"]')).map(el => el.value.trim());
+            const groupB = Array.from(document.querySelectorAll('.g-step1-inp[data-group="b"]')).map(el => el.value.trim());
+
+            const matchA = groupA.length === q.step1Expected.a.length && groupA.every((val, idx) => val === q.step1Expected.a[idx]);
+            const matchB = groupB.length === q.step1Expected.b.length && groupB.every((val, idx) => val === q.step1Expected.b[idx]);
+            return matchA && matchB;
+        }
+
+        function renderGuided() {
+            const pills = document.getElementById('guided-pills');
+            pills.innerHTML = guidedQuestions.map((q, i) => {
+                const active = i === curGuided;
+                const done = gAllDone[i];
+                let cls = "bg-white text-slate-700 border-slate-300";
+                if (done) cls = "bg-emerald-500 text-white border-emerald-600";
+                if (active) cls += " ring-2 ring-purple-600 scale-105";
+                return `<button onclick="selectGuided(${i})" class="w-10 h-10 rounded-xl font-display font-bold border-2 transition-all ${cls}">${done ? '✓' : i + 1}</button>`;
+            }).join('');
+
+            const doneCount = gAllDone.filter(Boolean).length;
+            document.getElementById('guided-score-badge').textContent = `Selesai: ${doneCount} / 4`;
+            if (doneCount === 4) {
+                document.getElementById('completion-banner').classList.remove('hidden');
+                document.getElementById('final-stars-display').textContent = totalStars;
+            }
+
+            const q = guidedQuestions[curGuided];
+            const s1 = gStep1Done[curGuided];
+            const s2 = gAllDone[curGuided];
+
+            document.getElementById('guided-question-card').innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-purple-100 text-purple-900">
+                        Soal ${curGuided + 1} • ${q.type}
+                    </span>
+                    <button onclick="document.getElementById('g-hint').classList.toggle('hidden')" class="text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 px-3 py-1.5 rounded-xl">
+                        💡 Petunjuk
+                    </button>
+                </div>
+
+                <div id="g-hint" class="hidden bg-sky-50 border border-sky-200 text-sky-900 p-3.5 rounded-2xl text-sm">
+                    <strong>Bantuan:</strong> ${q.hint}
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200">
+                    <p class="text-lg font-bold text-slate-900 leading-relaxed">${q.title}</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border-2 ${s1 ? 'border-emerald-300' : 'border-indigo-200'} space-y-3">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${q.step1Label}</p>
+                    ${q.step1HTML}
+                    ${!s1
+                        ? `<button onclick="submitStep1()" class="mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">Cek Langkah 1 ✓</button>`
+                        : `<p class="text-sm font-bold text-emerald-600">✅ Langkah 1 benar! Semua kolom terisi tepat.</p>`
+                    }
+                    <div id="g-s1-err" class="text-sm font-bold text-rose-600"></div>
+                </div>
+
+                <div class="${s1 ? '' : 'hidden'} bg-white p-5 rounded-2xl border-2 ${s2 ? 'border-emerald-400 bg-emerald-50/40' : 'border-amber-300'} space-y-3 fade-in">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base">${q.step2Label}</p>
+                    ${!s2
+                        ? `
+                            <div class="flex flex-wrap items-center gap-3">
+                                <input type="number" id="g-final-inp" placeholder="Jawaban" class="w-36 px-4 py-2 border-2 border-amber-400 rounded-xl font-bold text-lg">
+                                <button onclick="submitStep2()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl shadow">Kirim Jawaban ⭐</button>
+                            </div>
+                            <div id="g-s2-err" class="text-sm font-bold text-rose-600"></div>
+                        `
+                        : `
+                            <div class="bg-emerald-100 border border-emerald-300 text-emerald-950 p-4 rounded-xl space-y-2">
+                                <p class="font-extrabold">🎉 Hebat! Jawaban Benar! (+2 Bintang)</p>
+                                <p class="text-sm">${q.conclusion}</p>
+                                ${curGuided < 3 ? `<button onclick="selectGuided(${curGuided + 1})" class="mt-2 bg-purple-600 hover:bg-purple-700 text-white font-bold px-5 py-2 rounded-xl text-sm">Soal Berikutnya ➡️</button>` : ''}
+                            </div>
+                        `
+                    }
+                </div>
+            `;
+
+            if (s1) {
+                document.querySelectorAll('.g-step1-inp[data-group="a"]').forEach((el, idx) => {
+                    el.value = q.step1Expected.a[idx];
+                    el.disabled = true;
+                });
+                document.querySelectorAll('.g-step1-inp[data-group="b"]').forEach((el, idx) => {
+                    el.value = q.step1Expected.b[idx];
+                    el.disabled = true;
+                });
+            }
+        }
+
+        function selectGuided(i) {
+            curGuided = i;
+            renderGuided();
+        }
+
+        function submitStep1() {
+            const q = guidedQuestions[curGuided];
+            if (evaluateStep1Inputs(q)) {
+                gStep1Done[curGuided] = true;
+                renderGuided();
+            } else {
+                document.getElementById('g-s1-err').textContent = "❌ " + q.step1Err;
+            }
+        }
+
+        function submitStep2() {
+            const q = guidedQuestions[curGuided];
+            const val = document.getElementById('g-final-inp').value.trim();
+            if (val === q.finalAns) {
+                if (!gAllDone[curGuided]) {
+                    gAllDone[curGuided] = true;
+                    addStars(2);
+                }
+                renderGuided();
+            } else {
+                document.getElementById('g-s2-err').textContent = "❌ Coba cek kembali hasil pada Langkah 1 di atas!";
+            }
+        }
+
+        function resetAllProgress() {
+            totalStars = 0;
+            document.getElementById('total-stars').textContent = "0";
+            warmupCompleted = [false, false, false, false];
+            document.getElementById('warmup-progress-text').textContent = "0 / 4 Selesai";
+            gStep1Done = [false, false, false, false];
+            gAllDone = [false, false, false, false];
+            curGuided = 0;
+            document.getElementById('completion-banner').classList.add('hidden');
+            resetKpkSim();
+            renderWarmup();
+            renderGuided();
+            switchTab(0);
+        }
+
+        window.onload = function() {
+            renderWarmup();
+            selectExample(0);
+            updateDualExplorer();
+            renderGuided();
+        };
+    </script>
+</body>
+</html>
